@@ -604,6 +604,25 @@
       "status": "published",
       "published_at": "2026-11-28T16:13:52.605423+00:00",
       "youtube_url": "[Zapier Release] one-hour-here-equals-seven-years.mp4"
+    },
+    "one hour here equals seven years": {
+      "topic": "One Hour Here Equals Seven Years #shorts",
+      "title": "One Hour Here Equals Seven Years #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-11-28",
+      "youtube_url": "[Zapier Release] one-hour-here-equals-seven-years.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-one hour her"
+    },
+    "quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy": {
+      "topic": "Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy",
+      "title": "Why The Sun Should Be Dead #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261128205504-3633",
+      "status": "published",
+      "published_at": "2026-11-28T21:00:29.036508+00:00",
+      "youtube_url": "[Zapier Release] why-the-sun-should-be-dead.mp4"
     }
   }
 }

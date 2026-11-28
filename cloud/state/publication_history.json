@@ -286,6 +286,17 @@
       "slot_id": "1",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T16:13:52.604234+00:00"
+    },
+    "slot2-20261128205504-3633": {
+      "run_id": "slot2-20261128205504-3633",
+      "topic": "Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy",
+      "title": "Why The Sun Should Be Dead #shorts",
+      "video_hash": "4ebd640f325403cd263209da6324033ee6b12054b224718effbbdfa00ca4286f",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-the-sun-should-be-dead.mp4",
+      "slot_id": "2",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-28T21:00:29.035327+00:00"
     }
   },
   "by_video_hash": {
@@ -574,6 +585,17 @@
       "slot_id": "1",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T16:13:52.604234+00:00"
+    },
+    "4ebd640f325403cd263209da6324033ee6b12054b224718effbbdfa00ca4286f": {
+      "run_id": "slot2-20261128205504-3633",
+      "topic": "Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy",
+      "title": "Why The Sun Should Be Dead #shorts",
+      "video_hash": "4ebd640f325403cd263209da6324033ee6b12054b224718effbbdfa00ca4286f",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-the-sun-should-be-dead.mp4",
+      "slot_id": "2",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-28T21:00:29.035327+00:00"
     }
   }
 }

@@ -776,5 +776,37 @@
       "1f07331f0f1e1f00"
     ],
     "similarity_score": 0.753
+  },
+  {
+    "title": "Why The Sun Should Be Dead #shorts",
+    "topic": "Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "cryo_cyber",
+    "duration_sec": 41.06,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "4ebd640f325403cd263209da6324033ee6b12054b224718effbbdfa00ca4286f",
+    "frame_hashes": [
+      "ce156b0b4f652b80",
+      "4e964e6fc01b2780",
+      "4f0c3e2e883b2780",
+      "5c4d270d40171740",
+      "1c850e06002b5b00",
+      "28540a0c443b5b84",
+      "0e840f1e80333380",
+      "2e100b0a943333c8",
+      "4f4d0a2b37171740",
+      "0f850e07073b4900"
+    ],
+    "similarity_score": 0.73
   }
 ]

@@ -548,6 +548,70 @@
         "index.html": "3bf36cf3237a7bb415c4aa6a2ef60b11de6d912a75e0ebce840c790c112d423a"
       },
       "recorded_at": "2026-11-28T16:13:52.590737+00:00"
+    },
+    {
+      "run_id": "slot2-20261128205504-3633",
+      "asset_seed": "ded8f5b48db53bb4",
+      "project_dir_name": "slot2-20261128205504-3633_why-the-sun-should-be-dead",
+      "title": "Why The Sun Should Be Dead #shorts",
+      "topic": "Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "cryo_cyber",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "STELLAR PARADOX",
+        "WHY THE SUN SHOULD BE DEAD",
+        "WHY THE SUN SHOULD BE",
+        "COULOMB BARRIER",
+        "15000000°C",
+        "CORE TEMP",
+        "THERMAL DEFICIT",
+        "TEMPERATURES SIMPLY SMASH",
+        "PHYSICS FAILURE",
+        "QUANTUM TUNNELING",
+        "1 IN 10^28",
+        "FUSION CHANCE",
+        "WAVE FUNCTION",
+        "PROTONS TELEPORT",
+        "CLIMBING IT BEGS",
+        "STELLAR SECRET",
+        "QUANTUM CHEATING"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 246.9,
+        "bpm": 90,
+        "music_seed": 44938
+      },
+      "shots_sha256": "14f40d8edbf9d1c3e7d4e0e9c25818c986d3325e40e8ba9bda4f63926238b95d",
+      "file_hashes": {
+        "src/core/kit2d.js": "8a89c942a13d19336a3da20104b38f71790eae23b914980c5d93c964f042a4e2",
+        "src/shots.js": "14f40d8edbf9d1c3e7d4e0e9c25818c986d3325e40e8ba9bda4f63926238b95d",
+        "src/main.js": "2acf7523e2fb63994893f0fbb91304f58844c922bb88aeeaebfd0457b691ffe7",
+        "tools/mix.py": "a627ea1376efd5524ef141a7e0bed1798f47469a4fabc14ccd9aa1e05e406884",
+        "index.html": "1b7b698d6347a1af578543e38ade7aa904c4387a74a31928326c5be9a87a6636"
+      },
+      "recorded_at": "2026-11-28T21:00:29.024799+00:00"
     }
   ]
 }

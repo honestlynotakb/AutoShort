@@ -44,3 +44,4 @@
 | 2026-11-27 | The Leidenfrost Effect: Liquid nitrogen drops floating on a hot skillet | 2d-motion | Why Droplets Float On Fire #shorts | [Zapier Release] why-droplets-float-on-fire.mp4 |
 | 2026-11-28 | Surviving a bear attack using lateral movement physics | 2d-motion | Why Bears Can't Turn Fast #shorts | [Zapier Release] why-bears-can-t-turn-fast.mp4 |
 | 2026-11-28 | Time dilation at the edge of a supermassive black hole's photon sphere | 2d-motion | One Hour Here Equals Seven Years #shorts | [Zapier Release] one-hour-here-equals-seven-years.mp4 |
+| 2026-11-28 | Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy | 2d-motion | Why The Sun Should Be Dead #shorts | [Zapier Release] why-the-sun-should-be-dead.mp4 |
