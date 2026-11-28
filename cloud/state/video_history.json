@@ -808,5 +808,40 @@
       "0f850e07073b4900"
     ],
     "similarity_score": 0.73
+  },
+  {
+    "title": "Escape A Sinking Car In A Flood #shorts",
+    "topic": "Surviving a flash flood using hydraulic pressure and vehicle buoyancy",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 34.08,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "b9c7e4e9d051126d4fe82672bef68e5e2ab4cc46e2c6557d27710871495da798",
+    "frame_hashes": [
+      "696933323676b4c4",
+      "06090934a02198c8",
+      "169961312260194b",
+      "606919262225a696",
+      "70338c4c6266e496",
+      "30314ccc6b6be496",
+      "1e9b499524105b4b",
+      "e8e913323260c8c0",
+      "70714ccc6b66e0d0",
+      "6969143071b3b2ca"
+    ],
+    "similarity_score": 0.573
   }
 ]

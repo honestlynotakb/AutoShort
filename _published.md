@@ -45,3 +45,4 @@
 | 2026-11-28 | Surviving a bear attack using lateral movement physics | 2d-motion | Why Bears Can't Turn Fast #shorts | [Zapier Release] why-bears-can-t-turn-fast.mp4 |
 | 2026-11-28 | Time dilation at the edge of a supermassive black hole's photon sphere | 2d-motion | One Hour Here Equals Seven Years #shorts | [Zapier Release] one-hour-here-equals-seven-years.mp4 |
 | 2026-11-28 | Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy | 2d-motion | Why The Sun Should Be Dead #shorts | [Zapier Release] why-the-sun-should-be-dead.mp4 |
+| 2026-11-28 | Surviving a flash flood using hydraulic pressure and vehicle buoyancy | stick-story | Escape A Sinking Car In A Flood #shorts | [Zapier Release] escape-a-sinking-car-in-a-flood.mp4 |

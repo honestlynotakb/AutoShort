@@ -297,6 +297,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T21:00:29.035327+00:00"
+    },
+    "slot3-20261128224557-3620": {
+      "run_id": "slot3-20261128224557-3620",
+      "topic": "Surviving a flash flood using hydraulic pressure and vehicle buoyancy",
+      "title": "Escape A Sinking Car In A Flood #shorts",
+      "video_hash": "b9c7e4e9d051126d4fe82672bef68e5e2ab4cc46e2c6557d27710871495da798",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-sinking-car-in-a-flood.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-28T22:55:18.118342+00:00"
     }
   },
   "by_video_hash": {
@@ -596,6 +607,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T21:00:29.035327+00:00"
+    },
+    "b9c7e4e9d051126d4fe82672bef68e5e2ab4cc46e2c6557d27710871495da798": {
+      "run_id": "slot3-20261128224557-3620",
+      "topic": "Surviving a flash flood using hydraulic pressure and vehicle buoyancy",
+      "title": "Escape A Sinking Car In A Flood #shorts",
+      "video_hash": "b9c7e4e9d051126d4fe82672bef68e5e2ab4cc46e2c6557d27710871495da798",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-sinking-car-in-a-flood.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-28T22:55:18.118342+00:00"
     }
   }
 }

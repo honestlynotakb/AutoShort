@@ -612,6 +612,71 @@
         "index.html": "1b7b698d6347a1af578543e38ade7aa904c4387a74a31928326c5be9a87a6636"
       },
       "recorded_at": "2026-11-28T21:00:29.024799+00:00"
+    },
+    {
+      "run_id": "slot3-20261128224557-3620",
+      "asset_seed": "ed4eb7449b8ed7fe",
+      "project_dir_name": "slot3-20261128224557-3620_escape-a-sinking-car-in-a-flood",
+      "title": "Escape A Sinking Car In A Flood #shorts",
+      "topic": "Surviving a flash flood using hydraulic pressure and vehicle buoyancy",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "FLOOD FORCE",
+        "INCHES MOVING",
+        "WATER DENSITY",
+        "EIGHT HUNDRED",
+        "VEHICLE",
+        "2 FEET",
+        "PRESSURE LOCK",
+        "PRESSURE PREVENTS",
+        "PRESSURE",
+        "WAIT CABIN FLOOD",
+        "WINDOW ESCAPE",
+        "GLASS ESCAPE"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 90,
+        "music_seed": 11473
+      },
+      "shots_sha256": "0478a197639cfe1cbc9b9985149e15c4a04124350f1f92aa947edaa510a40203",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "0478a197639cfe1cbc9b9985149e15c4a04124350f1f92aa947edaa510a40203",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "eccdfd5f70c672a4e7d0d694152367d2aa4240f57058851091f7005ebb0605cb",
+        "index.html": "db43a3c46859c86d23f0af77abebd2a77371136774d3800cc36233e95cc3a7ac"
+      },
+      "recorded_at": "2026-11-28T22:55:18.112032+00:00"
     }
   ]
 }
