@@ -843,5 +843,36 @@
       "6969143071b3b2ca"
     ],
     "similarity_score": 0.573
+  },
+  {
+    "title": "When Magnetars Bend Light #shorts",
+    "topic": "The extreme time distortion inside a pulsar's intense magnetic field",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 41.78,
+    "lufs": -14.05,
+    "scene_sequence": [
+      "HOOK_NEUTRON_STAR",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_NEUTRON_STAR",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "b6c084d292031f169b6a2f10804d9e5c672d0837303bd980eb28bf6cd967b0eb",
+    "frame_hashes": [
+      "8c180c0e172b3b00",
+      "4c000f0f00494900",
+      "4c000c0c00494900",
+      "14020f0c00693300",
+      "1c00070f00692300",
+      "4c020e3800191b00",
+      "4c040c494f191b00",
+      "040c0c0c00333300",
+      "0e0c0c0800333300",
+      "4e380e0b17333b00"
+    ],
+    "similarity_score": 0.755
   }
 ]

@@ -308,6 +308,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T22:55:18.118342+00:00"
+    },
+    "slot1-20261129161254-3420": {
+      "run_id": "slot1-20261129161254-3420",
+      "topic": "The extreme time distortion inside a pulsar's intense magnetic field",
+      "title": "When Magnetars Bend Light #shorts",
+      "video_hash": "b6c084d292031f169b6a2f10804d9e5c672d0837303bd980eb28bf6cd967b0eb",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-magnetars-bend-light.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-29T16:17:35.990381+00:00"
     }
   },
   "by_video_hash": {
@@ -618,6 +629,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-28T22:55:18.118342+00:00"
+    },
+    "b6c084d292031f169b6a2f10804d9e5c672d0837303bd980eb28bf6cd967b0eb": {
+      "run_id": "slot1-20261129161254-3420",
+      "topic": "The extreme time distortion inside a pulsar's intense magnetic field",
+      "title": "When Magnetars Bend Light #shorts",
+      "video_hash": "b6c084d292031f169b6a2f10804d9e5c672d0837303bd980eb28bf6cd967b0eb",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-magnetars-bend-light.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-29T16:17:35.990381+00:00"
     }
   }
 }

@@ -677,6 +677,65 @@
         "index.html": "db43a3c46859c86d23f0af77abebd2a77371136774d3800cc36233e95cc3a7ac"
       },
       "recorded_at": "2026-11-28T22:55:18.112032+00:00"
+    },
+    {
+      "run_id": "slot1-20261129161254-3420",
+      "asset_seed": "8787e319afd80b32",
+      "project_dir_name": "slot1-20261129161254-3420_when-magnetars-bend-light",
+      "title": "When Magnetars Bend Light #shorts",
+      "topic": "The extreme time distortion inside a pulsar's intense magnetic field",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "NEUTRON_STAR",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_NEUTRON_STAR",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_NEUTRON_STAR",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "MAGNETAR FIELD",
+        "WHEN MAGNETARS BEND LIGHT",
+        "WHEN MAGNETARS BEND",
+        "STELLAR DENSITY",
+        "20 KM",
+        "DIAMETER",
+        "VACUUM BIREFRINGENCE",
+        "10^15 GAUSS",
+        "MAGNETIC STRENGTH",
+        "LIGHT SPLITTING",
+        "ATOMIC DISTORTION",
+        "WORSE",
+        "MATTER COLLAPSE",
+        "ATOMS STRETCHED"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 82,
+        "music_seed": 52969
+      },
+      "shots_sha256": "11c656cb67255b1cb86afb4ca3e739328e7c204da121fdfc4f23aff0c5924d70",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "11c656cb67255b1cb86afb4ca3e739328e7c204da121fdfc4f23aff0c5924d70",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "8e1febfc8f1f243182ec37dcd82adad21fb1bf404c5213630196e1142bcb6299",
+        "index.html": "380e9835373957e0d2967af5bc6af3a7e30b5f2006d06aa465c72ef8444c647c"
+      },
+      "recorded_at": "2026-11-29T16:17:35.980027+00:00"
     }
   ]
 }

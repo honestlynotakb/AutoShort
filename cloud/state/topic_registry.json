@@ -642,6 +642,25 @@
       "status": "published",
       "published_at": "2026-11-28T22:55:18.119721+00:00",
       "youtube_url": "[Zapier Release] escape-a-sinking-car-in-a-flood.mp4"
+    },
+    "escape a sinking car in a flood": {
+      "topic": "Escape A Sinking Car In A Flood #shorts",
+      "title": "Escape A Sinking Car In A Flood #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-11-28",
+      "youtube_url": "[Zapier Release] escape-a-sinking-car-in-a-flood.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-escape a sin"
+    },
+    "the extreme time distortion inside a pulsars intense magnetic field": {
+      "topic": "The extreme time distortion inside a pulsar's intense magnetic field",
+      "title": "When Magnetars Bend Light #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261129161254-3420",
+      "status": "published",
+      "published_at": "2026-11-29T16:17:35.991651+00:00",
+      "youtube_url": "[Zapier Release] when-magnetars-bend-light.mp4"
     }
   }
 }
