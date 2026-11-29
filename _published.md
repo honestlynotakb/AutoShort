@@ -47,3 +47,4 @@
 | 2026-11-28 | Quantum tunneling and how stars fuse hydrogen atoms despite insufficient thermal energy | 2d-motion | Why The Sun Should Be Dead #shorts | [Zapier Release] why-the-sun-should-be-dead.mp4 |
 | 2026-11-28 | Surviving a flash flood using hydraulic pressure and vehicle buoyancy | stick-story | Escape A Sinking Car In A Flood #shorts | [Zapier Release] escape-a-sinking-car-in-a-flood.mp4 |
 | 2026-11-29 | The extreme time distortion inside a pulsar's intense magnetic field | 2d-motion | When Magnetars Bend Light #shorts | [Zapier Release] when-magnetars-bend-light.mp4 |
+| 2026-11-29 | The acoustic levitation of small objects using ultrasonic standing waves | 2d-motion | Levitating Objects With Sound Waves #shorts | [Zapier Release] levitating-objects-with-sound-waves.mp4 |

@@ -736,6 +736,72 @@
         "index.html": "380e9835373957e0d2967af5bc6af3a7e30b5f2006d06aa465c72ef8444c647c"
       },
       "recorded_at": "2026-11-29T16:17:35.980027+00:00"
+    },
+    {
+      "run_id": "slot2-20261129211825-3861",
+      "asset_seed": "9ecb961478ff8675",
+      "project_dir_name": "slot2-20261129211825-3861_levitating-objects-with-sound-waves",
+      "title": "Levitating Objects With Sound Waves #shorts",
+      "topic": "The acoustic levitation of small objects using ultrasonic standing waves",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "nebula_violet",
+      "focal_vector": "ACOUSTIC_RESONATOR",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ACOUSTIC_RESONATOR",
+        "VECTOR_CALLOUT_ACOUSTIC_RESONATOR",
+        "BIG_STAT_METRIC",
+        "METRIC_COMPARISON",
+        "MECH_ACOUSTIC_RESONATOR",
+        "METRIC_TELEMETRY",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "ACOUSTIC LEVITATION",
+        "LEVITATING OBJECTS WITH SOUND WAVES",
+        "LEVITATING OBJECTS",
+        "40 KHZ FREQUENCY",
+        "40 KHZ",
+        "ULTRASONIC BEAM",
+        "STANDING WAVES",
+        "0 PRESSURE",
+        "NODE POCKET",
+        "TRAPPED MATTER",
+        "SMALL DROPLETS",
+        "GET TRAPPED",
+        "RADIATION FORCE",
+        "PRESSURE PUSHES UPWARD",
+        "INVISIBLE SUPPORT",
+        "TURNS",
+        "INVISIBLE VIBRATIONS",
+        "INFINITE LOOP",
+        "SEAMLESS AUDIO LOOP"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 293.7,
+        "bpm": 74,
+        "music_seed": 97403
+      },
+      "shots_sha256": "0e3c354440540dc1433be2ac3397cb726537b9d5919f6c021a9bdd28cd68621f",
+      "file_hashes": {
+        "src/core/kit2d.js": "00fd161f68794fa21b41a5ddbad73ddbd4ba1a45059e28b074857efbf5d0492e",
+        "src/shots.js": "0e3c354440540dc1433be2ac3397cb726537b9d5919f6c021a9bdd28cd68621f",
+        "src/main.js": "30507d4c4bc97a33bdd5e9d31c3d936c4021706f6d3c96709d656e5e2537ac23",
+        "tools/mix.py": "61c9c1069bedb05072aa521e74d96339d3e7bbee000836fcc6c0bc845bdb12d6",
+        "index.html": "1149243ab14027f2cbeec8226129370387a326d517ad6c767c9fa9e545afe017"
+      },
+      "recorded_at": "2026-11-29T21:21:44.345085+00:00"
     }
   ]
 }

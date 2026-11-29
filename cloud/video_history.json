@@ -874,5 +874,37 @@
       "4e380e0b17333b00"
     ],
     "similarity_score": 0.755
+  },
+  {
+    "title": "Levitating Objects With Sound Waves #shorts",
+    "topic": "The acoustic levitation of small objects using ultrasonic standing waves",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "nebula_violet",
+    "duration_sec": 34.79,
+    "lufs": -14.21,
+    "scene_sequence": [
+      "HOOK_ACOUSTIC_RESONATOR",
+      "VECTOR_CALLOUT_ACOUSTIC_RESONATOR",
+      "BIG_STAT_METRIC",
+      "METRIC_COMPARISON",
+      "MECH_ACOUSTIC_RESONATOR",
+      "METRIC_TELEMETRY",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "fb11d88f6cc03d438541b1b4a342fd6fe6d56c8ece9c6b5af8ab0514a71dd78e",
+    "frame_hashes": [
+      "860423134d0b1600",
+      "4c04330f4d1b0f00",
+      "4c142323cd373700",
+      "0c000f0f002f0e00",
+      "5c04230300160f00",
+      "4c0623026d675700",
+      "4c042303002f3600",
+      "0c06330e0e2f3600",
+      "0e180c3c000f1e00",
+      "4f0c1317270b1700"
+    ],
+    "similarity_score": 0.764
   }
 ]

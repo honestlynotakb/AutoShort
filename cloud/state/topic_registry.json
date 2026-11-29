@@ -661,6 +661,25 @@
       "status": "published",
       "published_at": "2026-11-29T16:17:35.991651+00:00",
       "youtube_url": "[Zapier Release] when-magnetars-bend-light.mp4"
+    },
+    "when magnetars bend light": {
+      "topic": "When Magnetars Bend Light #shorts",
+      "title": "When Magnetars Bend Light #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-11-29",
+      "youtube_url": "[Zapier Release] when-magnetars-bend-light.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when magneta"
+    },
+    "the acoustic levitation of small objects using ultrasonic standing waves": {
+      "topic": "The acoustic levitation of small objects using ultrasonic standing waves",
+      "title": "Levitating Objects With Sound Waves #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261129211825-3861",
+      "status": "published",
+      "published_at": "2026-11-29T21:21:44.353676+00:00",
+      "youtube_url": "[Zapier Release] levitating-objects-with-sound-waves.mp4"
     }
   }
 }
