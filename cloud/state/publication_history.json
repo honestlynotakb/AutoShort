@@ -330,6 +330,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-29T21:21:44.352710+00:00"
+    },
+    "slot3-20261129230529-3405": {
+      "run_id": "slot3-20261129230529-3405",
+      "topic": "Surviving an avalanche burial using the air pocket survival reflex",
+      "title": "How To Survive An Avalanche Burial #shorts",
+      "video_hash": "868530efaabfa61c69da354aac6111f7fe0cf43c3d98efd84572f0cc408411b3",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] how-to-survive-an-avalanche-burial.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-29T23:11:13.961159+00:00"
     }
   },
   "by_video_hash": {
@@ -662,6 +673,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-29T21:21:44.352710+00:00"
+    },
+    "868530efaabfa61c69da354aac6111f7fe0cf43c3d98efd84572f0cc408411b3": {
+      "run_id": "slot3-20261129230529-3405",
+      "topic": "Surviving an avalanche burial using the air pocket survival reflex",
+      "title": "How To Survive An Avalanche Burial #shorts",
+      "video_hash": "868530efaabfa61c69da354aac6111f7fe0cf43c3d98efd84572f0cc408411b3",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] how-to-survive-an-avalanche-burial.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-11-29T23:11:13.961159+00:00"
     }
   }
 }

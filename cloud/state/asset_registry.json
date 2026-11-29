@@ -802,6 +802,70 @@
         "index.html": "1149243ab14027f2cbeec8226129370387a326d517ad6c767c9fa9e545afe017"
       },
       "recorded_at": "2026-11-29T21:21:44.345085+00:00"
+    },
+    {
+      "run_id": "slot3-20261129230529-3405",
+      "asset_seed": "90466df66feae107",
+      "project_dir_name": "slot3-20261129230529-3405_how-to-survive-an-avalanche-burial",
+      "title": "How To Survive An Avalanche Burial #shorts",
+      "topic": "Surviving an avalanche burial using the air pocket survival reflex",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "AVALANCHE",
+        "COMPLETE AVALANCHE",
+        "SNOW DENSITY",
+        "SNOW INSTANTLY",
+        "OXYGEN TIMER",
+        "3 MINUTES",
+        "AIR POCKET",
+        "HANDS DIRECTLY",
+        "CARBON",
+        "VITAL CENTIMETER",
+        "SNOW CRYSTALS",
+        "SNOW PRESERVES",
+        "KNOWING QUICKLY"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 74,
+        "music_seed": 20375
+      },
+      "shots_sha256": "b1d505e2a379ad0c3f7d5c8b0917629e468f2bc5120a61e5f7463c0c72f5a3bb",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "b1d505e2a379ad0c3f7d5c8b0917629e468f2bc5120a61e5f7463c0c72f5a3bb",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "fe53dbc08d59198ef317185df0cf265574b51a52bc677dc502c3bade98104f6a",
+        "index.html": "fc1adaecab9247c691cb9c636f2f20ff57ecb0bdc08b4c08ce881bcae063bc01"
+      },
+      "recorded_at": "2026-11-29T23:11:13.956550+00:00"
     }
   ]
 }

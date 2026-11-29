@@ -680,6 +680,25 @@
       "status": "published",
       "published_at": "2026-11-29T21:21:44.353676+00:00",
       "youtube_url": "[Zapier Release] levitating-objects-with-sound-waves.mp4"
+    },
+    "levitating objects with sound waves": {
+      "topic": "Levitating Objects With Sound Waves #shorts",
+      "title": "Levitating Objects With Sound Waves #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-11-29",
+      "youtube_url": "[Zapier Release] levitating-objects-with-sound-waves.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-levitating o"
+    },
+    "surviving an avalanche burial using the air pocket survival reflex": {
+      "topic": "Surviving an avalanche burial using the air pocket survival reflex",
+      "title": "How To Survive An Avalanche Burial #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261129230529-3405",
+      "status": "published",
+      "published_at": "2026-11-29T23:11:13.962150+00:00",
+      "youtube_url": "[Zapier Release] how-to-survive-an-avalanche-burial.mp4"
     }
   }
 }

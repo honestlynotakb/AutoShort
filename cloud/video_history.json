@@ -906,5 +906,39 @@
       "4f0c1317270b1700"
     ],
     "similarity_score": 0.764
+  },
+  {
+    "title": "How To Survive An Avalanche Burial #shorts",
+    "topic": "Surviving an avalanche burial using the air pocket survival reflex",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 33.15,
+    "lufs": -14.12,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "868530efaabfa61c69da354aac6111f7fe0cf43c3d98efd84572f0cc408411b3",
+    "frame_hashes": [
+      "c4c831327071b68a",
+      "963929446cb43133",
+      "962969c6ec303133",
+      "61618c4c6a61e2ba",
+      "0e8b690cf070c8fc",
+      "1e99490cf0706969",
+      "319af0c471f2de8a",
+      "070be95c24489e9e",
+      "16997333e060ecdc",
+      "f0e93630f131b09a"
+    ],
+    "similarity_score": 0.706
   }
 ]
