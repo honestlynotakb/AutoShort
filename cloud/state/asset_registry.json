@@ -866,6 +866,65 @@
         "index.html": "fc1adaecab9247c691cb9c636f2f20ff57ecb0bdc08b4c08ce881bcae063bc01"
       },
       "recorded_at": "2026-11-29T23:11:13.956550+00:00"
+    },
+    {
+      "run_id": "slot1-20261130201136-3726",
+      "asset_seed": "9cabf44d1fd79a26",
+      "project_dir_name": "slot1-20261130201136-3726_when-a-rogue-planet-visits-us",
+      "title": "When A Rogue Planet Visits Us #shorts",
+      "topic": "What happens if a rogue planet with no sun enters deep orbit",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "ROGUE PLANET",
+        "WHEN A ROGUE PLANET VISITS US",
+        "WHEN A ROGUE PLANET",
+        "VELOCITY",
+        "50 MI/S",
+        "IMPACT SPEED",
+        "ORBITAL DISTORTION",
+        "CARRIES",
+        "STAR POSSESSES GRAVITY",
+        "PATH SHIFT",
+        "SURFACE FREEZE",
+        "OCEANS",
+        "SILENT APPROACH",
+        "ORBITAL CAPTURE"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 86,
+        "music_seed": 47971
+      },
+      "shots_sha256": "e915a7962eca6a342bc578cd7e6f81fa62f9b19ebbbfeb59aeba935f9e279771",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "e915a7962eca6a342bc578cd7e6f81fa62f9b19ebbbfeb59aeba935f9e279771",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "9edc03b572e3b3c5eba8cd25a9ca93ea965bb857ca121432c8c8f5360e876bd1",
+        "index.html": "00faba48d2f4b998ebc030b88c36b8663a545be6ccd88926db733a2d8011acbf"
+      },
+      "recorded_at": "2026-11-30T20:15:42.560534+00:00"
     }
   ]
 }

@@ -699,6 +699,25 @@
       "status": "published",
       "published_at": "2026-11-29T23:11:13.962150+00:00",
       "youtube_url": "[Zapier Release] how-to-survive-an-avalanche-burial.mp4"
+    },
+    "how to survive an avalanche burial": {
+      "topic": "How To Survive An Avalanche Burial #shorts",
+      "title": "How To Survive An Avalanche Burial #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-11-29",
+      "youtube_url": "[Zapier Release] how-to-survive-an-avalanche-burial.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-how to survi"
+    },
+    "what happens if a rogue planet with no sun enters deep orbit": {
+      "topic": "What happens if a rogue planet with no sun enters deep orbit",
+      "title": "When A Rogue Planet Visits Us #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261130201136-3726",
+      "status": "published",
+      "published_at": "2026-11-30T20:15:42.571200+00:00",
+      "youtube_url": "[Zapier Release] when-a-rogue-planet-visits-us.mp4"
     }
   }
 }

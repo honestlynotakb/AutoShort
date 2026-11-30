@@ -940,5 +940,36 @@
       "f0e93630f131b09a"
     ],
     "similarity_score": 0.706
+  },
+  {
+    "title": "When A Rogue Planet Visits Us #shorts",
+    "topic": "What happens if a rogue planet with no sun enters deep orbit",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "solar_stellar",
+    "duration_sec": 27.49,
+    "lufs": -14.26,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "1bb933abf123a88a4269b2363010045576f079898b5187dc9e4e315e6b152494",
+    "frame_hashes": [
+      "cc166e670f333300",
+      "4c000c0c000e3600",
+      "4c16262c00591b00",
+      "1d034e4a001b1b00",
+      "16008e06001b1b00",
+      "4c040e04000f4b00",
+      "4c0c0a08000f4f00",
+      "4c140a1e0e252d00",
+      "0e0c0a13175b2b00",
+      "0f000e2f335b5300"
+    ],
+    "similarity_score": 0.773
   }
 ]
