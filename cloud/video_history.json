@@ -971,5 +971,36 @@
       "0f000e2f335b5300"
     ],
     "similarity_score": 0.773
+  },
+  {
+    "title": "Why Cold Water Boils From The Inside #shorts",
+    "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "quantum_matrix",
+    "duration_sec": 32.67,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "HOOK_THERMAL_GRADIENT",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_THERMAL_GRADIENT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "33ea4ee43c7d8521902a403875a1613db84f860a2a0dd08b89214b24e68829a3",
+    "frame_hashes": [
+      "06160e0f55068e40",
+      "16160e8e410e0640",
+      "070eb6af480e17c0",
+      "170e8e8e084d0d20",
+      "1e0d730d80535b80",
+      "0f868c0b77170740",
+      "9e060c0b1f333380",
+      "17168e8e49173780",
+      "17868e0e8f173780",
+      "178e0e0f070f8e40"
+    ],
+    "similarity_score": 0.7
   }
 ]

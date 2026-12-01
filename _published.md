@@ -50,3 +50,4 @@
 | 2026-11-29 | The acoustic levitation of small objects using ultrasonic standing waves | 2d-motion | Levitating Objects With Sound Waves #shorts | [Zapier Release] levitating-objects-with-sound-waves.mp4 |
 | 2026-11-29 | Surviving an avalanche burial using the air pocket survival reflex | stick-story | How To Survive An Avalanche Burial #shorts | [Zapier Release] how-to-survive-an-avalanche-burial.mp4 |
 | 2026-11-30 | What happens if a rogue planet with no sun enters deep orbit | 2d-motion | When A Rogue Planet Visits Us #shorts | [Zapier Release] when-a-rogue-planet-visits-us.mp4 |
+| 2026-12-01 | The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices | 2d-motion | Why Cold Water Boils From The Inside #shorts | [Zapier Release] why-cold-water-boils-from-the-insid.mp4 |

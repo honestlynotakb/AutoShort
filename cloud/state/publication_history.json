@@ -352,6 +352,17 @@
       "slot_id": "1",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-30T20:15:42.569687+00:00"
+    },
+    "slot2-20261201035036-3408": {
+      "run_id": "slot2-20261201035036-3408",
+      "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+      "title": "Why Cold Water Boils From The Inside #shorts",
+      "video_hash": "33ea4ee43c7d8521902a403875a1613db84f860a2a0dd08b89214b24e68829a3",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-cold-water-boils-from-the-insid.mp4",
+      "slot_id": "2",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-01T03:53:32.646255+00:00"
     }
   },
   "by_video_hash": {
@@ -706,6 +717,17 @@
       "slot_id": "1",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-11-30T20:15:42.569687+00:00"
+    },
+    "33ea4ee43c7d8521902a403875a1613db84f860a2a0dd08b89214b24e68829a3": {
+      "run_id": "slot2-20261201035036-3408",
+      "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+      "title": "Why Cold Water Boils From The Inside #shorts",
+      "video_hash": "33ea4ee43c7d8521902a403875a1613db84f860a2a0dd08b89214b24e68829a3",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-cold-water-boils-from-the-insid.mp4",
+      "slot_id": "2",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-01T03:53:32.646255+00:00"
     }
   }
 }

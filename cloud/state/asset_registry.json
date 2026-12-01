@@ -925,6 +925,64 @@
         "index.html": "00faba48d2f4b998ebc030b88c36b8663a545be6ccd88926db733a2d8011acbf"
       },
       "recorded_at": "2026-11-30T20:15:42.560534+00:00"
+    },
+    {
+      "run_id": "slot2-20261201035036-3408",
+      "asset_seed": "bf78044aaaa7b381",
+      "project_dir_name": "slot2-20261201035036-3408_why-cold-water-boils-from-the-insid",
+      "title": "Why Cold Water Boils From The Inside #shorts",
+      "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "THERMAL_GRADIENT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_THERMAL_GRADIENT",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_THERMAL_GRADIENT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "THE MPEMBA PARADOX",
+        "WHY COLD WATER BOILS FROM THE INSIDE",
+        "WHY COLD WATER BOILS",
+        "HYDROGEN BOND TENSION",
+        "100 DEGREES",
+        "THERMAL ENERGY",
+        "LATTICE DISTORTION",
+        "LATTICE DISTORTION ALLOWS",
+        "MASS EVAPORATION",
+        "THERMODYNAMIC ANOMALY",
+        "CLASSICAL",
+        "THERMAL CONTRADICTION",
+        "HOT WATER FREEZES FIRST"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 74,
+        "music_seed": 76629
+      },
+      "shots_sha256": "e3c620da237caa2aacc0aa3bf220794870430d7c4168a99fe0fac63e3102bbb2",
+      "file_hashes": {
+        "src/core/kit2d.js": "01fc83a7b666fd7b1303f44d62475dd724caec1658df1fb3506ce67bb800f330",
+        "src/shots.js": "e3c620da237caa2aacc0aa3bf220794870430d7c4168a99fe0fac63e3102bbb2",
+        "src/main.js": "43757949edb00422a6e8b91ca3f01b9646abc0387ca275a804759fbe15455bfe",
+        "tools/mix.py": "f122731185a8dd13a97a363dc3557dc16f48348985857e122f9bfe192b9013cc",
+        "index.html": "7b961ab5cf2567eed6511083e7d4ca46176ce20d84c3d21f4bc92c9fb3bc6a72"
+      },
+      "recorded_at": "2026-12-01T03:53:32.638815+00:00"
     }
   ]
 }

@@ -718,6 +718,25 @@
       "status": "published",
       "published_at": "2026-11-30T20:15:42.571200+00:00",
       "youtube_url": "[Zapier Release] when-a-rogue-planet-visits-us.mp4"
+    },
+    "when a rogue planet visits us": {
+      "topic": "When A Rogue Planet Visits Us #shorts",
+      "title": "When A Rogue Planet Visits Us #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-11-30",
+      "youtube_url": "[Zapier Release] when-a-rogue-planet-visits-us.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when a rogue"
+    },
+    "the mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices": {
+      "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+      "title": "Why Cold Water Boils From The Inside #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261201035036-3408",
+      "status": "published",
+      "published_at": "2026-12-01T03:53:32.647398+00:00",
+      "youtube_url": "[Zapier Release] why-cold-water-boils-from-the-insid.mp4"
     }
   }
 }

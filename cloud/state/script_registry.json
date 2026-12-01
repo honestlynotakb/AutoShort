@@ -256,6 +256,14 @@
       "line_count": 6,
       "created_at": "2026-11-30T20:15:42.561977+00:00",
       "sha256": "7bcadceeb15b9ec32d3d57d5366375eeca15e74e901af98b6dbe81766c79ed71"
+    },
+    "d46f108c515df7066a602896de28eecd9d215c633eba1667eb04c42ececb8b43": {
+      "topic": "The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices",
+      "title": "Why Cold Water Boils From The Inside #shorts",
+      "full_text": "What if warm water actually freezes faster than cold water? As thermal energy spikes, hydrogen bonds stretch and store elastic tension. This microscopic lattice distortion allows hot molecules to shed heat rapidly. Evaporation also strips mass, leaving fewer molecules to reach freezing point. Yet classical thermodynamics still fails to explain every anomaly observed. Defying our baseline intuition about temperature, that is precisely why...",
+      "line_count": 6,
+      "created_at": "2026-12-01T03:53:32.639993+00:00",
+      "sha256": "d46f108c515df7066a602896de28eecd9d215c633eba1667eb04c42ececb8b43"
     }
   }
 }
