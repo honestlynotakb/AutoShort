@@ -264,6 +264,14 @@
       "line_count": 6,
       "created_at": "2026-12-01T03:53:32.639993+00:00",
       "sha256": "d46f108c515df7066a602896de28eecd9d215c633eba1667eb04c42ececb8b43"
+    },
+    "21d145d5147eb243e64af95c544488e1949682d48ffab0bf4b61460261a3c6fe": {
+      "topic": "Surviving a lightning strike using ground current potential and the bunny hop escape",
+      "title": "Escape A Deadly Ground Strike #shorts",
+      "full_text": "Why does running during a lightning storm instantly double your risk? When lightning hits soil, over one hundred thousand amps radiate outward in a giant circle. This creates a massive voltage gradient across the earth. If your feet are spaced wide apart, electricity enters one foot and exits the other. That step potential sends thousands of volts surging straight through your heart. To survive, you must keep your feet locked together and hop like a bunny. Which explains why running during a lightning storm instantly double your risk?",
+      "line_count": 7,
+      "created_at": "2026-12-01T07:53:49.377020+00:00",
+      "sha256": "21d145d5147eb243e64af95c544488e1949682d48ffab0bf4b61460261a3c6fe"
     }
   }
 }

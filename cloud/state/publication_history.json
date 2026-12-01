@@ -363,6 +363,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-01T03:53:32.646255+00:00"
+    },
+    "slot3-20261201074232-3813": {
+      "run_id": "slot3-20261201074232-3813",
+      "topic": "Surviving a lightning strike using ground current potential and the bunny hop escape",
+      "title": "Escape A Deadly Ground Strike #shorts",
+      "video_hash": "37edde166474e9ae67965bb63c160fc58a193f149c8f624352fc7624fc868712",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-deadly-ground-strike.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-01T07:53:49.382258+00:00"
     }
   },
   "by_video_hash": {
@@ -728,6 +739,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-01T03:53:32.646255+00:00"
+    },
+    "37edde166474e9ae67965bb63c160fc58a193f149c8f624352fc7624fc868712": {
+      "run_id": "slot3-20261201074232-3813",
+      "topic": "Surviving a lightning strike using ground current potential and the bunny hop escape",
+      "title": "Escape A Deadly Ground Strike #shorts",
+      "video_hash": "37edde166474e9ae67965bb63c160fc58a193f149c8f624352fc7624fc868712",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-deadly-ground-strike.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-01T07:53:49.382258+00:00"
     }
   }
 }

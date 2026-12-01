@@ -1002,5 +1002,41 @@
       "178e0e0f070f8e40"
     ],
     "similarity_score": 0.7
+  },
+  {
+    "title": "Escape A Deadly Ground Strike #shorts",
+    "topic": "Surviving a lightning strike using ground current potential and the bunny hop escape",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 35.41,
+    "lufs": -14.13,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "37edde166474e9ae67965bb63c160fc58a193f149c8f624352fc7624fc868712",
+    "frame_hashes": [
+      "e8c933323133f4dc",
+      "060bf19c24a85941",
+      "0e4941352361a6b2",
+      "f0e933323373caa6",
+      "8e6929446cb4252b",
+      "0e4949b22161a090",
+      "718af0c461f2ce98",
+      "070bf95c24c81337",
+      "1e99739329616859",
+      "d0c934307137f4dc"
+    ],
+    "similarity_score": 0.708
   }
 ]

@@ -983,6 +983,75 @@
         "index.html": "7b961ab5cf2567eed6511083e7d4ca46176ce20d84c3d21f4bc92c9fb3bc6a72"
       },
       "recorded_at": "2026-12-01T03:53:32.638815+00:00"
+    },
+    {
+      "run_id": "slot3-20261201074232-3813",
+      "asset_seed": "b58f9bd7c1084f39",
+      "project_dir_name": "slot3-20261201074232-3813_escape-a-deadly-ground-strike",
+      "title": "Escape A Deadly Ground Strike #shorts",
+      "topic": "Surviving a lightning strike using ground current potential and the bunny hop escape",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "GROUND STRIKE",
+        "LIGHTNING STORM",
+        "CURRENT",
+        "HITS SOIL HUNDRED",
+        "POTENTIAL",
+        "MASSIVE VOLTAGE",
+        "STRIDE",
+        "SPACED WIDE APART",
+        "CARDIAC",
+        "POTENTIAL SENDS",
+        "BUNNY HOP",
+        "MUST FEET LOCKED",
+        "LOOP START",
+        "RUNNING LIGHTNING"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 90,
+        "music_seed": 1991
+      },
+      "shots_sha256": "b9f595f6397215b9dcd1c0c0a21f8a8ebb27af81bb08fe41c6aac15af45f4cdf",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "b9f595f6397215b9dcd1c0c0a21f8a8ebb27af81bb08fe41c6aac15af45f4cdf",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "67fc80a7b7f24b898a6b078376b232db745024f333f25e7d7928cd7df5808f00",
+        "index.html": "2d1a0993ab198d460272bd5cd71e006cf9a29e20866387ffdfb3bfe905ca75b7"
+      },
+      "recorded_at": "2026-12-01T07:53:49.375501+00:00"
     }
   ]
 }
