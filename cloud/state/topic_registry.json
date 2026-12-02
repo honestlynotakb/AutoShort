@@ -775,6 +775,25 @@
       "status": "published",
       "published_at": "2026-12-02T04:24:37.897334+00:00",
       "youtube_url": "[Zapier Release] when-dead-stars-collide.mp4"
+    },
+    "when dead stars collide": {
+      "topic": "When Dead Stars Collide #shorts",
+      "title": "When Dead Stars Collide #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-02",
+      "youtube_url": "[Zapier Release] when-dead-stars-collide.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when dead st"
+    },
+    "aerogel thermal insulation and the impossible physics of the worlds lightest solid": {
+      "topic": "Aerogel thermal insulation and the impossible physics of the world's lightest solid",
+      "title": "The Solid That Defies Heat #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261202114800-3880",
+      "status": "published",
+      "published_at": "2026-12-02T11:51:53.451395+00:00",
+      "youtube_url": "[Zapier Release] the-solid-that-defies-heat.mp4"
     }
   }
 }

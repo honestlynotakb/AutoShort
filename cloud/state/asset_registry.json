@@ -1111,6 +1111,64 @@
         "index.html": "a85d529c0fc62992cf007ad49a107834182180a5543bd177c225a623d9e6b731"
       },
       "recorded_at": "2026-12-02T04:24:37.886140+00:00"
+    },
+    {
+      "run_id": "slot2-20261202114800-3880",
+      "asset_seed": "e32d2c34a4144c0c",
+      "project_dir_name": "slot2-20261202114800-3880_the-solid-that-defies-heat",
+      "title": "The Solid That Defies Heat #shorts",
+      "topic": "Aerogel thermal insulation and the impossible physics of the world's lightest solid",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "editorial_ivory",
+      "focal_vector": "MOLECULAR_SIM",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_MOLECULAR_SIM",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_MOLECULAR_SIM",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX"
+      ],
+      "card_texts": [
+        "AEROGEL PARADOX",
+        "THE SOLID THAT DEFIES HEAT",
+        "THE SOLID THAT DEFIES",
+        "998% AIR",
+        "998%",
+        "PORE VOLUME",
+        "ULTRA LIGHTWEIGHT",
+        "MATERIALS CREATED HUMAN",
+        "NANO MAZE",
+        "THERMAL BARRIER",
+        "MICROSCOPIC",
+        "FROZEN SMOKE",
+        "SOLID AIR"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 246.9,
+        "bpm": 82,
+        "music_seed": 85396
+      },
+      "shots_sha256": "53543f59a779bf3f3d3e60fbe3be647259485e5f7579971ec2248c60b326256e",
+      "file_hashes": {
+        "src/core/kit2d.js": "c61ad29e1063ec369ca99f436311097cfcc0155d4a7d24569e083f92e599cd27",
+        "src/shots.js": "53543f59a779bf3f3d3e60fbe3be647259485e5f7579971ec2248c60b326256e",
+        "src/main.js": "4fb3af34bf912887f4de62c65f59fec05d7e25c2ec5f47af8273bca42e123876",
+        "tools/mix.py": "5f2f0fe3afb9f6423f755dde9f4aec48f32d38824e2b604ab3daf3514a4f3924",
+        "index.html": "7030b8b209108d7a4169cae498800ebcbc7e8305cc5812b1a6fa4f2fbe24f914"
+      },
+      "recorded_at": "2026-12-02T11:51:53.433366+00:00"
     }
   ]
 }

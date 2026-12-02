@@ -1069,5 +1069,36 @@
       "0f040c094f333300"
     ],
     "similarity_score": 0.781
+  },
+  {
+    "title": "The Solid That Defies Heat #shorts",
+    "topic": "Aerogel thermal insulation and the impossible physics of the world's lightest solid",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "editorial_ivory",
+    "duration_sec": 34.7,
+    "lufs": -14.12,
+    "scene_sequence": [
+      "HOOK_MOLECULAR_SIM",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_MOLECULAR_SIM",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "91ee3d45f644804ac9f8c3a2dae8a0cfd85f77fff25a2bcacf42aec4f23f836f",
+    "frame_hashes": [
+      "1010d0100098d800",
+      "9000303000d8e800",
+      "b030101000706000",
+      "b030308200d8d400",
+      "b010103000ccc800",
+      "b03830868e606800",
+      "b030301000f0e800",
+      "b838107070f0d400",
+      "b030103070e86800",
+      "b0103030a8d0c000"
+    ],
+    "similarity_score": 0.733
   }
 ]

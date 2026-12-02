@@ -53,3 +53,4 @@
 | 2026-12-01 | The Mpemba effect and quantum anomalous thermal relaxation in supercooled water lattices | 2d-motion | Why Cold Water Boils From The Inside #shorts | [Zapier Release] why-cold-water-boils-from-the-insid.mp4 |
 | 2026-12-01 | Surviving a lightning strike using ground current potential and the bunny hop escape | stick-story | Escape A Deadly Ground Strike #shorts | [Zapier Release] escape-a-deadly-ground-strike.mp4 |
 | 2026-12-02 | The physics of white dwarf star collisions and Type Ia supernovae | 2d-motion | When Dead Stars Collide #shorts | [Zapier Release] when-dead-stars-collide.mp4 |
+| 2026-12-02 | Aerogel thermal insulation and the impossible physics of the world's lightest solid | 2d-motion | The Solid That Defies Heat #shorts | [Zapier Release] the-solid-that-defies-heat.mp4 |
