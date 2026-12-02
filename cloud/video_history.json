@@ -1038,5 +1038,36 @@
       "d0c934307137f4dc"
     ],
     "similarity_score": 0.708
+  },
+  {
+    "title": "When Dead Stars Collide #shorts",
+    "topic": "The physics of white dwarf star collisions and Type Ia supernovae",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 26.19,
+    "lufs": -14.14,
+    "scene_sequence": [
+      "HOOK_ASTEROID_FIELD",
+      "MECH_ASTEROID_FIELD",
+      "BIG_STAT_METRIC",
+      "METRIC_TELEMETRY",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "4d066fc1916bab7d2831126383cab62f326cc71ffe708f196a1ecc081388526d",
+    "frame_hashes": [
+      "0c0020370f372300",
+      "4c0424080c4d2500",
+      "4c0010080c171600",
+      "1c000f4d001e0600",
+      "1c000f0d00371300",
+      "1e008e0f00371300",
+      "0c003c34001f1600",
+      "0c16363800173700",
+      "0e00120000333300",
+      "0f040c094f333300"
+    ],
+    "similarity_score": 0.781
   }
 ]

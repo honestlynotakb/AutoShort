@@ -374,6 +374,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-01T07:53:49.382258+00:00"
+    },
+    "slot1-20261202042106-3632": {
+      "run_id": "slot1-20261202042106-3632",
+      "topic": "The physics of white dwarf star collisions and Type Ia supernovae",
+      "title": "When Dead Stars Collide #shorts",
+      "video_hash": "4d066fc1916bab7d2831126383cab62f326cc71ffe708f196a1ecc081388526d",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-dead-stars-collide.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-02T04:24:37.895865+00:00"
     }
   },
   "by_video_hash": {
@@ -750,6 +761,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-01T07:53:49.382258+00:00"
+    },
+    "4d066fc1916bab7d2831126383cab62f326cc71ffe708f196a1ecc081388526d": {
+      "run_id": "slot1-20261202042106-3632",
+      "topic": "The physics of white dwarf star collisions and Type Ia supernovae",
+      "title": "When Dead Stars Collide #shorts",
+      "video_hash": "4d066fc1916bab7d2831126383cab62f326cc71ffe708f196a1ecc081388526d",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-dead-stars-collide.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-02T04:24:37.895865+00:00"
     }
   }
 }

@@ -1052,6 +1052,65 @@
         "index.html": "2d1a0993ab198d460272bd5cd71e006cf9a29e20866387ffdfb3bfe905ca75b7"
       },
       "recorded_at": "2026-12-01T07:53:49.375501+00:00"
+    },
+    {
+      "run_id": "slot1-20261202042106-3632",
+      "asset_seed": "f00240f5b0856e88",
+      "project_dir_name": "slot1-20261202042106-3632_when-dead-stars-collide",
+      "title": "When Dead Stars Collide #shorts",
+      "topic": "The physics of white dwarf star collisions and Type Ia supernovae",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "ASTEROID_FIELD",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ASTEROID_FIELD",
+        "MECH_ASTEROID_FIELD",
+        "BIG_STAT_METRIC",
+        "METRIC_TELEMETRY",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "DEAD STAR COLLISION",
+        "WHEN DEAD STARS COLLIDE",
+        "WHEN DEAD STARS",
+        "WHITE DWARF ORBIT",
+        "WHITE DWARFS SPIRAL",
+        "CHANDRASEKHAR LIMIT",
+        "144 SOLAR",
+        "MASS THRESHOLD",
+        "TYPE IA SUPERNOVA",
+        "5 BILLION SUNS",
+        "PEAK LUMINOSITY",
+        "TOTAL ANNIHILATION",
+        "STELLAR MYSTERY",
+        "ZERO CORE LEFT"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 196.0,
+        "bpm": 90,
+        "music_seed": 28142
+      },
+      "shots_sha256": "45ba40c9f632b49635ee06c7a0bbd8ccf5cd3175f84cbb4e4b1a74173afefd86",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "45ba40c9f632b49635ee06c7a0bbd8ccf5cd3175f84cbb4e4b1a74173afefd86",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "e93c0de0ebc8034c2aeecc44b0f82edc54c2ff1f9cb75c52ffa35a142cba33e3",
+        "index.html": "a85d529c0fc62992cf007ad49a107834182180a5543bd177c225a623d9e6b731"
+      },
+      "recorded_at": "2026-12-02T04:24:37.886140+00:00"
     }
   ]
 }

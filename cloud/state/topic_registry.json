@@ -756,6 +756,25 @@
       "status": "published",
       "published_at": "2026-12-01T07:53:49.383722+00:00",
       "youtube_url": "[Zapier Release] escape-a-deadly-ground-strike.mp4"
+    },
+    "escape a deadly ground strike": {
+      "topic": "Escape A Deadly Ground Strike #shorts",
+      "title": "Escape A Deadly Ground Strike #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-01",
+      "youtube_url": "[Zapier Release] escape-a-deadly-ground-strike.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-escape a dea"
+    },
+    "the physics of white dwarf star collisions and type ia supernovae": {
+      "topic": "The physics of white dwarf star collisions and Type Ia supernovae",
+      "title": "When Dead Stars Collide #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261202042106-3632",
+      "status": "published",
+      "published_at": "2026-12-02T04:24:37.897334+00:00",
+      "youtube_url": "[Zapier Release] when-dead-stars-collide.mp4"
     }
   }
 }
