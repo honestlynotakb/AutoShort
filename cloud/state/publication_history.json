@@ -396,6 +396,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-02T11:51:53.447440+00:00"
+    },
+    "slot3-20261202142944-3456": {
+      "run_id": "slot3-20261202142944-3456",
+      "topic": "Surviving a rogue wave using ship heading physics",
+      "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "video_hash": "424f44f408de7cfa42612e81645519f68355c782b1a66508f2b23efe7d0f3ec6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] outrun-a-100-foot-rogue-wave.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-02T14:33:32.219113+00:00"
     }
   },
   "by_video_hash": {
@@ -794,6 +805,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-02T11:51:53.447440+00:00"
+    },
+    "424f44f408de7cfa42612e81645519f68355c782b1a66508f2b23efe7d0f3ec6": {
+      "run_id": "slot3-20261202142944-3456",
+      "topic": "Surviving a rogue wave using ship heading physics",
+      "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "video_hash": "424f44f408de7cfa42612e81645519f68355c782b1a66508f2b23efe7d0f3ec6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] outrun-a-100-foot-rogue-wave.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-02T14:33:32.219113+00:00"
     }
   }
 }

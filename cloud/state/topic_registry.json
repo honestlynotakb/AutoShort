@@ -794,6 +794,25 @@
       "status": "published",
       "published_at": "2026-12-02T11:51:53.451395+00:00",
       "youtube_url": "[Zapier Release] the-solid-that-defies-heat.mp4"
+    },
+    "the solid that defies heat": {
+      "topic": "The Solid That Defies Heat #shorts",
+      "title": "The Solid That Defies Heat #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-02",
+      "youtube_url": "[Zapier Release] the-solid-that-defies-heat.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-the solid th"
+    },
+    "surviving a rogue wave using ship heading physics": {
+      "topic": "Surviving a rogue wave using ship heading physics",
+      "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261202142944-3456",
+      "status": "published",
+      "published_at": "2026-12-02T14:33:32.220429+00:00",
+      "youtube_url": "[Zapier Release] outrun-a-100-foot-rogue-wave.mp4"
     }
   }
 }

@@ -1169,6 +1169,65 @@
         "index.html": "7030b8b209108d7a4169cae498800ebcbc7e8305cc5812b1a6fa4f2fbe24f914"
       },
       "recorded_at": "2026-12-02T11:51:53.433366+00:00"
+    },
+    {
+      "run_id": "slot3-20261202142944-3456",
+      "asset_seed": "29a0082ffce1227f",
+      "project_dir_name": "slot3-20261202142944-3456_outrun-a-100-foot-rogue-wave",
+      "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "topic": "Surviving a rogue wave using ship heading physics",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "cryo_cyber",
+      "focal_vector": "ATOMIC_LATTICE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ATOMIC_LATTICE",
+        "HAZARD_TWIST",
+        "WAVE_OSCILLATION",
+        "VECTOR_CALLOUT_ATOMIC_LATTICE",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "ROGUE WAVE MECHANICS",
+        "OUTRUN A 100-FOOT ROGUE WAVE",
+        "OUTRUN A 100-FOOT",
+        "CURRENT COLLISION",
+        "BROACHING HAZARD",
+        "DIRECTLY AWAY CAUSES WAVE",
+        "BOW INTERCEPTION",
+        "45°",
+        "OPTIMAL ANGLE",
+        "HULL INTEGRITY",
+        "SLICES CREST",
+        "WEIGHT SNAPS",
+        "SURVIVAL REFLEX",
+        "CUT THE CREST"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 82,
+        "music_seed": 49892
+      },
+      "shots_sha256": "fa2c2182f77b5f97042a290b1a7c1ae59e0b36a20efc6d3933d4b93245793574",
+      "file_hashes": {
+        "src/core/kit2d.js": "8a89c942a13d19336a3da20104b38f71790eae23b914980c5d93c964f042a4e2",
+        "src/shots.js": "fa2c2182f77b5f97042a290b1a7c1ae59e0b36a20efc6d3933d4b93245793574",
+        "src/main.js": "2acf7523e2fb63994893f0fbb91304f58844c922bb88aeeaebfd0457b691ffe7",
+        "tools/mix.py": "bc7c6711aa96125a5096ab2a8975983f0794f9c4210bdce75ac9d0f35016a016",
+        "index.html": "0407327744f2e7988ee8bbd95c63a6d8accc980478aa976f9095389e0c2c6333"
+      },
+      "recorded_at": "2026-12-02T14:33:32.210626+00:00"
     }
   ]
 }

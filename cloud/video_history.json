@@ -1100,5 +1100,36 @@
       "b0103030a8d0c000"
     ],
     "similarity_score": 0.733
+  },
+  {
+    "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+    "topic": "Surviving a rogue wave using ship heading physics",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "cryo_cyber",
+    "duration_sec": 26.88,
+    "lufs": -14.23,
+    "scene_sequence": [
+      "HOOK_ATOMIC_LATTICE",
+      "HAZARD_TWIST",
+      "WAVE_OSCILLATION",
+      "VECTOR_CALLOUT_ATOMIC_LATTICE",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "424f44f408de7cfa42612e81645519f68355c782b1a66508f2b23efe7d0f3ec6",
+    "frame_hashes": [
+      "8ea5173b4f0d0f40",
+      "4e058c0f5f171740",
+      "4e060c0b5f171740",
+      "1e054f39001f4b00",
+      "8e453107c0073b80",
+      "4eb51706402b1240",
+      "0eb5170b4d371f80",
+      "4ea5170a8e0f0b80",
+      "4fa517026f0f0b80",
+      "4fa71707079696c0"
+    ],
+    "similarity_score": 0.727
   }
 ]
