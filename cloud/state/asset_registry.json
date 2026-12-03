@@ -1345,6 +1345,77 @@
         "index.html": "cadece8988a42eae976a48ecef82af806cb8f116ed49cc4930bf1009f43949f9"
       },
       "recorded_at": "2026-12-03T15:55:25.879603+00:00"
+    },
+    {
+      "run_id": "slot3-20261203184742-3397",
+      "asset_seed": "46e82fcf1066e5e7",
+      "project_dir_name": "slot3-20261203184742-3397_trapped-in-a-flooded-cave",
+      "title": "Trapped In A Flooded Cave? #shorts",
+      "topic": "Surviving a flash flood inside a collapsing cave system using air dome pockets",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "CAVE FLOOD",
+        "FLASH FLOOD",
+        "SURGE SPEED",
+        "SURGES NARROW",
+        "CURRENT FORCE",
+        "AGAINST VIOLENT",
+        "AIR POCKET",
+        "SEEK RISING",
+        "GAS TOXICITY",
+        "DIOXIDE QUICKLY",
+        "BUBBLE",
+        "BUBBLE LIFELINE",
+        "LOOP START",
+        "QUESTION SURVIVE"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 86,
+        "music_seed": 17098
+      },
+      "shots_sha256": "50be643387d72264521d9f130b11898b32c80c3d5ef11b4c6a98fd3ad396d16c",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "50be643387d72264521d9f130b11898b32c80c3d5ef11b4c6a98fd3ad396d16c",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "b6d8ed380070356e809bf7537e34adc0f1bcc2d7aecc4403c50bc2920ff5dff6",
+        "index.html": "9aa37a68d76e7b1fa8b88f594a6abaca168bbf6dd56358c143b8fb1e8bea1fd5"
+      },
+      "recorded_at": "2026-12-03T18:52:30.999377+00:00"
     }
   ]
 }

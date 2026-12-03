@@ -851,6 +851,25 @@
       "status": "published",
       "published_at": "2026-12-03T15:55:25.891433+00:00",
       "youtube_url": "[Zapier Release] the-glass-that-floats-forever.mp4"
+    },
+    "the glass that floats forever": {
+      "topic": "The Glass That Floats Forever #shorts",
+      "title": "The Glass That Floats Forever #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-03",
+      "youtube_url": "[Zapier Release] the-glass-that-floats-forever.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-the glass th"
+    },
+    "surviving a flash flood inside a collapsing cave system using air dome pockets": {
+      "topic": "Surviving a flash flood inside a collapsing cave system using air dome pockets",
+      "title": "Trapped In A Flooded Cave? #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261203184742-3397",
+      "status": "published",
+      "published_at": "2026-12-03T18:52:31.005648+00:00",
+      "youtube_url": "[Zapier Release] trapped-in-a-flooded-cave.mp4"
     }
   }
 }

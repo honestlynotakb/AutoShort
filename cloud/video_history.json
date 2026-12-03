@@ -1193,5 +1193,42 @@
       "0d0e0e0fcc0b3380"
     ],
     "similarity_score": 0.725
+  },
+  {
+    "title": "Trapped In A Flooded Cave? #shorts",
+    "topic": "Surviving a flash flood inside a collapsing cave system using air dome pockets",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 35.88,
+    "lufs": -14.09,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "f6406cb719db1671e4d0f7ed8a6f108425765cfd637857981c0926f1e3859c15",
+    "frame_hashes": [
+      "696931323074f4d4",
+      "863929446cb40f0e",
+      "1699213520e01313",
+      "f0f18c4c6be3eaba",
+      "0e89294c68b04f4b",
+      "0e89333324621d4c",
+      "e8e933323272caac",
+      "6969baca6d666969",
+      "0c4933b324d01343",
+      "e0e9343071b1f098"
+    ],
+    "similarity_score": 0.681
   }
 ]

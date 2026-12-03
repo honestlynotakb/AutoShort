@@ -429,6 +429,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-03T15:55:25.889954+00:00"
+    },
+    "slot3-20261203184742-3397": {
+      "run_id": "slot3-20261203184742-3397",
+      "topic": "Surviving a flash flood inside a collapsing cave system using air dome pockets",
+      "title": "Trapped In A Flooded Cave? #shorts",
+      "video_hash": "f6406cb719db1671e4d0f7ed8a6f108425765cfd637857981c0926f1e3859c15",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] trapped-in-a-flooded-cave.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-03T18:52:31.004526+00:00"
     }
   },
   "by_video_hash": {
@@ -860,6 +871,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-03T15:55:25.889954+00:00"
+    },
+    "f6406cb719db1671e4d0f7ed8a6f108425765cfd637857981c0926f1e3859c15": {
+      "run_id": "slot3-20261203184742-3397",
+      "topic": "Surviving a flash flood inside a collapsing cave system using air dome pockets",
+      "title": "Trapped In A Flooded Cave? #shorts",
+      "video_hash": "f6406cb719db1671e4d0f7ed8a6f108425765cfd637857981c0926f1e3859c15",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] trapped-in-a-flooded-cave.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-03T18:52:31.004526+00:00"
     }
   }
 }
