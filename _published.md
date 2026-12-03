@@ -56,3 +56,4 @@
 | 2026-12-02 | Aerogel thermal insulation and the impossible physics of the world's lightest solid | 2d-motion | The Solid That Defies Heat #shorts | [Zapier Release] the-solid-that-defies-heat.mp4 |
 | 2026-12-02 | Surviving a rogue wave using ship heading physics | 2d-motion | Outrun A 100-Foot Rogue Wave? #shorts | [Zapier Release] outrun-a-100-foot-rogue-wave.mp4 |
 | 2026-12-03 | The acoustic levitation of objects in space using sound pressure waves in nebulae | 2d-motion | Can Sound Float Objects In Space? #shorts | [Zapier Release] can-sound-float-objects-in-space.mp4 |
+| 2026-12-03 | Quantum locking of superconductors over magnetic tracks | 2d-motion | The Glass That Floats Forever #shorts | [Zapier Release] the-glass-that-floats-forever.mp4 |

@@ -304,6 +304,14 @@
       "line_count": 6,
       "created_at": "2026-12-03T09:02:08.017117+00:00",
       "sha256": "642fa4ec9fd14c25a12b0c555b5b42fc1d4af660cea614df210faf77e20613eb"
+    },
+    "65194d2c50e6dcef1a2695e3ffa6656f0ff17b58debf1d2629b45f581a1a1fe8": {
+      "topic": "Quantum locking of superconductors over magnetic tracks",
+      "title": "The Glass That Floats Forever #shorts",
+      "full_text": "What if a cold crystal could freeze mid-air without falling? Supercool a ceramic disc with liquid nitrogen to minus 196 degrees. Place it above a magnetic track and watch the invisible flux tubes trap it. It stays locked in space upside down, sideways, or spinning in a permanent loop. It defies gravity not by pushing away, but because magnetic lines cannot escape. Leaving you to wonder...",
+      "line_count": 6,
+      "created_at": "2026-12-03T15:55:25.882176+00:00",
+      "sha256": "65194d2c50e6dcef1a2695e3ffa6656f0ff17b58debf1d2629b45f581a1a1fe8"
     }
   }
 }

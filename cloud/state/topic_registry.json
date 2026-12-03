@@ -832,6 +832,25 @@
       "status": "published",
       "published_at": "2026-12-03T09:02:08.025769+00:00",
       "youtube_url": "[Zapier Release] can-sound-float-objects-in-space.mp4"
+    },
+    "can sound float objects in space": {
+      "topic": "Can Sound Float Objects In Space? #shorts",
+      "title": "Can Sound Float Objects In Space? #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-03",
+      "youtube_url": "[Zapier Release] can-sound-float-objects-in-space.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-can sound fl"
+    },
+    "quantum locking of superconductors over magnetic tracks": {
+      "topic": "Quantum locking of superconductors over magnetic tracks",
+      "title": "The Glass That Floats Forever #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261203155220-3613",
+      "status": "published",
+      "published_at": "2026-12-03T15:55:25.891433+00:00",
+      "youtube_url": "[Zapier Release] the-glass-that-floats-forever.mp4"
     }
   }
 }

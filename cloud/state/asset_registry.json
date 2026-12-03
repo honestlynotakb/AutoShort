@@ -1287,6 +1287,64 @@
         "index.html": "910f95642f33099f60fe10be2900d99894d5e4ab837e99b93f1ecff23b3e83b7"
       },
       "recorded_at": "2026-12-03T09:02:08.015381+00:00"
+    },
+    {
+      "run_id": "slot2-20261203155220-3613",
+      "asset_seed": "25f000bf965a2190",
+      "project_dir_name": "slot2-20261203155220-3613_the-glass-that-floats-forever",
+      "title": "The Glass That Floats Forever #shorts",
+      "topic": "Quantum locking of superconductors over magnetic tracks",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "MOLECULAR_SIM",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_MOLECULAR_SIM",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_MOLECULAR_SIM",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "QUANTUM LOCKING",
+        "THE GLASS THAT FLOATS FOREVER",
+        "THE GLASS THAT FLOATS",
+        "LIQUID NITROGEN",
+        "-196°C",
+        "SUPERCOOLING",
+        "MAGNETIC FLUX",
+        "ABOVE MAGNETIC TRACK WAVE",
+        "SPATIAL LOCK",
+        "FLUX PINNING",
+        "DEFIES",
+        "PERMANENT HOLD",
+        "ZERO FRICTION"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 74,
+        "music_seed": 10235
+      },
+      "shots_sha256": "d6fe67a91775807be43f3b571d0ffb7f90b83029eb4a8a9288f3d1b4c9179897",
+      "file_hashes": {
+        "src/core/kit2d.js": "01fc83a7b666fd7b1303f44d62475dd724caec1658df1fb3506ce67bb800f330",
+        "src/shots.js": "d6fe67a91775807be43f3b571d0ffb7f90b83029eb4a8a9288f3d1b4c9179897",
+        "src/main.js": "43757949edb00422a6e8b91ca3f01b9646abc0387ca275a804759fbe15455bfe",
+        "tools/mix.py": "ee8c2ced509f88781946ab8d6442eb9833649e126812a7b69a737c83fcccca2e",
+        "index.html": "cadece8988a42eae976a48ecef82af806cb8f116ed49cc4930bf1009f43949f9"
+      },
+      "recorded_at": "2026-12-03T15:55:25.879603+00:00"
     }
   ]
 }
