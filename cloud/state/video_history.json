@@ -1131,5 +1131,36 @@
       "4fa71707079696c0"
     ],
     "similarity_score": 0.727
+  },
+  {
+    "title": "Can Sound Float Objects In Space? #shorts",
+    "topic": "The acoustic levitation of objects in space using sound pressure waves in nebulae",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "solar_stellar",
+    "duration_sec": 26.58,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "HOOK_ASTEROID_FIELD",
+      "MECH_ASTEROID_FIELD",
+      "BIG_STAT_METRIC",
+      "METRIC_TELEMETRY",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "3ef5aba1666ce5fe6043e832c0f95a90e3353c301bcfe83b20fae17974604e46",
+    "frame_hashes": [
+      "8c0424370f4d5300",
+      "4c0424280c795b00",
+      "4c101c080c797b00",
+      "0c004d4d00335b00",
+      "1c004d4d00337b00",
+      "0c000d0d00335b00",
+      "4c001e2c04335300",
+      "0c161e3c00335300",
+      "0e040c0f5f232700",
+      "0f042623375b5b00"
+    ],
+    "similarity_score": 0.819
   }
 ]

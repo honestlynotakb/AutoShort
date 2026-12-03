@@ -1228,6 +1228,65 @@
         "index.html": "0407327744f2e7988ee8bbd95c63a6d8accc980478aa976f9095389e0c2c6333"
       },
       "recorded_at": "2026-12-02T14:33:32.210626+00:00"
+    },
+    {
+      "run_id": "slot1-20261203085844-3630",
+      "asset_seed": "30b57d505466fd1e",
+      "project_dir_name": "slot1-20261203085844-3630_can-sound-float-objects-in-space",
+      "title": "Can Sound Float Objects In Space? #shorts",
+      "topic": "The acoustic levitation of objects in space using sound pressure waves in nebulae",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "ASTEROID_FIELD",
+      "has_subcuts": false,
+      "scene_sequence": [
+        "HOOK_ASTEROID_FIELD",
+        "MECH_ASTEROID_FIELD",
+        "BIG_STAT_METRIC",
+        "METRIC_TELEMETRY",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "SOUND LEVITATION",
+        "CAN SOUND FLOAT OBJECTS IN SPACE",
+        "CAN SOUND FLOAT",
+        "STELLAR NEBULA",
+        "STELLAR NEBULAE",
+        "SUPERSONIC DUST",
+        "MACH 5",
+        "WAVE SPEED",
+        "NODAL TRAPS",
+        "ZERO-G",
+        "FORCE BALANCE",
+        "COSMIC SCAFFOLD",
+        "ACOUSTIC VACUUM",
+        "SOUND LIFTS MATTER"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 196.0,
+        "bpm": 86,
+        "music_seed": 96825
+      },
+      "shots_sha256": "ae805bbcbf8ef56a1bb39631828a1e59fb59f9d72faaf144eaf728095e00f4fc",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "ae805bbcbf8ef56a1bb39631828a1e59fb59f9d72faaf144eaf728095e00f4fc",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "f80608d63e9010bff38d725fe3807feb8c6da37cfbe507f6505fe010673de576",
+        "index.html": "910f95642f33099f60fe10be2900d99894d5e4ab837e99b93f1ecff23b3e83b7"
+      },
+      "recorded_at": "2026-12-03T09:02:08.015381+00:00"
     }
   ]
 }

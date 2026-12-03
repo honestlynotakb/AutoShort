@@ -407,6 +407,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-02T14:33:32.219113+00:00"
+    },
+    "slot1-20261203085844-3630": {
+      "run_id": "slot1-20261203085844-3630",
+      "topic": "The acoustic levitation of objects in space using sound pressure waves in nebulae",
+      "title": "Can Sound Float Objects In Space? #shorts",
+      "video_hash": "3ef5aba1666ce5fe6043e832c0f95a90e3353c301bcfe83b20fae17974604e46",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] can-sound-float-objects-in-space.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-03T09:02:08.024229+00:00"
     }
   },
   "by_video_hash": {
@@ -816,6 +827,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-02T14:33:32.219113+00:00"
+    },
+    "3ef5aba1666ce5fe6043e832c0f95a90e3353c301bcfe83b20fae17974604e46": {
+      "run_id": "slot1-20261203085844-3630",
+      "topic": "The acoustic levitation of objects in space using sound pressure waves in nebulae",
+      "title": "Can Sound Float Objects In Space? #shorts",
+      "video_hash": "3ef5aba1666ce5fe6043e832c0f95a90e3353c301bcfe83b20fae17974604e46",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] can-sound-float-objects-in-space.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-03T09:02:08.024229+00:00"
     }
   }
 }

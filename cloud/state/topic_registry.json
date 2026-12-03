@@ -813,6 +813,25 @@
       "status": "published",
       "published_at": "2026-12-02T14:33:32.220429+00:00",
       "youtube_url": "[Zapier Release] outrun-a-100-foot-rogue-wave.mp4"
+    },
+    "outrun a 100foot rogue wave": {
+      "topic": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "title": "Outrun A 100-Foot Rogue Wave? #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-02",
+      "youtube_url": "[Zapier Release] outrun-a-100-foot-rogue-wave.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-outrun a 100"
+    },
+    "the acoustic levitation of objects in space using sound pressure waves in nebulae": {
+      "topic": "The acoustic levitation of objects in space using sound pressure waves in nebulae",
+      "title": "Can Sound Float Objects In Space? #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261203085844-3630",
+      "status": "published",
+      "published_at": "2026-12-03T09:02:08.025769+00:00",
+      "youtube_url": "[Zapier Release] can-sound-float-objects-in-space.mp4"
     }
   }
 }
