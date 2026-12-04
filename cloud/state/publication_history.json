@@ -440,6 +440,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-03T18:52:31.004526+00:00"
+    },
+    "slot1-20261204155449-3693": {
+      "run_id": "slot1-20261204155449-3693",
+      "topic": "What happens if a neutron star passes through the Earth's atmosphere",
+      "title": "When A Neutron Star Hits Earth #shorts",
+      "video_hash": "2dbd5375485eaa7ed20a991cf1cd1dcdf5f4b92c1920fa2445508ec892a7c627",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-neutron-star-hits-earth.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-04T15:58:52.043767+00:00"
     }
   },
   "by_video_hash": {
@@ -882,6 +893,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-03T18:52:31.004526+00:00"
+    },
+    "2dbd5375485eaa7ed20a991cf1cd1dcdf5f4b92c1920fa2445508ec892a7c627": {
+      "run_id": "slot1-20261204155449-3693",
+      "topic": "What happens if a neutron star passes through the Earth's atmosphere",
+      "title": "When A Neutron Star Hits Earth #shorts",
+      "video_hash": "2dbd5375485eaa7ed20a991cf1cd1dcdf5f4b92c1920fa2445508ec892a7c627",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-neutron-star-hits-earth.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-04T15:58:52.043767+00:00"
     }
   }
 }

@@ -1416,6 +1416,65 @@
         "index.html": "9aa37a68d76e7b1fa8b88f594a6abaca168bbf6dd56358c143b8fb1e8bea1fd5"
       },
       "recorded_at": "2026-12-03T18:52:30.999377+00:00"
+    },
+    {
+      "run_id": "slot1-20261204155449-3693",
+      "asset_seed": "5c77af6c4cd016b2",
+      "project_dir_name": "slot1-20261204155449-3693_when-a-neutron-star-hits-earth",
+      "title": "When A Neutron Star Hits Earth #shorts",
+      "topic": "What happens if a neutron star passes through the Earth's atmosphere",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "BLACK_HOLE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_BLACK_HOLE",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_BLACK_HOLE",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX"
+      ],
+      "card_texts": [
+        "NEUTRON STAR IMPACT",
+        "WHEN A NEUTRON STAR HITS EARTH",
+        "WHEN A NEUTRON STAR",
+        "20 KM DIAMETER",
+        "14 SOLS",
+        "STELLAR DENSITY",
+        "GRAVITATIONAL SHEAR",
+        "10^14 G",
+        "TIDAL FORCES",
+        "CRUST DESTRUCTION",
+        "DISK ACCRETION",
+        "EARTH",
+        "TOTAL ERASURE",
+        "LEAVING BEHIND DEBRIS"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 246.9,
+        "bpm": 74,
+        "music_seed": 54056
+      },
+      "shots_sha256": "5cf44902b173db599309dac300a3ce36d00eb4790612f4fbebaf42fb05ffe31e",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "5cf44902b173db599309dac300a3ce36d00eb4790612f4fbebaf42fb05ffe31e",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "891b310f2b840970b9bc71e9823360352aa2dcdde4e7c49a0e329267f5b45e2b",
+        "index.html": "cdbb685c74b7de84f014ff3b845508a8a0d6fdb88434dfc690836d23a02344f5"
+      },
+      "recorded_at": "2026-12-04T15:58:52.024249+00:00"
     }
   ]
 }

@@ -870,6 +870,25 @@
       "status": "published",
       "published_at": "2026-12-03T18:52:31.005648+00:00",
       "youtube_url": "[Zapier Release] trapped-in-a-flooded-cave.mp4"
+    },
+    "trapped in a flooded cave": {
+      "topic": "Trapped In A Flooded Cave? #shorts",
+      "title": "Trapped In A Flooded Cave? #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-03",
+      "youtube_url": "[Zapier Release] trapped-in-a-flooded-cave.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-trapped in a"
+    },
+    "what happens if a neutron star passes through the earths atmosphere": {
+      "topic": "What happens if a neutron star passes through the Earth's atmosphere",
+      "title": "When A Neutron Star Hits Earth #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261204155449-3693",
+      "status": "published",
+      "published_at": "2026-12-04T15:58:52.045683+00:00",
+      "youtube_url": "[Zapier Release] when-a-neutron-star-hits-earth.mp4"
     }
   }
 }

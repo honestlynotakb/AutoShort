@@ -1230,5 +1230,36 @@
       "e0e9343071b1f098"
     ],
     "similarity_score": 0.681
+  },
+  {
+    "title": "When A Neutron Star Hits Earth #shorts",
+    "topic": "What happens if a neutron star passes through the Earth's atmosphere",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 27.96,
+    "lufs": -14.14,
+    "scene_sequence": [
+      "HOOK_BLACK_HOLE",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_BLACK_HOLE",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "2dbd5375485eaa7ed20a991cf1cd1dcdf5f4b92c1920fa2445508ec892a7c627",
+    "frame_hashes": [
+      "869733320f6f2b00",
+      "4c0e33970c331b00",
+      "0e1e2333861b1b00",
+      "1e0e33970c2b2300",
+      "1c004d4d002b2300",
+      "1c0f330f002f2e00",
+      "0c040c0b1f2f2e00",
+      "4c8f33170e0f0f00",
+      "0e85b3124d0f0f00",
+      "4f1616170f376700"
+    ],
+    "similarity_score": 0.756
   }
 ]
