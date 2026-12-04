@@ -1293,5 +1293,43 @@
       "0f0c0e13231e1600"
     ],
     "similarity_score": 0.761
+  },
+  {
+    "title": "Why Quicksand Can't Drown You #shorts",
+    "topic": "The physics of quicksand entrapment and buoyancy limits",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 36.53,
+    "lufs": -14.06,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "d223b6607001b15e91b22c3b8defc46f866b794bf8c96b266ec64ddc08e9aaa6",
+    "frame_hashes": [
+      "e0e933323131a28e",
+      "862969c6ec300703",
+      "d8c82b242225e69a",
+      "068b49cc51319496",
+      "068933b32561a8a0",
+      "c4c933323273c8e4",
+      "8e6969446cb41333",
+      "606919262225a498",
+      "32314ccc6b61e6b6",
+      "696914b07137b2aa"
+    ],
+    "similarity_score": 0.641
   }
 ]

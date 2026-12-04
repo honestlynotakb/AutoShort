@@ -462,6 +462,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-04T21:34:22.483985+00:00"
+    },
+    "slot3-20261204235229-3617": {
+      "run_id": "slot3-20261204235229-3617",
+      "topic": "The physics of quicksand entrapment and buoyancy limits",
+      "title": "Why Quicksand Can't Drown You #shorts",
+      "video_hash": "d223b6607001b15e91b22c3b8defc46f866b794bf8c96b266ec64ddc08e9aaa6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-quicksand-can-t-drown-you.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-04T23:59:48.579973+00:00"
     }
   },
   "by_video_hash": {
@@ -926,6 +937,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-04T21:34:22.483985+00:00"
+    },
+    "d223b6607001b15e91b22c3b8defc46f866b794bf8c96b266ec64ddc08e9aaa6": {
+      "run_id": "slot3-20261204235229-3617",
+      "topic": "The physics of quicksand entrapment and buoyancy limits",
+      "title": "Why Quicksand Can't Drown You #shorts",
+      "video_hash": "d223b6607001b15e91b22c3b8defc46f866b794bf8c96b266ec64ddc08e9aaa6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-quicksand-can-t-drown-you.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-04T23:59:48.579973+00:00"
     }
   }
 }

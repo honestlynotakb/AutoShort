@@ -1539,6 +1539,81 @@
         "index.html": "8d071a2fada0e483c58f7cfaf9b3dc923436dc6eaed756f37c67031a3457c21f"
       },
       "recorded_at": "2026-12-04T21:34:22.472851+00:00"
+    },
+    {
+      "run_id": "slot3-20261204235229-3617",
+      "asset_seed": "13a4e869a1c6e263",
+      "project_dir_name": "slot3-20261204235229-3617_why-quicksand-can-t-drown-you",
+      "title": "Why Quicksand Can't Drown You #shorts",
+      "topic": "The physics of quicksand entrapment and buoyancy limits",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "QUICKSAND",
+        "PULL ENTIRE BODY",
+        "FLUID DENSITY",
+        "SAYS QUICKSAND",
+        "ARCHIMEDES",
+        "BUOYANT ALWAYS",
+        "HYDROSTATIC",
+        "TRAP VACUUM SEAL",
+        "RESISTANCE",
+        "FOOT FREE REQUIRES",
+        "FORCE",
+        "POWER NEEDED LIFT",
+        "SHEAR",
+        "PACKS SAND",
+        "SURVIVAL",
+        "SLOWLY LEAN"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 82,
+        "music_seed": 61336
+      },
+      "shots_sha256": "3afb0fc9d2ec50d145e45b78e6c02b5058cdfbaaea8bfd7da87acf68c9c7674a",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "3afb0fc9d2ec50d145e45b78e6c02b5058cdfbaaea8bfd7da87acf68c9c7674a",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "40b2a4b6bf75d375652b51466c0078fcafe9230ad0dae254784085892a336009",
+        "index.html": "4bf8721296eb956f4db60b3c3aa1c3a0eaa07b3fb23e04deda43f1dbdf510fed"
+      },
+      "recorded_at": "2026-12-04T23:59:48.572475+00:00"
     }
   ]
 }
