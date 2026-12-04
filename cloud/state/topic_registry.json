@@ -889,6 +889,25 @@
       "status": "published",
       "published_at": "2026-12-04T15:58:52.045683+00:00",
       "youtube_url": "[Zapier Release] when-a-neutron-star-hits-earth.mp4"
+    },
+    "when a neutron star hits earth": {
+      "topic": "When A Neutron Star Hits Earth #shorts",
+      "title": "When A Neutron Star Hits Earth #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-04",
+      "youtube_url": "[Zapier Release] when-a-neutron-star-hits-earth.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when a neutr"
+    },
+    "time dilation and aging differences between your feet and head due to gravitational fields": {
+      "topic": "Time dilation and aging differences between your feet and head due to gravitational fields",
+      "title": "Your Feet Age Slower Than Your Head #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261204213027-3421",
+      "status": "published",
+      "published_at": "2026-12-04T21:34:22.485641+00:00",
+      "youtube_url": "[Zapier Release] your-feet-age-slower-than-your-head.mp4"
     }
   }
 }

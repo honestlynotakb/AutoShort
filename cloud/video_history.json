@@ -1261,5 +1261,37 @@
       "4f1616170f376700"
     ],
     "similarity_score": 0.756
+  },
+  {
+    "title": "Your Feet Age Slower Than Your Head #shorts",
+    "topic": "Time dilation and aging differences between your feet and head due to gravitational fields",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "nebula_violet",
+    "duration_sec": 42.6,
+    "lufs": -14.11,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "HAZARD_TWIST",
+      "BIG_STAT_METRIC",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "METRIC_COMPARISON",
+      "MECH_PLANETARY_ORBIT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "db95277ee5fc1ec40a131021a2917442a9aa9dc9312c38d6ab58f35ea2a9c2d6",
+    "frame_hashes": [
+      "9e184a2b4d232f00",
+      "96000e0c00070c00",
+      "0c0c0a2a00272700",
+      "1c004d4d000f0700",
+      "16040c0400175500",
+      "1e140a1b070e1e00",
+      "1e144c6a00595d00",
+      "16000e086d371200",
+      "0e0c0e0a0c1e1e00",
+      "0f0c0e13231e1600"
+    ],
+    "similarity_score": 0.761
   }
 ]

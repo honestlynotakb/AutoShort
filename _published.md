@@ -59,3 +59,4 @@
 | 2026-12-03 | Quantum locking of superconductors over magnetic tracks | 2d-motion | The Glass That Floats Forever #shorts | [Zapier Release] the-glass-that-floats-forever.mp4 |
 | 2026-12-03 | Surviving a flash flood inside a collapsing cave system using air dome pockets | stick-story | Trapped In A Flooded Cave? #shorts | [Zapier Release] trapped-in-a-flooded-cave.mp4 |
 | 2026-12-04 | What happens if a neutron star passes through the Earth's atmosphere | 2d-motion | When A Neutron Star Hits Earth #shorts | [Zapier Release] when-a-neutron-star-hits-earth.mp4 |
+| 2026-12-04 | Time dilation and aging differences between your feet and head due to gravitational fields | 2d-motion | Your Feet Age Slower Than Your Head #shorts | [Zapier Release] your-feet-age-slower-than-your-head.mp4 |

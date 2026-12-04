@@ -1475,6 +1475,70 @@
         "index.html": "cdbb685c74b7de84f014ff3b845508a8a0d6fdb88434dfc690836d23a02344f5"
       },
       "recorded_at": "2026-12-04T15:58:52.024249+00:00"
+    },
+    {
+      "run_id": "slot2-20261204213027-3421",
+      "asset_seed": "96491628c6489e91",
+      "project_dir_name": "slot2-20261204213027-3421_your-feet-age-slower-than-your-head",
+      "title": "Your Feet Age Slower Than Your Head #shorts",
+      "topic": "Time dilation and aging differences between your feet and head due to gravitational fields",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "nebula_violet",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "HAZARD_TWIST",
+        "BIG_STAT_METRIC",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "METRIC_COMPARISON",
+        "MECH_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "GRAVITATIONAL TIME",
+        "YOUR FEET AGE SLOWER THAN YOUR HEAD",
+        "YOUR FEET AGE SLOWER",
+        "SPACETIME CURVATURE",
+        "ELEVATION GRADIENT",
+        "98 M/S²",
+        "SURFACE GRAVITY",
+        "ATOMIC CLOCK PRECISION",
+        "90 BILLIONTHS",
+        "LIFETIME SECONDS",
+        "LIFETIME ACCUMULATION",
+        "EIGHTY-YEAR",
+        "ABOUT NINETY",
+        "RELATIVITY LIMIT",
+        "COSMIC SPEED LIMIT",
+        "HEAD VS FEET",
+        "FEET AGE SLOWER"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 261.6,
+        "bpm": 74,
+        "music_seed": 88665
+      },
+      "shots_sha256": "1b38707139311900bd38cc3c05911fa46e3c0af6109a4c4cf1a029611170ecd5",
+      "file_hashes": {
+        "src/core/kit2d.js": "00fd161f68794fa21b41a5ddbad73ddbd4ba1a45059e28b074857efbf5d0492e",
+        "src/shots.js": "1b38707139311900bd38cc3c05911fa46e3c0af6109a4c4cf1a029611170ecd5",
+        "src/main.js": "30507d4c4bc97a33bdd5e9d31c3d936c4021706f6d3c96709d656e5e2537ac23",
+        "tools/mix.py": "49a5bdab3ec157368547c5ac846b4192ed241c62a2a87ee65aeab9a84db8ad5b",
+        "index.html": "8d071a2fada0e483c58f7cfaf9b3dc923436dc6eaed756f37c67031a3457c21f"
+      },
+      "recorded_at": "2026-12-04T21:34:22.472851+00:00"
     }
   ]
 }
