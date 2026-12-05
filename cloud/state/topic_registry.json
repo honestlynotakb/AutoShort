@@ -927,6 +927,25 @@
       "status": "published",
       "published_at": "2026-12-04T23:59:48.581561+00:00",
       "youtube_url": "[Zapier Release] why-quicksand-can-t-drown-you.mp4"
+    },
+    "why quicksand cant drown you": {
+      "topic": "Why Quicksand Can't Drown You #shorts",
+      "title": "Why Quicksand Can't Drown You #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-04",
+      "youtube_url": "[Zapier Release] why-quicksand-can-t-drown-you.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why quicksan"
+    },
+    "the physics of a rogue black hole wandering silently through the milky way": {
+      "topic": "The physics of a rogue black hole wandering silently through the Milky Way",
+      "title": "When Invisible Black Holes Wander #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261205161948-3453",
+      "status": "published",
+      "published_at": "2026-12-05T16:24:06.934963+00:00",
+      "youtube_url": "[Zapier Release] when-invisible-black-holes-wander.mp4"
     }
   }
 }

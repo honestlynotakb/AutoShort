@@ -473,6 +473,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-04T23:59:48.579973+00:00"
+    },
+    "slot1-20261205161948-3453": {
+      "run_id": "slot1-20261205161948-3453",
+      "topic": "The physics of a rogue black hole wandering silently through the Milky Way",
+      "title": "When Invisible Black Holes Wander #shorts",
+      "video_hash": "96b72cdb834d8ed8a07cf5d1dcfa2f889f3ea871bb24146ebbadfd58901e2054",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-invisible-black-holes-wander.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-05T16:24:06.927369+00:00"
     }
   },
   "by_video_hash": {
@@ -948,6 +959,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-04T23:59:48.579973+00:00"
+    },
+    "96b72cdb834d8ed8a07cf5d1dcfa2f889f3ea871bb24146ebbadfd58901e2054": {
+      "run_id": "slot1-20261205161948-3453",
+      "topic": "The physics of a rogue black hole wandering silently through the Milky Way",
+      "title": "When Invisible Black Holes Wander #shorts",
+      "video_hash": "96b72cdb834d8ed8a07cf5d1dcfa2f889f3ea871bb24146ebbadfd58901e2054",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-invisible-black-holes-wander.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-05T16:24:06.927369+00:00"
     }
   }
 }

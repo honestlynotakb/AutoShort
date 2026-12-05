@@ -1331,5 +1331,37 @@
       "696914b07137b2aa"
     ],
     "similarity_score": 0.641
+  },
+  {
+    "title": "When Invisible Black Holes Wander #shorts",
+    "topic": "The physics of a rogue black hole wandering silently through the Milky Way",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "solar_stellar",
+    "duration_sec": 36.69,
+    "lufs": -14.02,
+    "scene_sequence": [
+      "HOOK_BLACK_HOLE",
+      "HAZARD_TWIST",
+      "BIG_STAT_METRIC",
+      "VECTOR_CALLOUT_BLACK_HOLE",
+      "METRIC_COMPARISON",
+      "MECH_BLACK_HOLE",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "96b72cdb834d8ed8a07cf5d1dcfa2f889f3ea871bb24146ebbadfd58901e2054",
+    "frame_hashes": [
+      "0f1db332050b2b00",
+      "4e060c0c0c696900",
+      "6c000c0800331300",
+      "4c004d0d00515100",
+      "1e07331f0a772300",
+      "1e0623929e652300",
+      "0e9b33370c0b2300",
+      "060fb20f67072300",
+      "0e0732930e713300",
+      "0f163217172b2b00"
+    ],
+    "similarity_score": 0.747
   }
 ]

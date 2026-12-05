@@ -1614,6 +1614,69 @@
         "index.html": "4bf8721296eb956f4db60b3c3aa1c3a0eaa07b3fb23e04deda43f1dbdf510fed"
       },
       "recorded_at": "2026-12-04T23:59:48.572475+00:00"
+    },
+    {
+      "run_id": "slot1-20261205161948-3453",
+      "asset_seed": "569608a3b9194639",
+      "project_dir_name": "slot1-20261205161948-3453_when-invisible-black-holes-wander",
+      "title": "When Invisible Black Holes Wander #shorts",
+      "topic": "The physics of a rogue black hole wandering silently through the Milky Way",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "BLACK_HOLE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_BLACK_HOLE",
+        "HAZARD_TWIST",
+        "BIG_STAT_METRIC",
+        "VECTOR_CALLOUT_BLACK_HOLE",
+        "METRIC_COMPARISON",
+        "MECH_BLACK_HOLE",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "ROGUE BLACK HOLE",
+        "WHEN INVISIBLE BLACK HOLES WANDER",
+        "WHEN INVISIBLE BLACK",
+        "STELLAR REMNANTS",
+        "ZERO LIGHT",
+        "EMIT",
+        "ZERO LIGHT DIRECT",
+        "GRAVITATIONAL LENSING",
+        "INSTEAD",
+        "OORT CLOUD PERTURBATION",
+        "CROSSED OORT",
+        "PLANETARY ORBITS",
+        "WARPED HORIZON",
+        "COMING ITSELF BEGAN",
+        "STELLAR COLLISION",
+        "INVISIBLE WANDERER"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 90,
+        "music_seed": 19915
+      },
+      "shots_sha256": "c705086686941503457f3eb8cd7ab86307ef6675fedeb75be327fe02dc062bd5",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "c705086686941503457f3eb8cd7ab86307ef6675fedeb75be327fe02dc062bd5",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "617c179ee564983f1a45869c845095ead9793101e7ae5436d9c2c7b48db2c4bf",
+        "index.html": "bf283ab324c31d6cfc73dee0bccd827ce7f5759d8b024ee11b4926fa0f7f0a4e"
+      },
+      "recorded_at": "2026-12-05T16:24:06.909800+00:00"
     }
   ]
 }

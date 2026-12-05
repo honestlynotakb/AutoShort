@@ -61,3 +61,4 @@
 | 2026-12-04 | What happens if a neutron star passes through the Earth's atmosphere | 2d-motion | When A Neutron Star Hits Earth #shorts | [Zapier Release] when-a-neutron-star-hits-earth.mp4 |
 | 2026-12-04 | Time dilation and aging differences between your feet and head due to gravitational fields | 2d-motion | Your Feet Age Slower Than Your Head #shorts | [Zapier Release] your-feet-age-slower-than-your-head.mp4 |
 | 2026-12-04 | The physics of quicksand entrapment and buoyancy limits | stick-story | Why Quicksand Can't Drown You #shorts | [Zapier Release] why-quicksand-can-t-drown-you.mp4 |
+| 2026-12-05 | The physics of a rogue black hole wandering silently through the Milky Way | 2d-motion | When Invisible Black Holes Wander #shorts | [Zapier Release] when-invisible-black-holes-wander.mp4 |
