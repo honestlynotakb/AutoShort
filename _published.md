@@ -63,3 +63,4 @@
 | 2026-12-04 | The physics of quicksand entrapment and buoyancy limits | stick-story | Why Quicksand Can't Drown You #shorts | [Zapier Release] why-quicksand-can-t-drown-you.mp4 |
 | 2026-12-05 | The physics of a rogue black hole wandering silently through the Milky Way | 2d-motion | When Invisible Black Holes Wander #shorts | [Zapier Release] when-invisible-black-holes-wander.mp4 |
 | 2026-12-05 | The bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun | 2d-motion | When Sound Creates A Star #shorts | [Zapier Release] when-sound-creates-a-star.mp4 |
+| 2026-12-05 | The 1-10-1 physiological rule of surviving sudden cold water immersion | stick-story | Why Freezing Water Kills in 60 Seconds #shorts | [Zapier Release] why-freezing-water-kills-in-60-seco.mp4 |

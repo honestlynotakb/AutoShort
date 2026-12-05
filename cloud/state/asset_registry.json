@@ -1738,6 +1738,75 @@
         "index.html": "670c4030bf3753396df8eccdfa7289beac0f8399b1dd1d307fe7afd9832ce905"
       },
       "recorded_at": "2026-12-05T21:21:08.813952+00:00"
+    },
+    {
+      "run_id": "slot3-20261205231012-3664",
+      "asset_seed": "c30678eb49921a88",
+      "project_dir_name": "slot3-20261205231012-3664_why-freezing-water-kills-in-60-seco",
+      "title": "Why Freezing Water Kills in 60 Seconds #shorts",
+      "topic": "The 1-10-1 physiological rule of surviving sudden cold water immersion",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "COLD",
+        "60 SECONDS",
+        "COLD SHOCK",
+        "VIOLENT COLD SHOCK",
+        "INVOLUNTARY",
+        "WATER TRIGGERS",
+        "THE 1-10-1",
+        "RELIES PRECISE",
+        "PHASE 1",
+        "1 MINUTE",
+        "PHASE 2 MOTOR",
+        "10 MINUTES",
+        "PHASE 3 CORE",
+        "60 MINUTES"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 293.7,
+        "bpm": 82,
+        "music_seed": 94201
+      },
+      "shots_sha256": "808669c2ae4c32b910cce47907abe7034572c84dd169c66588049866ca77a669",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "808669c2ae4c32b910cce47907abe7034572c84dd169c66588049866ca77a669",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "935964506d39be4241d9377eb0222b0537d8a71f6bd6e5028d219fc0c7e36a32",
+        "index.html": "7bb8f7d4afc699509d4b30e59110a5b62462521f3f882ca9f492261b50e44aef"
+      },
+      "recorded_at": "2026-12-05T23:15:43.788683+00:00"
     }
   ]
 }

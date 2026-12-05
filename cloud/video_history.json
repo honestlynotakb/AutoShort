@@ -1394,5 +1394,41 @@
       "0f440c1d0d1f0b00"
     ],
     "similarity_score": 0.758
+  },
+  {
+    "title": "Why Freezing Water Kills in 60 Seconds #shorts",
+    "topic": "The 1-10-1 physiological rule of surviving sudden cold water immersion",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 34.54,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "cac850ba6d98cd20c37a33b2fefad5870c15a907842c1dfbbaffb4a16c57fbe8",
+    "frame_hashes": [
+      "696931323674b2aa",
+      "866969c6ec34046f",
+      "c0d82b262225a4b8",
+      "c8d82b242225a4f4",
+      "0609094c1009aaba",
+      "9699494c10502a2a",
+      "319af0c461f2deba",
+      "963b29446cb50d4b",
+      "169b63b7a4903b61",
+      "696914307136b48c"
+    ],
+    "similarity_score": 0.705
   }
 ]

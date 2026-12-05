@@ -495,6 +495,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-05T21:21:08.823739+00:00"
+    },
+    "slot3-20261205231012-3664": {
+      "run_id": "slot3-20261205231012-3664",
+      "topic": "The 1-10-1 physiological rule of surviving sudden cold water immersion",
+      "title": "Why Freezing Water Kills in 60 Seconds #shorts",
+      "video_hash": "cac850ba6d98cd20c37a33b2fefad5870c15a907842c1dfbbaffb4a16c57fbe8",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-freezing-water-kills-in-60-seco.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-05T23:15:43.795519+00:00"
     }
   },
   "by_video_hash": {
@@ -992,6 +1003,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-05T21:21:08.823739+00:00"
+    },
+    "cac850ba6d98cd20c37a33b2fefad5870c15a907842c1dfbbaffb4a16c57fbe8": {
+      "run_id": "slot3-20261205231012-3664",
+      "topic": "The 1-10-1 physiological rule of surviving sudden cold water immersion",
+      "title": "Why Freezing Water Kills in 60 Seconds #shorts",
+      "video_hash": "cac850ba6d98cd20c37a33b2fefad5870c15a907842c1dfbbaffb4a16c57fbe8",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-freezing-water-kills-in-60-seco.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-05T23:15:43.795519+00:00"
     }
   }
 }
