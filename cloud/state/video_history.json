@@ -1363,5 +1363,36 @@
       "0f163217172b2b00"
     ],
     "similarity_score": 0.747
+  },
+  {
+    "title": "When Sound Creates A Star #shorts",
+    "topic": "The bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "deep_aurora",
+    "duration_sec": 31.36,
+    "lufs": -14.19,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_COMPARISON",
+      "BIG_STAT_METRIC",
+      "MECH_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "19b62a2f91b9387f81d9bb9284a98837b9b3da3e59c137037f6f4dda006bd84f",
+    "frame_hashes": [
+      "8e164f6d054d0900",
+      "4e040e632f555500",
+      "4e0c0e156d5d5100",
+      "17164d4d002b0700",
+      "8e608c8e002b0700",
+      "4d050e0c0c5b7b00",
+      "4f4c0bab006f4f00",
+      "4e0c8e8d006f4f00",
+      "0e040c230f171f00",
+      "0f440c1d0d1f0b00"
+    ],
+    "similarity_score": 0.758
   }
 ]

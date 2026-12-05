@@ -1677,6 +1677,67 @@
         "index.html": "bf283ab324c31d6cfc73dee0bccd827ce7f5759d8b024ee11b4926fa0f7f0a4e"
       },
       "recorded_at": "2026-12-05T16:24:06.909800+00:00"
+    },
+    {
+      "run_id": "slot2-20261205211730-3879",
+      "asset_seed": "81c78108b59466c5",
+      "project_dir_name": "slot2-20261205211730-3879_when-sound-creates-a-star",
+      "title": "When Sound Creates A Star #shorts",
+      "topic": "The bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "deep_aurora",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_COMPARISON",
+        "BIG_STAT_METRIC",
+        "MECH_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "SONOLUMINESCENCE",
+        "WHEN SOUND CREATES A STAR",
+        "WHEN SOUND CREATES",
+        "CAVITATION BUBBLES",
+        "ULTRASONIC",
+        "MICROSCOPIC",
+        "SHOCKWAVE VELOCITY",
+        "INNER",
+        "WALL ACCELERATES FASTER",
+        "ENERGY DENSITY",
+        "ENERGY STAGGERING",
+        "EXTREME HEAT",
+        "15000 K",
+        "CORE TEMPERATURE",
+        "STELLAR COLLAPSE",
+        "SOUND FORGES STARS"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 329.6,
+        "bpm": 78,
+        "music_seed": 43351
+      },
+      "shots_sha256": "2d5c8b830bc80bf01db573dd57bc8010166bda9ef9dc6a01ddf824dbc20cbc8a",
+      "file_hashes": {
+        "src/core/kit2d.js": "211dba45a0790b9de3a0adb2ba55098836b6193e280c3aa970a853eb828b3de0",
+        "src/shots.js": "2d5c8b830bc80bf01db573dd57bc8010166bda9ef9dc6a01ddf824dbc20cbc8a",
+        "src/main.js": "cb623ea3bfc1f5093d79e302e8cfc206a2ec4255de3e1bad719ffc3cbe11f5a4",
+        "tools/mix.py": "4b12559d3250bfd8f288ca4b3c628d16b8a9436607dc2da3b503709372001085",
+        "index.html": "670c4030bf3753396df8eccdfa7289beac0f8399b1dd1d307fe7afd9832ce905"
+      },
+      "recorded_at": "2026-12-05T21:21:08.813952+00:00"
     }
   ]
 }

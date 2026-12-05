@@ -946,6 +946,25 @@
       "status": "published",
       "published_at": "2026-12-05T16:24:06.934963+00:00",
       "youtube_url": "[Zapier Release] when-invisible-black-holes-wander.mp4"
+    },
+    "when invisible black holes wander": {
+      "topic": "When Invisible Black Holes Wander #shorts",
+      "title": "When Invisible Black Holes Wander #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-05",
+      "youtube_url": "[Zapier Release] when-invisible-black-holes-wander.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when invisib"
+    },
+    "the bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun": {
+      "topic": "The bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun",
+      "title": "When Sound Creates A Star #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261205211730-3879",
+      "status": "published",
+      "published_at": "2026-12-05T21:21:08.825883+00:00",
+      "youtube_url": "[Zapier Release] when-sound-creates-a-star.mp4"
     }
   }
 }
