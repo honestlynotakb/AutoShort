@@ -1022,6 +1022,25 @@
       "status": "published",
       "published_at": "2026-12-06T21:19:51.283686+00:00",
       "youtube_url": "[Zapier Release] why-wheat-acts-like-quicksand.mp4"
+    },
+    "why wheat acts like quicksand": {
+      "topic": "Why Wheat Acts Like Quicksand #shorts",
+      "title": "Why Wheat Acts Like Quicksand #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-06",
+      "youtube_url": "[Zapier Release] why-wheat-acts-like-quicksand.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why wheat ac"
+    },
+    "surviving a car sinking underwater by equalizing cabin pressure before opening doors": {
+      "topic": "Surviving a car sinking underwater by equalizing cabin pressure before opening doors",
+      "title": "Trapped In A Sinking Car? #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261206231810-3645",
+      "status": "published",
+      "published_at": "2026-12-06T23:21:22.244898+00:00",
+      "youtube_url": "[Zapier Release] trapped-in-a-sinking-car.mp4"
     }
   }
 }

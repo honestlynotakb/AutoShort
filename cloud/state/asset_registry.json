@@ -1927,6 +1927,64 @@
         "index.html": "c25284db01108ddf40000d1a48d69a4c394f04377fd39c9d88c1459289bb8223"
       },
       "recorded_at": "2026-12-06T21:19:51.272412+00:00"
+    },
+    {
+      "run_id": "slot3-20261206231810-3645",
+      "asset_seed": "075c5faaedf7f9e1",
+      "project_dir_name": "slot3-20261206231810-3645_trapped-in-a-sinking-car",
+      "title": "Trapped In A Sinking Car? #shorts",
+      "topic": "Surviving a car sinking underwater by equalizing cabin pressure before opening doors",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "editorial_ivory",
+      "focal_vector": "SUBMERGED_CABIN",
+      "has_subcuts": false,
+      "scene_sequence": [
+        "HOOK_SUBMERGED_CABIN",
+        "HAZARD_TWIST",
+        "WAVE_OSCILLATION",
+        "VECTOR_CALLOUT_SUBMERGED_CABIN",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "SINKING VEHICLE TRAP",
+        "TRAPPED IN A SINKING CAR",
+        "TRAPPED IN A SINKING",
+        "WATER PRESSURE",
+        "OXYGEN DEPLETION",
+        "AGAINST DOOR WASTES WAVE",
+        "CABIN FLOODING",
+        "MUST",
+        "PRESSURE EQUALIZATION",
+        "EQUALIZED PRESSURE",
+        "HEAVY DOORS",
+        "SURVIVAL MECHANIC",
+        "WAIT FOR FLOOD"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 82,
+        "music_seed": 84607
+      },
+      "shots_sha256": "1869db31ab5900940f0fea141192e450ecd8713fc66eef8fa427d41d409acc95",
+      "file_hashes": {
+        "src/core/kit2d.js": "c61ad29e1063ec369ca99f436311097cfcc0155d4a7d24569e083f92e599cd27",
+        "src/shots.js": "1869db31ab5900940f0fea141192e450ecd8713fc66eef8fa427d41d409acc95",
+        "src/main.js": "4fb3af34bf912887f4de62c65f59fec05d7e25c2ec5f47af8273bca42e123876",
+        "tools/mix.py": "157f30f1cec3fe25d867fda7428d60d038d4e09717c8d407f9db93b0979891bb",
+        "index.html": "58d94764d4826bd6034d6737ce058a9ec92a4b57e100b4517e82f60776ee2c06"
+      },
+      "recorded_at": "2026-12-06T23:21:22.234597+00:00"
     }
   ]
 }

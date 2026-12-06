@@ -528,6 +528,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-06T21:19:51.281762+00:00"
+    },
+    "slot3-20261206231810-3645": {
+      "run_id": "slot3-20261206231810-3645",
+      "topic": "Surviving a car sinking underwater by equalizing cabin pressure before opening doors",
+      "title": "Trapped In A Sinking Car? #shorts",
+      "video_hash": "652e07455b2f932db07991242a56b7f73581f3008c7c9d6f30e4c9c4a36be8a6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] trapped-in-a-sinking-car.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-06T23:21:22.243139+00:00"
     }
   },
   "by_video_hash": {
@@ -1058,6 +1069,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-06T21:19:51.281762+00:00"
+    },
+    "652e07455b2f932db07991242a56b7f73581f3008c7c9d6f30e4c9c4a36be8a6": {
+      "run_id": "slot3-20261206231810-3645",
+      "topic": "Surviving a car sinking underwater by equalizing cabin pressure before opening doors",
+      "title": "Trapped In A Sinking Car? #shorts",
+      "video_hash": "652e07455b2f932db07991242a56b7f73581f3008c7c9d6f30e4c9c4a36be8a6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] trapped-in-a-sinking-car.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-06T23:21:22.243139+00:00"
     }
   }
 }

@@ -1492,5 +1492,36 @@
       "4d0f8e1727162f80"
     ],
     "similarity_score": 0.738
+  },
+  {
+    "title": "Trapped In A Sinking Car? #shorts",
+    "topic": "Surviving a car sinking underwater by equalizing cabin pressure before opening doors",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "editorial_ivory",
+    "duration_sec": 20.7,
+    "lufs": -14.21,
+    "scene_sequence": [
+      "HOOK_SUBMERGED_CABIN",
+      "HAZARD_TWIST",
+      "WAVE_OSCILLATION",
+      "VECTOR_CALLOUT_SUBMERGED_CABIN",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "652e07455b2f932db07991242a56b7f73581f3008c7c9d6f30e4c9c4a36be8a6",
+    "frame_hashes": [
+      "2060c0e0c8928a00",
+      "902830cc84f8e800",
+      "b02830ae86b0d800",
+      "b030208400607000",
+      "a020a0120068e000",
+      "b028c870b2f2f200",
+      "a06068e8c2d8cc00",
+      "e040c86882e86800",
+      "b060686870b8f800",
+      "b0606860d4787800"
+    ],
+    "similarity_score": 0.736
   }
 ]
