@@ -506,6 +506,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-05T23:15:43.795519+00:00"
+    },
+    "slot1-20261206162047-3648": {
+      "run_id": "slot1-20261206162047-3648",
+      "topic": "What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion",
+      "title": "When Dead Stars Explode #shorts",
+      "video_hash": "a96d146a9ef79ae46ea5de918b13538761c50304a2a053eb483eb92b73b9d037",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-dead-stars-explode.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-06T16:25:19.799522+00:00"
     }
   },
   "by_video_hash": {
@@ -1014,6 +1025,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-05T23:15:43.795519+00:00"
+    },
+    "a96d146a9ef79ae46ea5de918b13538761c50304a2a053eb483eb92b73b9d037": {
+      "run_id": "slot1-20261206162047-3648",
+      "topic": "What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion",
+      "title": "When Dead Stars Explode #shorts",
+      "video_hash": "a96d146a9ef79ae46ea5de918b13538761c50304a2a053eb483eb92b73b9d037",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-dead-stars-explode.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-06T16:25:19.799522+00:00"
     }
   }
 }

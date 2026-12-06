@@ -1430,5 +1430,36 @@
       "696914307136b48c"
     ],
     "similarity_score": 0.705
+  },
+  {
+    "title": "When Dead Stars Explode #shorts",
+    "topic": "What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 40.9,
+    "lufs": -14.19,
+    "scene_sequence": [
+      "HOOK_ASTEROID_FIELD",
+      "METRIC_COMPARISON",
+      "BIG_STAT_METRIC",
+      "MECH_ASTEROID_FIELD",
+      "METRIC_TELEMETRY",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "a96d146a9ef79ae46ea5de918b13538761c50304a2a053eb483eb92b73b9d037",
+    "frame_hashes": [
+      "0c0002124d171600",
+      "4c0030302d135300",
+      "14080e036d175300",
+      "1600222000270300",
+      "1600968600071e00",
+      "4c0002080c0e1600",
+      "0c0018080c373600",
+      "0630122000271e00",
+      "06082c2800132300",
+      "4f00001307193300"
+    ],
+    "similarity_score": 0.775
   }
 ]

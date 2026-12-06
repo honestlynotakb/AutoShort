@@ -984,6 +984,25 @@
       "status": "published",
       "published_at": "2026-12-05T23:15:43.797237+00:00",
       "youtube_url": "[Zapier Release] why-freezing-water-kills-in-60-seco.mp4"
+    },
+    "why freezing water kills in 60 seconds": {
+      "topic": "Why Freezing Water Kills in 60 Seconds #shorts",
+      "title": "Why Freezing Water Kills in 60 Seconds #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-05",
+      "youtube_url": "[Zapier Release] why-freezing-water-kills-in-60-seco.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why freezing"
+    },
+    "what happens when a white dwarf star steals enough matter from a companion star to exceed the chandrasekhar limit and triggers a thermonuclear explosion": {
+      "topic": "What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion",
+      "title": "When Dead Stars Explode #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261206162047-3648",
+      "status": "published",
+      "published_at": "2026-12-06T16:25:19.801187+00:00",
+      "youtube_url": "[Zapier Release] when-dead-stars-explode.mp4"
     }
   }
 }

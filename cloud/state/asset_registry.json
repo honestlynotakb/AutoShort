@@ -1807,6 +1807,67 @@
         "index.html": "7bb8f7d4afc699509d4b30e59110a5b62462521f3f882ca9f492261b50e44aef"
       },
       "recorded_at": "2026-12-05T23:15:43.788683+00:00"
+    },
+    {
+      "run_id": "slot1-20261206162047-3648",
+      "asset_seed": "bb9d92f0583a7f9e",
+      "project_dir_name": "slot1-20261206162047-3648_when-dead-stars-explode",
+      "title": "When Dead Stars Explode #shorts",
+      "topic": "What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "ASTEROID_FIELD",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ASTEROID_FIELD",
+        "METRIC_COMPARISON",
+        "BIG_STAT_METRIC",
+        "MECH_ASTEROID_FIELD",
+        "METRIC_TELEMETRY",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "DEAD STAR LIMIT",
+        "WHEN DEAD STARS EXPLODE",
+        "WHEN DEAD STARS",
+        "MATTER ACCRETION",
+        "WHITE DWARF",
+        "TWIN FEEDING",
+        "CHANDRASEKHAR MASS",
+        "ZERO TIME",
+        "DELAY TO FLASH",
+        "CARBON FUSION",
+        "CARBON FUSION IGNITES",
+        "SUPERNOVA REMNANT",
+        "100%",
+        "STAR DESTRUCTION",
+        "STELLAR COLLAPSE",
+        "TYPE IA SUPERNOVA"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 329.6,
+        "bpm": 82,
+        "music_seed": 66679
+      },
+      "shots_sha256": "8869ba2f63d3468b65541578b664c5b61603f45fdc337de5e031d2b0b9deaf68",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "8869ba2f63d3468b65541578b664c5b61603f45fdc337de5e031d2b0b9deaf68",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "cc7a96e079791244146e737d7980c3aef179669e6d3c58bf42dbe876256c246b",
+        "index.html": "49c3dceae2a3b49bab31c10e77efec3cbfff972c5f82d1ed6ff99454f723616b"
+      },
+      "recorded_at": "2026-12-06T16:25:19.785560+00:00"
     }
   ]
 }
