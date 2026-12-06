@@ -1003,6 +1003,25 @@
       "status": "published",
       "published_at": "2026-12-06T16:25:19.801187+00:00",
       "youtube_url": "[Zapier Release] when-dead-stars-explode.mp4"
+    },
+    "when dead stars explode": {
+      "topic": "When Dead Stars Explode #shorts",
+      "title": "When Dead Stars Explode #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-06",
+      "youtube_url": "[Zapier Release] when-dead-stars-explode.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when dead st"
+    },
+    "the bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid": {
+      "topic": "The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid",
+      "title": "Why Wheat Acts Like Quicksand #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261206211616-3633",
+      "status": "published",
+      "published_at": "2026-12-06T21:19:51.283686+00:00",
+      "youtube_url": "[Zapier Release] why-wheat-acts-like-quicksand.mp4"
     }
   }
 }

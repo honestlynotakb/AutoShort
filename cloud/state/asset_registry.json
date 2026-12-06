@@ -1868,6 +1868,65 @@
         "index.html": "49c3dceae2a3b49bab31c10e77efec3cbfff972c5f82d1ed6ff99454f723616b"
       },
       "recorded_at": "2026-12-06T16:25:19.785560+00:00"
+    },
+    {
+      "run_id": "slot2-20261206211616-3633",
+      "asset_seed": "7559ab2d38abf856",
+      "project_dir_name": "slot2-20261206211616-3633_why-wheat-acts-like-quicksand",
+      "title": "Why Wheat Acts Like Quicksand #shorts",
+      "topic": "The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "GRAIN_SILO",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_GRAIN_SILO",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_GRAIN_SILO",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX"
+      ],
+      "card_texts": [
+        "GRAIN ENTRAPMENT",
+        "WHY WHEAT ACTS LIKE QUICKSAND",
+        "WHY WHEAT ACTS LIKE",
+        "AUGER VOID",
+        "2 SECONDS",
+        "SINK TIME",
+        "PARTICLE DENSITY",
+        "PARTICLES SLIDE PAST WAVE",
+        "ZERO BUOYANCY",
+        "SOLID FRICTION",
+        "1800 LBS",
+        "PULL FORCE",
+        "SURFACE FLOAT",
+        "GRAIN FLUIDIZATION"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 246.9,
+        "bpm": 78,
+        "music_seed": 11338
+      },
+      "shots_sha256": "a28fd681ae94f748e20793c573fe6d07b75ee597ec0950c5b8e77ed5f2fc6389",
+      "file_hashes": {
+        "src/core/kit2d.js": "01fc83a7b666fd7b1303f44d62475dd724caec1658df1fb3506ce67bb800f330",
+        "src/shots.js": "a28fd681ae94f748e20793c573fe6d07b75ee597ec0950c5b8e77ed5f2fc6389",
+        "src/main.js": "43757949edb00422a6e8b91ca3f01b9646abc0387ca275a804759fbe15455bfe",
+        "tools/mix.py": "22bc1d3426e5ae947ef026d69e9b713c71c1f78348f8b22556374b516e66ae31",
+        "index.html": "c25284db01108ddf40000d1a48d69a4c394f04377fd39c9d88c1459289bb8223"
+      },
+      "recorded_at": "2026-12-06T21:19:51.272412+00:00"
     }
   ]
 }

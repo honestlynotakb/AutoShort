@@ -1461,5 +1461,36 @@
       "4f00001307193300"
     ],
     "similarity_score": 0.775
+  },
+  {
+    "title": "Why Wheat Acts Like Quicksand #shorts",
+    "topic": "The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "quantum_matrix",
+    "duration_sec": 30.17,
+    "lufs": -14.13,
+    "scene_sequence": [
+      "HOOK_GRAIN_SILO",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_GRAIN_SILO",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "c3cb918a82dca83fb8a529f16aba76378a551bd1e10097506bfa532b548c5059",
+    "frame_hashes": [
+      "86032b170d9696c0",
+      "4c0e0b0f90172780",
+      "4d4c0e8e41078e40",
+      "4d0f8e16000f4900",
+      "1d2b0f17400d4da0",
+      "4d0f8e1680333380",
+      "0d868c0b5da6a640",
+      "4d0f0e96410f0c20",
+      "0f1f2b170f0b0c20",
+      "4d0f8e1727162f80"
+    ],
+    "similarity_score": 0.738
   }
 ]

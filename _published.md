@@ -65,3 +65,4 @@
 | 2026-12-05 | The bizarre physics of sonoluminescence where sound waves inside collapsing bubbles create temperatures hotter than the surface of the sun | 2d-motion | When Sound Creates A Star #shorts | [Zapier Release] when-sound-creates-a-star.mp4 |
 | 2026-12-05 | The 1-10-1 physiological rule of surviving sudden cold water immersion | stick-story | Why Freezing Water Kills in 60 Seconds #shorts | [Zapier Release] why-freezing-water-kills-in-60-seco.mp4 |
 | 2026-12-06 | What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion | 2d-motion | When Dead Stars Explode #shorts | [Zapier Release] when-dead-stars-explode.mp4 |
+| 2026-12-06 | The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid | 2d-motion | Why Wheat Acts Like Quicksand #shorts | [Zapier Release] why-wheat-acts-like-quicksand.mp4 |
