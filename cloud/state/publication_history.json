@@ -539,6 +539,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-06T23:21:22.243139+00:00"
+    },
+    "slot1-20261207204446-3676": {
+      "run_id": "slot1-20261207204446-3676",
+      "topic": "What happens when the moon's tidal forces stretch the Earth's crust instead of the oceans",
+      "title": "When The Earth Cracks Open #shorts",
+      "video_hash": "9a5f33bc93e874714450dac0f7455dfe4abb11db6e664cbc76be3d3562a15624",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-the-earth-cracks-open.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-07T20:48:03.331750+00:00"
     }
   },
   "by_video_hash": {
@@ -1080,6 +1091,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-06T23:21:22.243139+00:00"
+    },
+    "9a5f33bc93e874714450dac0f7455dfe4abb11db6e664cbc76be3d3562a15624": {
+      "run_id": "slot1-20261207204446-3676",
+      "topic": "What happens when the moon's tidal forces stretch the Earth's crust instead of the oceans",
+      "title": "When The Earth Cracks Open #shorts",
+      "video_hash": "9a5f33bc93e874714450dac0f7455dfe4abb11db6e664cbc76be3d3562a15624",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-the-earth-cracks-open.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-07T20:48:03.331750+00:00"
     }
   }
 }

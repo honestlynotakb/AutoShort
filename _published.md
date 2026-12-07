@@ -67,3 +67,4 @@
 | 2026-12-06 | What happens when a white dwarf star steals enough matter from a companion star to exceed the Chandrasekhar limit and triggers a thermonuclear explosion | 2d-motion | When Dead Stars Explode #shorts | [Zapier Release] when-dead-stars-explode.mp4 |
 | 2026-12-06 | The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid | 2d-motion | Why Wheat Acts Like Quicksand #shorts | [Zapier Release] why-wheat-acts-like-quicksand.mp4 |
 | 2026-12-06 | Surviving a car sinking underwater by equalizing cabin pressure before opening doors | 2d-motion | Trapped In A Sinking Car? #shorts | [Zapier Release] trapped-in-a-sinking-car.mp4 |
+| 2026-12-07 | What happens when the moon's tidal forces stretch the Earth's crust instead of the oceans | 2d-motion | When The Earth Cracks Open #shorts | [Zapier Release] when-the-earth-cracks-open.mp4 |

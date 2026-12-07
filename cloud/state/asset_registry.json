@@ -1985,6 +1985,67 @@
         "index.html": "58d94764d4826bd6034d6737ce058a9ec92a4b57e100b4517e82f60776ee2c06"
       },
       "recorded_at": "2026-12-06T23:21:22.234597+00:00"
+    },
+    {
+      "run_id": "slot1-20261207204446-3676",
+      "asset_seed": "30aad3790772b24c",
+      "project_dir_name": "slot1-20261207204446-3676_when-the-earth-cracks-open",
+      "title": "When The Earth Cracks Open #shorts",
+      "topic": "What happens when the moon's tidal forces stretch the Earth's crust instead of the oceans",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "BIG_STAT_METRIC",
+        "METRIC_COMPARISON",
+        "MECH_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "LUNAR TIDES",
+        "WHEN THE EARTH CRACKS OPEN",
+        "WHEN THE EARTH CRACKS",
+        "CRUST DISPLACEMENT",
+        "30 CM",
+        "DAILY LIFT",
+        "MANTLE FRICTION",
+        "1200 C",
+        "ROCK MELT",
+        "TECTONIC STRESS",
+        "GRAVITATIONAL",
+        "PLATES COMPLETELY",
+        "ORBITAL DECAY",
+        "SLOWLY SPIRALS OUTWARD",
+        "LUNAR ESCAPE",
+        "CRUST SHUTDOWN"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 293.7,
+        "bpm": 86,
+        "music_seed": 84466
+      },
+      "shots_sha256": "3e7fca4b467278110e40c37b1e58804e0646ec6a74ffd85147c7664dfa8ed881",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "3e7fca4b467278110e40c37b1e58804e0646ec6a74ffd85147c7664dfa8ed881",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "b7fec8d7306d705bd2759d24c98dcf6442dcff658808d6bb47563eae6f2502fa",
+        "index.html": "6db69d2aa94564942b2111488550d6c86508488a87b7deff82fe3119450a024d"
+      },
+      "recorded_at": "2026-12-07T20:48:03.320830+00:00"
     }
   ]
 }
