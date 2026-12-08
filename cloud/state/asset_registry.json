@@ -2104,6 +2104,77 @@
         "index.html": "b95cf0b10a00e35cbd9b57440e96516f57377aa8efafb2c4a343f35ba20c2797"
       },
       "recorded_at": "2026-12-08T03:00:46.039013+00:00"
+    },
+    {
+      "run_id": "slot3-20261208053959-3726",
+      "asset_seed": "96070823b4eae44d",
+      "project_dir_name": "slot3-20261208053959-3726_escape-a-slot-canyon-flash-flood",
+      "title": "Escape A Slot Canyon Flash Flood #shorts",
+      "topic": "Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "SLOT CANYON",
+        "WALL WATER ROARING",
+        "30 MPH SURGE",
+        "30 MILES PE",
+        "DEBRIS IMPACT",
+        "SWIMMING FAILS",
+        "VERTICAL",
+        "MUST SCALE",
+        "BODY WEDGING",
+        "BODY HIGH ABOVE",
+        "STRANDED",
+        "INITIAL SURGE",
+        "RESCUE",
+        "QUESTION ESCAPE"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 78,
+        "music_seed": 23596
+      },
+      "shots_sha256": "c3d396f86f0c414e8717f27b392dc0e07b6c9bf189dfc41fdfa25cefe68c82b3",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "c3d396f86f0c414e8717f27b392dc0e07b6c9bf189dfc41fdfa25cefe68c82b3",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "83283cb1f20a32f57970fbfba66b76c79a52d9e1fb5c8dbf99413eb39e1fdafc",
+        "index.html": "05641d7c25d7897419b61b8fdff5ed5edb9ed25f383377d21d25141992158512"
+      },
+      "recorded_at": "2026-12-08T05:49:07.029098+00:00"
     }
   ]
 }

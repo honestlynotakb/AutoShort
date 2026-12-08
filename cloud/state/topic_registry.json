@@ -1079,6 +1079,25 @@
       "status": "published",
       "published_at": "2026-12-08T03:00:46.049797+00:00",
       "youtube_url": "[Zapier Release] when-empty-space-pulls-metal-apart.mp4"
+    },
+    "when empty space pulls metal apart": {
+      "topic": "When Empty Space Pulls Metal Apart #shorts",
+      "title": "When Empty Space Pulls Metal Apart #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-08",
+      "youtube_url": "[Zapier Release] when-empty-space-pulls-metal-apart.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when empty s"
+    },
+    "escaping a flash flood inside a narrow slot canyon using hydraulic wall friction": {
+      "topic": "Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction",
+      "title": "Escape A Slot Canyon Flash Flood #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261208053959-3726",
+      "status": "published",
+      "published_at": "2026-12-08T05:49:07.039083+00:00",
+      "youtube_url": "[Zapier Release] escape-a-slot-canyon-flash-flood.mp4"
     }
   }
 }

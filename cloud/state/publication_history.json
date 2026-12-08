@@ -561,6 +561,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-08T03:00:46.048149+00:00"
+    },
+    "slot3-20261208053959-3726": {
+      "run_id": "slot3-20261208053959-3726",
+      "topic": "Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction",
+      "title": "Escape A Slot Canyon Flash Flood #shorts",
+      "video_hash": "f2c33ef8ab5f06cf9fb0062645fd3e86a03ff8f6c0d5dce121381b5ff2caca08",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-slot-canyon-flash-flood.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-08T05:49:07.037242+00:00"
     }
   },
   "by_video_hash": {
@@ -1124,6 +1135,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-08T03:00:46.048149+00:00"
+    },
+    "f2c33ef8ab5f06cf9fb0062645fd3e86a03ff8f6c0d5dce121381b5ff2caca08": {
+      "run_id": "slot3-20261208053959-3726",
+      "topic": "Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction",
+      "title": "Escape A Slot Canyon Flash Flood #shorts",
+      "video_hash": "f2c33ef8ab5f06cf9fb0062645fd3e86a03ff8f6c0d5dce121381b5ff2caca08",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-slot-canyon-flash-flood.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-08T05:49:07.037242+00:00"
     }
   }
 }

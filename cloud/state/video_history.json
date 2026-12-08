@@ -1585,5 +1585,42 @@
       "0f0c8e0f170e1780"
     ],
     "similarity_score": 0.761
+  },
+  {
+    "title": "Escape A Slot Canyon Flash Flood #shorts",
+    "topic": "Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 37.62,
+    "lufs": -14.14,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "f2c33ef8ab5f06cf9fb0062645fd3e86a03ff8f6c0d5dce121381b5ff2caca08",
+    "frame_hashes": [
+      "c4c831323371f0d6",
+      "966969c6ec301d7d",
+      "969921332161ea92",
+      "69618c4c6b61e4f4",
+      "1699294c6971c8a8",
+      "0e0921372169e496",
+      "e0e933323373caa2",
+      "61693ac86961e292",
+      "8e6969c6ec301d49",
+      "0e0933332c69ea9a"
+    ],
+    "similarity_score": 0.736
   }
 ]
