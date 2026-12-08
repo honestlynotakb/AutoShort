@@ -572,6 +572,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-08T05:49:07.037242+00:00"
+    },
+    "slot1-20261208193044-3846": {
+      "run_id": "slot1-20261208193044-3846",
+      "topic": "Why countries cannot include the color purple on national flags due to historical dye scarcity.",
+      "title": "Why Purple Was Banned On Flags #shorts",
+      "video_hash": "391f682947a32dcf15f0612d44959e2ed9ddc18ae68f96c6fdcd766c7f6f3622",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-purple-was-banned-on-flags.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-08T19:40:21.055951+00:00"
     }
   },
   "by_video_hash": {
@@ -1146,6 +1157,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-08T05:49:07.037242+00:00"
+    },
+    "391f682947a32dcf15f0612d44959e2ed9ddc18ae68f96c6fdcd766c7f6f3622": {
+      "run_id": "slot1-20261208193044-3846",
+      "topic": "Why countries cannot include the color purple on national flags due to historical dye scarcity.",
+      "title": "Why Purple Was Banned On Flags #shorts",
+      "video_hash": "391f682947a32dcf15f0612d44959e2ed9ddc18ae68f96c6fdcd766c7f6f3622",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-purple-was-banned-on-flags.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-08T19:40:21.055951+00:00"
     }
   }
 }

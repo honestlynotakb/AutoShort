@@ -1098,6 +1098,25 @@
       "status": "published",
       "published_at": "2026-12-08T05:49:07.039083+00:00",
       "youtube_url": "[Zapier Release] escape-a-slot-canyon-flash-flood.mp4"
+    },
+    "escape a slot canyon flash flood": {
+      "topic": "Escape A Slot Canyon Flash Flood #shorts",
+      "title": "Escape A Slot Canyon Flash Flood #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-08",
+      "youtube_url": "[Zapier Release] escape-a-slot-canyon-flash-flood.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-escape a slo"
+    },
+    "why countries cannot include the color purple on national flags due to historical dye scarcity": {
+      "topic": "Why countries cannot include the color purple on national flags due to historical dye scarcity.",
+      "title": "Why Purple Was Banned On Flags #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261208193044-3846",
+      "status": "published",
+      "published_at": "2026-12-08T19:40:21.057721+00:00",
+      "youtube_url": "[Zapier Release] why-purple-was-banned-on-flags.mp4"
     }
   }
 }

@@ -1622,5 +1622,38 @@
       "0e0933332c69ea9a"
     ],
     "similarity_score": 0.736
+  },
+  {
+    "title": "Why Purple Was Banned On Flags #shorts",
+    "topic": "Why countries cannot include the color purple on national flags due to historical dye scarcity.",
+    "theme": "HISTORIC_DOCUMENTARY",
+    "style": "paper-atlas",
+    "palette": "paper_atlas_parchment",
+    "duration_sec": 28.38,
+    "lufs": -14.16,
+    "scene_sequence": [
+      "PAPER_MAP_ROUTE",
+      "PAPER_FIGURE_STAGE",
+      "PAPER_TIMELINE",
+      "PAPER_MAP_ROUTE",
+      "PAPER_HARBOR",
+      "PAPER_FIGURE_STAGE",
+      "PAPER_HARBOR",
+      "PAPER_LOOP_SEAL"
+    ],
+    "file_hash": "391f682947a32dcf15f0612d44959e2ed9ddc18ae68f96c6fdcd766c7f6f3622",
+    "frame_hashes": [
+      "9dc1c2c081934507",
+      "374c4c7272722b2b",
+      "303b6a3e9e9c0d05",
+      "363c6ca085822f27",
+      "363e4c3181838f0f",
+      "f0f41aded894232b",
+      "4dcc4c323272a632",
+      "b2341a8e9c8e2121",
+      "373b3abe9c9c0f0f",
+      "373b7abe9c9c4507"
+    ],
+    "similarity_score": 0.566
   }
 ]

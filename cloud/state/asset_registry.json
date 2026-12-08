@@ -2175,6 +2175,69 @@
         "index.html": "05641d7c25d7897419b61b8fdff5ed5edb9ed25f383377d21d25141992158512"
       },
       "recorded_at": "2026-12-08T05:49:07.029098+00:00"
+    },
+    {
+      "run_id": "slot1-20261208193044-3846",
+      "asset_seed": "18cb0cb85995689c",
+      "project_dir_name": "slot1-20261208193044-3846_why-purple-was-banned-on-flags",
+      "title": "Why Purple Was Banned On Flags #shorts",
+      "topic": "Why countries cannot include the color purple on national flags due to historical dye scarcity.",
+      "theme": "HISTORIC_DOCUMENTARY",
+      "style": "paper-atlas",
+      "palette_id": "paper_atlas_parchment",
+      "focal_vector": "PAPER_ATLAS",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "PAPER_MAP_ROUTE",
+        "PAPER_FIGURE_STAGE",
+        "PAPER_TIMELINE",
+        "PAPER_MAP_ROUTE",
+        "PAPER_HARBOR",
+        "PAPER_FIGURE_STAGE",
+        "PAPER_HARBOR",
+        "PAPER_LOOP_SEAL"
+      ],
+      "background_sequence": [
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT",
+        "PARCHMENT"
+      ],
+      "card_texts": [
+        "FLAG COLOR MYSTERY",
+        "FLAG COLOR",
+        "ARCHIVE",
+        "TYRIAN PURPLE",
+        "TYRIAN",
+        "EXTREME LABOR",
+        "1 GRAM",
+        "EXTREME",
+        "VALUABLE PIGMENT",
+        "VALUABLE",
+        "HISTORICAL BAN",
+        "HISTORICAL",
+        "WHY IS PURPLE",
+        "WHY"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 90,
+        "music_seed": 43863
+      },
+      "shots_sha256": "298cb67d0a04727826eee276144b2caf05551bb79a6dfdea875e17dad91c2ced",
+      "file_hashes": {
+        "src/core/kit.js": "c4ca3f54ec1eb13ba4554d9ff0cab8eab0bdab99da127a524dee4978ea630e8d",
+        "src/shots.js": "298cb67d0a04727826eee276144b2caf05551bb79a6dfdea875e17dad91c2ced",
+        "src/main.js": "83f74af91d69d85a80e4cc54dc1475ba9e3e6ed39b4bbe02c6493ec6038c9706",
+        "tools/mix.py": "a6249d9e4cbc05ba7e2cb894cbee80cb09c4040410504c9505855ade528e37bd",
+        "index.html": "8fc1145fab34af3d58fe1c0c85c3e929c082fbc79adb706a68966679982929a8"
+      },
+      "recorded_at": "2026-12-08T19:40:21.047804+00:00"
     }
   ]
 }
