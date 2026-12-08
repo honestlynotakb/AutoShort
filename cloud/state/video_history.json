@@ -1554,5 +1554,36 @@
       "4f0b0e2b2b375b00"
     ],
     "similarity_score": 0.802
+  },
+  {
+    "title": "When Empty Space Pulls Metal Apart #shorts",
+    "topic": "The quantum Casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "cryo_cyber",
+    "duration_sec": 29.29,
+    "lufs": -14.16,
+    "scene_sequence": [
+      "HOOK_MOLECULAR_SIM",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_MOLECULAR_SIM",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "b163144138001131386238ab1a390d8eb6e9db542f08afd7841581b9b2ea403e",
+    "frame_hashes": [
+      "cc0e8e0f07370580",
+      "4d0c8e0e580f3380",
+      "4c0c9eaf49069e40",
+      "0d0d4f3100274700",
+      "1f4d670d00274700",
+      "4e4d8e0c40331740",
+      "0e868c0f0d170780",
+      "4f4d8e0f4d072380",
+      "0e0e8e0e8e773380",
+      "0f0c8e0f170e1780"
+    ],
+    "similarity_score": 0.761
   }
 ]

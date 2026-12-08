@@ -2046,6 +2046,64 @@
         "index.html": "6db69d2aa94564942b2111488550d6c86508488a87b7deff82fe3119450a024d"
       },
       "recorded_at": "2026-12-07T20:48:03.320830+00:00"
+    },
+    {
+      "run_id": "slot2-20261208025805-3415",
+      "asset_seed": "7a7ec947aa9d261c",
+      "project_dir_name": "slot2-20261208025805-3415_when-empty-space-pulls-metal-apart",
+      "title": "When Empty Space Pulls Metal Apart #shorts",
+      "topic": "The quantum Casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "cryo_cyber",
+      "focal_vector": "MOLECULAR_SIM",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_MOLECULAR_SIM",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_MOLECULAR_SIM",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "VACUUM CRUSH",
+        "WHEN EMPTY SPACE PULLS METAL APART",
+        "WHEN EMPTY SPACE PULLS",
+        "METAL PLATES",
+        "1 MICRON",
+        "GAP DISTANCE",
+        "QUANTUM WAVES",
+        "PLATES WILD QUANTUM WAVE",
+        "WAVE EXCLUSION",
+        "PRESSURE FORCE",
+        "OUTSIDE",
+        "CASIMIR FORCE",
+        "VACUUM ATTRACTION"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 90,
+        "music_seed": 95786
+      },
+      "shots_sha256": "6f655234f251ecb8503a0a0942c0e09a641357ac0ccb9304d0409e5bac892a69",
+      "file_hashes": {
+        "src/core/kit2d.js": "8a89c942a13d19336a3da20104b38f71790eae23b914980c5d93c964f042a4e2",
+        "src/shots.js": "6f655234f251ecb8503a0a0942c0e09a641357ac0ccb9304d0409e5bac892a69",
+        "src/main.js": "2acf7523e2fb63994893f0fbb91304f58844c922bb88aeeaebfd0457b691ffe7",
+        "tools/mix.py": "44f852f987c2af76e10bd492bbc1c8ab38b665b2f5a7ba8b06608bf76d2b2137",
+        "index.html": "b95cf0b10a00e35cbd9b57440e96516f57377aa8efafb2c4a343f35ba20c2797"
+      },
+      "recorded_at": "2026-12-08T03:00:46.039013+00:00"
     }
   ]
 }

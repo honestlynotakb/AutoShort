@@ -68,3 +68,4 @@
 | 2026-12-06 | The bizarre fluidization mechanics of bulk grain and silo entrapment where wheat behaves like a liquid | 2d-motion | Why Wheat Acts Like Quicksand #shorts | [Zapier Release] why-wheat-acts-like-quicksand.mp4 |
 | 2026-12-06 | Surviving a car sinking underwater by equalizing cabin pressure before opening doors | 2d-motion | Trapped In A Sinking Car? #shorts | [Zapier Release] trapped-in-a-sinking-car.mp4 |
 | 2026-12-07 | What happens when the moon's tidal forces stretch the Earth's crust instead of the oceans | 2d-motion | When The Earth Cracks Open #shorts | [Zapier Release] when-the-earth-cracks-open.mp4 |
+| 2026-12-08 | The quantum Casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields. | 2d-motion | When Empty Space Pulls Metal Apart #shorts | [Zapier Release] when-empty-space-pulls-metal-apart.mp4 |

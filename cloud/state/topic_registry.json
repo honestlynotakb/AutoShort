@@ -1060,6 +1060,25 @@
       "status": "published",
       "published_at": "2026-12-07T20:48:03.333520+00:00",
       "youtube_url": "[Zapier Release] when-the-earth-cracks-open.mp4"
+    },
+    "when the earth cracks open": {
+      "topic": "When The Earth Cracks Open #shorts",
+      "title": "When The Earth Cracks Open #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-07",
+      "youtube_url": "[Zapier Release] when-the-earth-cracks-open.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when the ear"
+    },
+    "the quantum casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields": {
+      "topic": "The quantum Casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields.",
+      "title": "When Empty Space Pulls Metal Apart #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261208025805-3415",
+      "status": "published",
+      "published_at": "2026-12-08T03:00:46.049797+00:00",
+      "youtube_url": "[Zapier Release] when-empty-space-pulls-metal-apart.mp4"
     }
   }
 }
