@@ -1136,6 +1136,25 @@
       "status": "published",
       "published_at": "2026-12-09T00:07:38.026566+00:00",
       "youtube_url": "[Zapier Release] why-liquid-nitrogen-never-touches-p.mp4"
+    },
+    "why liquid nitrogen never touches pan": {
+      "topic": "Why Liquid Nitrogen Never Touches Pan #shorts",
+      "title": "Why Liquid Nitrogen Never Touches Pan #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-09",
+      "youtube_url": "[Zapier Release] why-liquid-nitrogen-never-touches-p.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why liquid n"
+    },
+    "surviving a bear attack by utilizing the physics of lowfrequency vocal pitch to trigger mammalian subordination reflexes": {
+      "topic": "Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes",
+      "title": "Stop A Charging Bear With Your Voice #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261209023206-3405",
+      "status": "published",
+      "published_at": "2026-12-09T02:34:59.327919+00:00",
+      "youtube_url": "[Zapier Release] stop-a-charging-bear-with-your-voic.mp4"
     }
   }
 }

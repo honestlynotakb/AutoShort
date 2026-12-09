@@ -1686,5 +1686,35 @@
       "4d0e8e0f33232740"
     ],
     "similarity_score": 0.794
+  },
+  {
+    "title": "Stop A Charging Bear With Your Voice #shorts",
+    "topic": "Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "editorial_ivory",
+    "duration_sec": 27.83,
+    "lufs": -14.09,
+    "scene_sequence": [
+      "HOOK_ACOUSTIC_RESONATOR",
+      "METRIC_TELEMETRY",
+      "WAVE_OSCILLATION",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "4dfe88b9160c8689a899c2eb9e525518422048653b94f75a5c835548efeec234",
+    "frame_hashes": [
+      "306066e0a0e8d400",
+      "b0306c6000e0e000",
+      "b000303000d8e800",
+      "3070505010e8d000",
+      "a030321000d8d800",
+      "b030208600d2f000",
+      "b0206c2000f2d000",
+      "b03830d494e8e800",
+      "b038309686f0d400",
+      "b02064e8e4787800"
+    ],
+    "similarity_score": 0.809
   }
 ]

@@ -2296,6 +2296,60 @@
         "index.html": "9d38ece56fa6e4420dec820cb615ba13242e7404eb7b12a4a3e75442f38288d4"
       },
       "recorded_at": "2026-12-09T00:07:38.014979+00:00"
+    },
+    {
+      "run_id": "slot3-20261209023206-3405",
+      "asset_seed": "52a567be70eec37b",
+      "project_dir_name": "slot3-20261209023206-3405_stop-a-charging-bear-with-your-voic",
+      "title": "Stop A Charging Bear With Your Voice #shorts",
+      "topic": "Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "editorial_ivory",
+      "focal_vector": "ACOUSTIC_RESONATOR",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ACOUSTIC_RESONATOR",
+        "METRIC_TELEMETRY",
+        "WAVE_OSCILLATION",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "ACOUSTIC DEFENSE",
+        "STOP A CHARGING BEAR WITH YOUR VOICE",
+        "STOP A CHARGING BEAR",
+        "PREDATOR REFLEX",
+        "120 DB",
+        "PANIC FREQUENCY",
+        "SUBSONIC PITCH",
+        "DROPPING REGISTER BELOW",
+        "ACOUSTIC PRESSURE",
+        "INSTINCTIVE ERROR",
+        "PITCH EQUALS SURVIVAL"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 220.0,
+        "bpm": 90,
+        "music_seed": 18585
+      },
+      "shots_sha256": "f9ebead546450a21c7868b5a862d0dcc34860f04f06b7204b97909777399a986",
+      "file_hashes": {
+        "src/core/kit2d.js": "c61ad29e1063ec369ca99f436311097cfcc0155d4a7d24569e083f92e599cd27",
+        "src/shots.js": "f9ebead546450a21c7868b5a862d0dcc34860f04f06b7204b97909777399a986",
+        "src/main.js": "4fb3af34bf912887f4de62c65f59fec05d7e25c2ec5f47af8273bca42e123876",
+        "tools/mix.py": "14d0f1f0f447983193271e65c4fba53896ea72d46daba1edb6657f4b4bd0c38a",
+        "index.html": "f9afa35842c72b4caac0c82f5538cc51814a3d4b800215c9b02dae06ac14d7a3"
+      },
+      "recorded_at": "2026-12-09T02:34:59.318643+00:00"
     }
   ]
 }

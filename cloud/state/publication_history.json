@@ -594,6 +594,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-09T00:07:38.024839+00:00"
+    },
+    "slot3-20261209023206-3405": {
+      "run_id": "slot3-20261209023206-3405",
+      "topic": "Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes",
+      "title": "Stop A Charging Bear With Your Voice #shorts",
+      "video_hash": "4dfe88b9160c8689a899c2eb9e525518422048653b94f75a5c835548efeec234",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] stop-a-charging-bear-with-your-voic.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-09T02:34:59.326587+00:00"
     }
   },
   "by_video_hash": {
@@ -1190,6 +1201,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-09T00:07:38.024839+00:00"
+    },
+    "4dfe88b9160c8689a899c2eb9e525518422048653b94f75a5c835548efeec234": {
+      "run_id": "slot3-20261209023206-3405",
+      "topic": "Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes",
+      "title": "Stop A Charging Bear With Your Voice #shorts",
+      "video_hash": "4dfe88b9160c8689a899c2eb9e525518422048653b94f75a5c835548efeec234",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] stop-a-charging-bear-with-your-voic.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-09T02:34:59.326587+00:00"
     }
   }
 }
