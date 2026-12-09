@@ -1655,5 +1655,36 @@
       "373b7abe9c9c4507"
     ],
     "similarity_score": 0.566
+  },
+  {
+    "title": "Why Liquid Nitrogen Never Touches Pan #shorts",
+    "topic": "The Leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "quantum_matrix",
+    "duration_sec": 36.17,
+    "lufs": -14.1,
+    "scene_sequence": [
+      "HOOK_MOLECULAR_SIM",
+      "MECH_MOLECULAR_SIM",
+      "WAVE_OSCILLATION",
+      "METRIC_TELEMETRY",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "9c83b1ce4052bfcc35df18b1bb0c7b88c0fe1480a680c0a70bbcec720677f3b7",
+    "frame_hashes": [
+      "4e4d8e0f0d753180",
+      "4e0d8e0f0d653180",
+      "060d8e0e002b2980",
+      "0c4d8e8e80331380",
+      "1e45630f80331380",
+      "4d0e0e0e001b4180",
+      "0c962f2f881b4180",
+      "0f0d8e0e000b0b80",
+      "4f4c8e0f33232780",
+      "4d0e8e0f33232740"
+    ],
+    "similarity_score": 0.794
   }
 ]

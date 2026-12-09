@@ -1117,6 +1117,25 @@
       "status": "published",
       "published_at": "2026-12-08T19:40:21.057721+00:00",
       "youtube_url": "[Zapier Release] why-purple-was-banned-on-flags.mp4"
+    },
+    "why purple was banned on flags": {
+      "topic": "Why Purple Was Banned On Flags #shorts",
+      "title": "Why Purple Was Banned On Flags #shorts",
+      "style": "paper-atlas",
+      "status": "published",
+      "published_at": "2026-12-08",
+      "youtube_url": "[Zapier Release] why-purple-was-banned-on-flags.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why purple w"
+    },
+    "the leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating": {
+      "topic": "The Leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating",
+      "title": "Why Liquid Nitrogen Never Touches Pan #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261209000407-3419",
+      "status": "published",
+      "published_at": "2026-12-09T00:07:38.026566+00:00",
+      "youtube_url": "[Zapier Release] why-liquid-nitrogen-never-touches-p.mp4"
     }
   }
 }

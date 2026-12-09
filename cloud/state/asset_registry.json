@@ -2238,6 +2238,64 @@
         "index.html": "8fc1145fab34af3d58fe1c0c85c3e929c082fbc79adb706a68966679982929a8"
       },
       "recorded_at": "2026-12-08T19:40:21.047804+00:00"
+    },
+    {
+      "run_id": "slot2-20261209000407-3419",
+      "asset_seed": "4155679bf0b00ee4",
+      "project_dir_name": "slot2-20261209000407-3419_why-liquid-nitrogen-never-touches-p",
+      "title": "Why Liquid Nitrogen Never Touches Pan #shorts",
+      "topic": "The Leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "MOLECULAR_SIM",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_MOLECULAR_SIM",
+        "MECH_MOLECULAR_SIM",
+        "WAVE_OSCILLATION",
+        "METRIC_TELEMETRY",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "LEIDENFROST EFFECT",
+        "WHY LIQUID NITROGEN NEVER TOUCHES PAN",
+        "WHY LIQUID NITROGEN",
+        "RAPID VAPORIZATION",
+        "HEAT VAPORIZES BOTTOM",
+        "VAPOR BARRIER",
+        "INSULATING CUSHION TRAPS",
+        "ZERO CONTACT",
+        "ZERO",
+        "FRICTION",
+        "THERMAL SHIELD",
+        "INFINITE SLIDE",
+        "VAPOR LEVITATION"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 196.0,
+        "bpm": 78,
+        "music_seed": 75186
+      },
+      "shots_sha256": "84460412b0e832f3714e09fef0013837ef73ae23a915fe9ff84f8678747f90db",
+      "file_hashes": {
+        "src/core/kit2d.js": "01fc83a7b666fd7b1303f44d62475dd724caec1658df1fb3506ce67bb800f330",
+        "src/shots.js": "84460412b0e832f3714e09fef0013837ef73ae23a915fe9ff84f8678747f90db",
+        "src/main.js": "43757949edb00422a6e8b91ca3f01b9646abc0387ca275a804759fbe15455bfe",
+        "tools/mix.py": "7db6fe2e9d204939873d2c1e724d5ef63676c957df094ba920508d5d278127ba",
+        "index.html": "9d38ece56fa6e4420dec820cb615ba13242e7404eb7b12a4a3e75442f38288d4"
+      },
+      "recorded_at": "2026-12-09T00:07:38.014979+00:00"
     }
   ]
 }

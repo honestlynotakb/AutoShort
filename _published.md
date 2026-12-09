@@ -71,3 +71,4 @@
 | 2026-12-08 | The quantum Casimir effect where two perfectly flat metal plates in a complete vacuum pull together due to fluctuating quantum fields. | 2d-motion | When Empty Space Pulls Metal Apart #shorts | [Zapier Release] when-empty-space-pulls-metal-apart.mp4 |
 | 2026-12-08 | Escaping a flash flood inside a narrow slot canyon using hydraulic wall friction | stick-story | Escape A Slot Canyon Flash Flood #shorts | [Zapier Release] escape-a-slot-canyon-flash-flood.mp4 |
 | 2026-12-08 | Why countries cannot include the color purple on national flags due to historical dye scarcity. | paper-atlas | Why Purple Was Banned On Flags #shorts | [Zapier Release] why-purple-was-banned-on-flags.mp4 |
+| 2026-12-09 | The Leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating | 2d-motion | Why Liquid Nitrogen Never Touches Pan #shorts | [Zapier Release] why-liquid-nitrogen-never-touches-p.mp4 |
