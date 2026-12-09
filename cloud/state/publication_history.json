@@ -605,6 +605,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-09T02:34:59.326587+00:00"
+    },
+    "slot1-20261209222200-3625": {
+      "run_id": "slot1-20261209222200-3625",
+      "topic": "What happens when a rogue planet drifts through interstellar space without a star",
+      "title": "Worlds Lost In Endless Dark #shorts",
+      "video_hash": "f0f806d17ba1aee2508eb1fd2ef75747905da8cf1aa67dc5e0b40502435a5763",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] worlds-lost-in-endless-dark.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-09T22:26:05.178455+00:00"
     }
   },
   "by_video_hash": {
@@ -1212,6 +1223,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-09T02:34:59.326587+00:00"
+    },
+    "f0f806d17ba1aee2508eb1fd2ef75747905da8cf1aa67dc5e0b40502435a5763": {
+      "run_id": "slot1-20261209222200-3625",
+      "topic": "What happens when a rogue planet drifts through interstellar space without a star",
+      "title": "Worlds Lost In Endless Dark #shorts",
+      "video_hash": "f0f806d17ba1aee2508eb1fd2ef75747905da8cf1aa67dc5e0b40502435a5763",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] worlds-lost-in-endless-dark.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-09T22:26:05.178455+00:00"
     }
   }
 }

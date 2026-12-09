@@ -73,3 +73,4 @@
 | 2026-12-08 | Why countries cannot include the color purple on national flags due to historical dye scarcity. | paper-atlas | Why Purple Was Banned On Flags #shorts | [Zapier Release] why-purple-was-banned-on-flags.mp4 |
 | 2026-12-09 | The Leidenfrost effect and how liquid nitrogen floats on a boiling hot surface without instantly evaporating | 2d-motion | Why Liquid Nitrogen Never Touches Pan #shorts | [Zapier Release] why-liquid-nitrogen-never-touches-p.mp4 |
 | 2026-12-09 | Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes | 2d-motion | Stop A Charging Bear With Your Voice #shorts | [Zapier Release] stop-a-charging-bear-with-your-voic.mp4 |
+| 2026-12-09 | What happens when a rogue planet drifts through interstellar space without a star | 2d-motion | Worlds Lost In Endless Dark #shorts | [Zapier Release] worlds-lost-in-endless-dark.mp4 |

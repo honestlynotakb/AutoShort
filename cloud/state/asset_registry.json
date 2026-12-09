@@ -2350,6 +2350,70 @@
         "index.html": "f9afa35842c72b4caac0c82f5538cc51814a3d4b800215c9b02dae06ac14d7a3"
       },
       "recorded_at": "2026-12-09T02:34:59.318643+00:00"
+    },
+    {
+      "run_id": "slot1-20261209222200-3625",
+      "asset_seed": "4d9250750c9916d6",
+      "project_dir_name": "slot1-20261209222200-3625_worlds-lost-in-endless-dark",
+      "title": "Worlds Lost In Endless Dark #shorts",
+      "topic": "What happens when a rogue planet drifts through interstellar space without a star",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "RADIATION_CORE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_RADIATION_CORE",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_RADIATION_CORE",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX"
+      ],
+      "card_texts": [
+        "ROGUE WORLDS",
+        "WORLDS LOST IN ENDLESS DARK",
+        "WORLDS LOST IN ENDLESS",
+        "INTERSTELLAR VOID",
+        "TRILLIONS",
+        "ORPHANED WORLDS",
+        "ORBITAL ESCAPE",
+        "STRIPPED",
+        "STELLAR ORBIT DRIFT",
+        "SURFACE FREEZE",
+        "SUBSURFACE HEAT",
+        "DEEP",
+        "DEEP HEAT",
+        "WORLDS BURN",
+        "FREEZING DARK",
+        "ORPHAN PLANET",
+        "INTERNAL CORE HEAT"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 78,
+        "music_seed": 1949
+      },
+      "shots_sha256": "2d5f6017ab54a3042a4ac37ec5666adad2d3f1e1259dcdc8d1b2b5f897bdc314",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "2d5f6017ab54a3042a4ac37ec5666adad2d3f1e1259dcdc8d1b2b5f897bdc314",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "c71f2388c74dc9963cc9a19e8fbe41b1b9cfb715447df411d1e9d35ddcf89a4e",
+        "index.html": "a5ac3523d6208cb0c2c5168b0b1327c8e29ec4c60b3196ed2995ebf489f0765d"
+      },
+      "recorded_at": "2026-12-09T22:26:05.165369+00:00"
     }
   ]
 }

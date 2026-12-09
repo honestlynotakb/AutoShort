@@ -1155,6 +1155,25 @@
       "status": "published",
       "published_at": "2026-12-09T02:34:59.327919+00:00",
       "youtube_url": "[Zapier Release] stop-a-charging-bear-with-your-voic.mp4"
+    },
+    "stop a charging bear with your voice": {
+      "topic": "Stop A Charging Bear With Your Voice #shorts",
+      "title": "Stop A Charging Bear With Your Voice #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-09",
+      "youtube_url": "[Zapier Release] stop-a-charging-bear-with-your-voic.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-stop a charg"
+    },
+    "what happens when a rogue planet drifts through interstellar space without a star": {
+      "topic": "What happens when a rogue planet drifts through interstellar space without a star",
+      "title": "Worlds Lost In Endless Dark #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261209222200-3625",
+      "status": "published",
+      "published_at": "2026-12-09T22:26:05.181028+00:00",
+      "youtube_url": "[Zapier Release] worlds-lost-in-endless-dark.mp4"
     }
   }
 }

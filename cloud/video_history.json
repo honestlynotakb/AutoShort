@@ -1716,5 +1716,37 @@
       "b02064e8e4787800"
     ],
     "similarity_score": 0.809
+  },
+  {
+    "title": "Worlds Lost In Endless Dark #shorts",
+    "topic": "What happens when a rogue planet drifts through interstellar space without a star",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 31.42,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "HOOK_RADIATION_CORE",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_RADIATION_CORE",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "f0f806d17ba1aee2508eb1fd2ef75747905da8cf1aa67dc5e0b40502435a5763",
+    "frame_hashes": [
+      "0c000c0e554d4b00",
+      "4c000c0c00161e00",
+      "4c0c363c00161e00",
+      "1c000f4d002b1300",
+      "5c040c0b47171600",
+      "0c060c49553b2b00",
+      "0c080c0800732500",
+      "0c000c0e4d732500",
+      "4e080c0c26516100",
+      "0f080c0f17494b00"
+    ],
+    "similarity_score": 0.781
   }
 ]
