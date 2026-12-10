@@ -1174,6 +1174,25 @@
       "status": "published",
       "published_at": "2026-12-09T22:26:05.181028+00:00",
       "youtube_url": "[Zapier Release] worlds-lost-in-endless-dark.mp4"
+    },
+    "worlds lost in endless dark": {
+      "topic": "Worlds Lost In Endless Dark #shorts",
+      "title": "Worlds Lost In Endless Dark #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-09",
+      "youtube_url": "[Zapier Release] worlds-lost-in-endless-dark.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-worlds lost "
+    },
+    "superfluid helium creeping up container walls and escaping": {
+      "topic": "Superfluid helium creeping up container walls and escaping",
+      "title": "The Liquid That Crawls Up Walls #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261210040729-3415",
+      "status": "published",
+      "published_at": "2026-12-10T04:11:03.486538+00:00",
+      "youtube_url": "[Zapier Release] the-liquid-that-crawls-up-walls.mp4"
     }
   }
 }

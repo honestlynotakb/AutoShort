@@ -1748,5 +1748,37 @@
       "0f080c0f17494b00"
     ],
     "similarity_score": 0.781
+  },
+  {
+    "title": "The Liquid That Crawls Up Walls #shorts",
+    "topic": "Superfluid helium creeping up container walls and escaping",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "cryo_cyber",
+    "duration_sec": 36.5,
+    "lufs": -14.2,
+    "scene_sequence": [
+      "HOOK_MOLECULAR_SIM",
+      "METRIC_COMPARISON",
+      "WAVE_OSCILLATION",
+      "MECH_MOLECULAR_SIM",
+      "METRIC_TELEMETRY",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "e4e3bb789f32b93501dace486e3dc9509a756fb6502b3b92f240a5bb1ad7e1fe",
+    "frame_hashes": [
+      "8e05860f051f0ec0",
+      "4d0d0e0e40070740",
+      "0d078e0c67372b80",
+      "0c4d1307801f1380",
+      "4ccd8e0e000d4d20",
+      "4d8d8e0e0e0f8e40",
+      "0c4c0e0e600f0f80",
+      "0e0c8e0f40361640",
+      "0f060c09570c1fc0",
+      "4f0d8e0f071f0f40"
+    ],
+    "similarity_score": 0.775
   }
 ]

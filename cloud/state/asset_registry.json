@@ -2414,6 +2414,69 @@
         "index.html": "a5ac3523d6208cb0c2c5168b0b1327c8e29ec4c60b3196ed2995ebf489f0765d"
       },
       "recorded_at": "2026-12-09T22:26:05.165369+00:00"
+    },
+    {
+      "run_id": "slot2-20261210040729-3415",
+      "asset_seed": "605b590da2609f09",
+      "project_dir_name": "slot2-20261210040729-3415_the-liquid-that-crawls-up-walls",
+      "title": "The Liquid That Crawls Up Walls #shorts",
+      "topic": "Superfluid helium creeping up container walls and escaping",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "cryo_cyber",
+      "focal_vector": "MOLECULAR_SIM",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_MOLECULAR_SIM",
+        "METRIC_COMPARISON",
+        "WAVE_OSCILLATION",
+        "MECH_MOLECULAR_SIM",
+        "METRIC_TELEMETRY",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "SUPERFLUID HELIUM",
+        "THE LIQUID THAT CRAWLS UP WALLS",
+        "THE LIQUID THAT CRAWLS",
+        "ABSOLUTE ZERO",
+        "MINUS TWO",
+        "DEGREES CELSIUS",
+        "ZERO FRICTION",
+        "SUPERFLUID DEFIES LAWS",
+        "CREEPING FILM",
+        "ATOMIC FILM CREEPS",
+        "ATOMIC SIPHON",
+        "FORMS",
+        "CONTINUOUS SIPHON",
+        "IMPOSSIBLE LEAK",
+        "INFINITE LOOP",
+        "LEAKS OVER WALLS"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 329.6,
+        "bpm": 86,
+        "music_seed": 1901
+      },
+      "shots_sha256": "b87a7e042d74947c3496b54213d92c7126e4023d686113da8b6baf57bf88d325",
+      "file_hashes": {
+        "src/core/kit2d.js": "8a89c942a13d19336a3da20104b38f71790eae23b914980c5d93c964f042a4e2",
+        "src/shots.js": "b87a7e042d74947c3496b54213d92c7126e4023d686113da8b6baf57bf88d325",
+        "src/main.js": "2acf7523e2fb63994893f0fbb91304f58844c922bb88aeeaebfd0457b691ffe7",
+        "tools/mix.py": "37d7aa811487bd64e21f79f07dfb66e872be90bdcfcecf7d7d7a252c7c90f45e",
+        "index.html": "586dcbafe7033fa97570c172a0208b24916ab4c360c1165e7254eb7d701a964d"
+      },
+      "recorded_at": "2026-12-10T04:11:03.474268+00:00"
     }
   ]
 }
