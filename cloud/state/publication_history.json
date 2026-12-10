@@ -627,6 +627,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-10T04:11:03.484879+00:00"
+    },
+    "slot3-20261210064812-3487": {
+      "run_id": "slot3-20261210064812-3487",
+      "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+      "title": "Survive A Lightning Strike #shorts",
+      "video_hash": "416e804118bfc39c4cff1a21457780fb6c433bad70448b51f2a5ae18abeccd16",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] survive-a-lightning-strike.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-10T06:55:11.594443+00:00"
     }
   },
   "by_video_hash": {
@@ -1256,6 +1267,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-10T04:11:03.484879+00:00"
+    },
+    "416e804118bfc39c4cff1a21457780fb6c433bad70448b51f2a5ae18abeccd16": {
+      "run_id": "slot3-20261210064812-3487",
+      "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+      "title": "Survive A Lightning Strike #shorts",
+      "video_hash": "416e804118bfc39c4cff1a21457780fb6c433bad70448b51f2a5ae18abeccd16",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] survive-a-lightning-strike.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-10T06:55:11.594443+00:00"
     }
   }
 }

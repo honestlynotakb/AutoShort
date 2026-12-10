@@ -2477,6 +2477,67 @@
         "index.html": "586dcbafe7033fa97570c172a0208b24916ab4c360c1165e7254eb7d701a964d"
       },
       "recorded_at": "2026-12-10T04:11:03.474268+00:00"
+    },
+    {
+      "run_id": "slot3-20261210064812-3487",
+      "asset_seed": "180c9bdc3c7bcc81",
+      "project_dir_name": "slot3-20261210064812-3487_survive-a-lightning-strike",
+      "title": "Survive A Lightning Strike #shorts",
+      "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "300M VOLTS",
+        "300 MILLION",
+        "SKIN EFFECT",
+        "HITS ELECTRICITY",
+        "FARADAY CAGE",
+        "ENTIRELY ACROSS",
+        "CURRENT PATH",
+        "ACTS PART",
+        "FATAL CONTACT",
+        "INNER WALLS",
+        "ARC PHYSICS",
+        "PROVIDED"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 329.6,
+        "bpm": 82,
+        "music_seed": 39674
+      },
+      "shots_sha256": "58d07cc2dcf4b877932faeda83a7b7fe3604e36fada7ceab09a97ccb01d8f91d",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "58d07cc2dcf4b877932faeda83a7b7fe3604e36fada7ceab09a97ccb01d8f91d",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "58e44ce04c65fd66983cc99d56c8d2b01554c83efb943755384293cdb01d4a8c",
+        "index.html": "2862eb53da7d3e0abb663ce5a324c5bc29f3af474b26083dad574adc816f0618"
+      },
+      "recorded_at": "2026-12-10T06:55:11.588052+00:00"
     }
   ]
 }

@@ -75,3 +75,4 @@
 | 2026-12-09 | Surviving a bear attack by utilizing the physics of low-frequency vocal pitch to trigger mammalian subordination reflexes | 2d-motion | Stop A Charging Bear With Your Voice #shorts | [Zapier Release] stop-a-charging-bear-with-your-voic.mp4 |
 | 2026-12-09 | What happens when a rogue planet drifts through interstellar space without a star | 2d-motion | Worlds Lost In Endless Dark #shorts | [Zapier Release] worlds-lost-in-endless-dark.mp4 |
 | 2026-12-10 | Superfluid helium creeping up container walls and escaping | 2d-motion | The Liquid That Crawls Up Walls #shorts | [Zapier Release] the-liquid-that-crawls-up-walls.mp4 |
+| 2026-12-10 | Surviving a lightning strike using the skin effect and Faraday cage principles | stick-story | Survive A Lightning Strike #shorts | [Zapier Release] survive-a-lightning-strike.mp4 |

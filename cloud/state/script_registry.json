@@ -456,6 +456,14 @@
       "line_count": 7,
       "created_at": "2026-12-10T04:11:03.476293+00:00",
       "sha256": "7acd346c98c41a7f55cb4dd5b1f0446fe5b3048cad0c7e5df957a6c21b2d3f9f"
+    },
+    "79f205982c2d0ba88e6967512901e90705dfc2e552c5ecfa0f34028734f62d0a": {
+      "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+      "title": "Survive A Lightning Strike #shorts",
+      "full_text": "Could a metal cage save you from three hundred million volts? When lightning hits, electricity doesn't penetrate the interior space. It travels entirely across the outer conductive skin due to charge repulsion. Your body acts as part of this conductive shell, routing the energy away. Yet touching the inner walls instantly bridges the fatal circuit. That is why you survive the arc, provided that...",
+      "line_count": 6,
+      "created_at": "2026-12-10T06:55:11.590277+00:00",
+      "sha256": "79f205982c2d0ba88e6967512901e90705dfc2e552c5ecfa0f34028734f62d0a"
     }
   }
 }

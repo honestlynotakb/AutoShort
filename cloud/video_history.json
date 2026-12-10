@@ -1780,5 +1780,38 @@
       "4f0d8e0f071f0f40"
     ],
     "similarity_score": 0.775
+  },
+  {
+    "title": "Survive A Lightning Strike #shorts",
+    "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 26.96,
+    "lufs": -14.19,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "416e804118bfc39c4cff1a21457780fb6c433bad70448b51f2a5ae18abeccd16",
+    "frame_hashes": [
+      "696911323273cabe",
+      "070be95c24a85b5b",
+      "0b0bf91c24a01b1b",
+      "6969be4c6b65e0b0",
+      "71c8f0c4f1f2dab0",
+      "0e89294c28b11e1a",
+      "0e09290c12501a1a",
+      "61c8f0c4e1f2dc98",
+      "61c8f0c461f2dcd8",
+      "707114307137f4ec"
+    ],
+    "similarity_score": 0.65
   }
 ]

@@ -1193,6 +1193,25 @@
       "status": "published",
       "published_at": "2026-12-10T04:11:03.486538+00:00",
       "youtube_url": "[Zapier Release] the-liquid-that-crawls-up-walls.mp4"
+    },
+    "the liquid that crawls up walls": {
+      "topic": "The Liquid That Crawls Up Walls #shorts",
+      "title": "The Liquid That Crawls Up Walls #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-10",
+      "youtube_url": "[Zapier Release] the-liquid-that-crawls-up-walls.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-the liquid t"
+    },
+    "surviving a lightning strike using the skin effect and faraday cage principles": {
+      "topic": "Surviving a lightning strike using the skin effect and Faraday cage principles",
+      "title": "Survive A Lightning Strike #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261210064812-3487",
+      "status": "published",
+      "published_at": "2026-12-10T06:55:11.596209+00:00",
+      "youtube_url": "[Zapier Release] survive-a-lightning-strike.mp4"
     }
   }
 }
