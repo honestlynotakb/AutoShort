@@ -78,3 +78,4 @@
 | 2026-12-10 | Surviving a lightning strike using the skin effect and Faraday cage principles | stick-story | Survive A Lightning Strike #shorts | [Zapier Release] survive-a-lightning-strike.mp4 |
 | 2026-12-11 | The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth | 2d-motion | Earth's Hidden Second Moon #shorts | [Zapier Release] earth-s-hidden-second-moon.mp4 |
 | 2026-12-11 | The cold welding phenomenon where clean metals fuse permanently on contact in space | 2d-motion | When Metals Fuse In Deep Space #shorts | [Zapier Release] when-metals-fuse-in-deep-space.mp4 |
+| 2026-12-11 | Suspension trauma and the physiological danger of harness hang syndrome | 2d-motion | Why Safety Harnesses Can Kill In Minutes #shorts | [Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4 |

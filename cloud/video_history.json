@@ -1877,5 +1877,36 @@
       "0d000c280e4d4d00"
     ],
     "similarity_score": 0.778
+  },
+  {
+    "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+    "topic": "Suspension trauma and the physiological danger of harness hang syndrome",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "deep_aurora",
+    "duration_sec": 35.32,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "HOOK_THERMAL_GRADIENT",
+      "VECTOR_CALLOUT_THERMAL_GRADIENT",
+      "BIG_STAT_METRIC",
+      "METRIC_COMPARISON",
+      "MECH_THERMAL_GRADIENT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "92396a3f6c78491b6082b6bc988d2ab72c50cc3f76eca845810f73f72a89bb38",
+    "frame_hashes": [
+      "97160e0f55230b00",
+      "560e8e8600632b00",
+      "16960e0f86571b00",
+      "160a4d0500173300",
+      "1e20070500717100",
+      "1f170e0e80373900",
+      "0e8e0e176d1f1600",
+      "06160e0e004b1700",
+      "0f0f0e8e0c131b00",
+      "0f0e8e070b632100"
+    ],
+    "similarity_score": 0.766
   }
 ]

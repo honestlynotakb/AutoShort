@@ -1250,6 +1250,25 @@
       "status": "published",
       "published_at": "2026-12-11T06:39:29.429873+00:00",
       "youtube_url": "[Zapier Release] when-metals-fuse-in-deep-space.mp4"
+    },
+    "when metals fuse in deep space": {
+      "topic": "When Metals Fuse In Deep Space #shorts",
+      "title": "When Metals Fuse In Deep Space #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-11",
+      "youtube_url": "[Zapier Release] when-metals-fuse-in-deep-space.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when metals "
+    },
+    "suspension trauma and the physiological danger of harness hang syndrome": {
+      "topic": "Suspension trauma and the physiological danger of harness hang syndrome",
+      "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261211083046-3642",
+      "status": "published",
+      "published_at": "2026-12-11T08:34:52.428824+00:00",
+      "youtube_url": "[Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4"
     }
   }
 }

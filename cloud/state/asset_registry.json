@@ -2666,6 +2666,67 @@
         "index.html": "b510739846a53e2307c8537b4d589ce486208f9e17efa5a9158423013cf4721d"
       },
       "recorded_at": "2026-12-11T06:39:29.415598+00:00"
+    },
+    {
+      "run_id": "slot3-20261211083046-3642",
+      "asset_seed": "bc84abcf966af5a6",
+      "project_dir_name": "slot3-20261211083046-3642_why-safety-harnesses-can-kill-in-mi",
+      "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "topic": "Suspension trauma and the physiological danger of harness hang syndrome",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "deep_aurora",
+      "focal_vector": "THERMAL_GRADIENT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_THERMAL_GRADIENT",
+        "VECTOR_CALLOUT_THERMAL_GRADIENT",
+        "BIG_STAT_METRIC",
+        "METRIC_COMPARISON",
+        "MECH_THERMAL_GRADIENT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "HARNESS HANG SYNDROME",
+        "WHY SAFETY HARNESSES CAN KILL IN MINUTES",
+        "WHY SAFETY HARNESSES",
+        "GRAVITATIONAL POOLING",
+        "20% BLOOD",
+        "POOLED IN LOWER LIMBS",
+        "VENOUS RETURN COLLAPSE",
+        "< 10 MINS",
+        "TIME TO UNCONSCIOUSNESS",
+        "SKELETAL MUSCLE PUMP",
+        "SURVIVAL REQUIRES",
+        "PUMPING LEGS",
+        "REFLOW SYNDROME",
+        "LAYING RESCUED CLIMBER",
+        "RESCUE PROTOCOL",
+        "SEATED RECOVERY PREVENTS"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 293.7,
+        "bpm": 82,
+        "music_seed": 99329
+      },
+      "shots_sha256": "0d099318fd59737f2f533e4cb855720365218232d33166a48d664c6083197fc5",
+      "file_hashes": {
+        "src/core/kit2d.js": "211dba45a0790b9de3a0adb2ba55098836b6193e280c3aa970a853eb828b3de0",
+        "src/shots.js": "0d099318fd59737f2f533e4cb855720365218232d33166a48d664c6083197fc5",
+        "src/main.js": "cb623ea3bfc1f5093d79e302e8cfc206a2ec4255de3e1bad719ffc3cbe11f5a4",
+        "tools/mix.py": "73567585203c3ebcbb2fd13203800f2d1d435d3f1ce790a6d65d536b27408770",
+        "index.html": "70cff8d87723bc0a08547488965d7860156dedb066e7339bd8f0a86f9911aa0d"
+      },
+      "recorded_at": "2026-12-11T08:34:52.415693+00:00"
     }
   ]
 }

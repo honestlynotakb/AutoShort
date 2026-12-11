@@ -660,6 +660,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-11T06:39:29.427992+00:00"
+    },
+    "slot3-20261211083046-3642": {
+      "run_id": "slot3-20261211083046-3642",
+      "topic": "Suspension trauma and the physiological danger of harness hang syndrome",
+      "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "video_hash": "92396a3f6c78491b6082b6bc988d2ab72c50cc3f76eca845810f73f72a89bb38",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-11T08:34:52.426856+00:00"
     }
   },
   "by_video_hash": {
@@ -1322,6 +1333,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-11T06:39:29.427992+00:00"
+    },
+    "92396a3f6c78491b6082b6bc988d2ab72c50cc3f76eca845810f73f72a89bb38": {
+      "run_id": "slot3-20261211083046-3642",
+      "topic": "Suspension trauma and the physiological danger of harness hang syndrome",
+      "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "video_hash": "92396a3f6c78491b6082b6bc988d2ab72c50cc3f76eca845810f73f72a89bb38",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-11T08:34:52.426856+00:00"
     }
   }
 }
