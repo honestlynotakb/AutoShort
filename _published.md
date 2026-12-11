@@ -76,3 +76,4 @@
 | 2026-12-09 | What happens when a rogue planet drifts through interstellar space without a star | 2d-motion | Worlds Lost In Endless Dark #shorts | [Zapier Release] worlds-lost-in-endless-dark.mp4 |
 | 2026-12-10 | Superfluid helium creeping up container walls and escaping | 2d-motion | The Liquid That Crawls Up Walls #shorts | [Zapier Release] the-liquid-that-crawls-up-walls.mp4 |
 | 2026-12-10 | Surviving a lightning strike using the skin effect and Faraday cage principles | stick-story | Survive A Lightning Strike #shorts | [Zapier Release] survive-a-lightning-strike.mp4 |
+| 2026-12-11 | The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth | 2d-motion | Earth's Hidden Second Moon #shorts | [Zapier Release] earth-s-hidden-second-moon.mp4 |

@@ -638,6 +638,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-10T06:55:11.594443+00:00"
+    },
+    "slot1-20261211000109-3412": {
+      "run_id": "slot1-20261211000109-3412",
+      "topic": "The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth",
+      "title": "Earth's Hidden Second Moon #shorts",
+      "video_hash": "2bf3dd5635588aa8ba6af38683a6a6afcc816456b992ab9391089e1db96f9fe6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] earth-s-hidden-second-moon.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-11T00:04:11.676328+00:00"
     }
   },
   "by_video_hash": {
@@ -1278,6 +1289,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-10T06:55:11.594443+00:00"
+    },
+    "2bf3dd5635588aa8ba6af38683a6a6afcc816456b992ab9391089e1db96f9fe6": {
+      "run_id": "slot1-20261211000109-3412",
+      "topic": "The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth",
+      "title": "Earth's Hidden Second Moon #shorts",
+      "video_hash": "2bf3dd5635588aa8ba6af38683a6a6afcc816456b992ab9391089e1db96f9fe6",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] earth-s-hidden-second-moon.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-11T00:04:11.676328+00:00"
     }
   }
 }

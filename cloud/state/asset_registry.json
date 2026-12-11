@@ -2538,6 +2538,66 @@
         "index.html": "2862eb53da7d3e0abb663ce5a324c5bc29f3af474b26083dad574adc816f0618"
       },
       "recorded_at": "2026-12-10T06:55:11.588052+00:00"
+    },
+    {
+      "run_id": "slot1-20261211000109-3412",
+      "asset_seed": "fffee15bd57e1a83",
+      "project_dir_name": "slot1-20261211000109-3412_earth-s-hidden-second-moon",
+      "title": "Earth's Hidden Second Moon #shorts",
+      "topic": "The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD"
+      ],
+      "card_texts": [
+        "ORBITAL COMPANION",
+        "EARTHS HIDDEN SECOND MOON",
+        "EARTHS HIDDEN SECOND",
+        "ASTEROID CRUITHNE",
+        "5 KM",
+        "DIAMETER",
+        "HORSESHOE ORBIT",
+        "770 YRS",
+        "PATH CYCLE",
+        "GRAVITATIONAL LOCK",
+        "SKY PATTERN",
+        "PERSPECTIVE",
+        "VISUAL PATH",
+        "STABLE TRAJECTORY",
+        "ORBITAL SHIELDING"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 220.0,
+        "bpm": 74,
+        "music_seed": 66517
+      },
+      "shots_sha256": "616ca172e8617a02316ecae7d37d6e59450fddaf4c3aa5e27b077470eee746b9",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "616ca172e8617a02316ecae7d37d6e59450fddaf4c3aa5e27b077470eee746b9",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "f46c277269209fea0ef1564709128673f9d77eeec500b431345147068c34052b",
+        "index.html": "9829948756391a7a746fe9b2a34c7e6659be49310ba66e1c7515b7822e6799f3"
+      },
+      "recorded_at": "2026-12-11T00:04:11.668353+00:00"
     }
   ]
 }

@@ -1212,6 +1212,25 @@
       "status": "published",
       "published_at": "2026-12-10T06:55:11.596209+00:00",
       "youtube_url": "[Zapier Release] survive-a-lightning-strike.mp4"
+    },
+    "survive a lightning strike": {
+      "topic": "Survive A Lightning Strike #shorts",
+      "title": "Survive A Lightning Strike #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-10",
+      "youtube_url": "[Zapier Release] survive-a-lightning-strike.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-survive a li"
+    },
+    "the invisible gravitational horseshoe orbit of asteroid cruithne around the earth": {
+      "topic": "The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth",
+      "title": "Earth's Hidden Second Moon #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261211000109-3412",
+      "status": "published",
+      "published_at": "2026-12-11T00:04:11.677738+00:00",
+      "youtube_url": "[Zapier Release] earth-s-hidden-second-moon.mp4"
     }
   }
 }

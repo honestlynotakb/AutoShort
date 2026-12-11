@@ -1813,5 +1813,36 @@
       "707114307137f4ec"
     ],
     "similarity_score": 0.65
+  },
+  {
+    "title": "Earth's Hidden Second Moon #shorts",
+    "topic": "The invisible gravitational horseshoe orbit of asteroid Cruithne around the Earth",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "solar_stellar",
+    "duration_sec": 29.88,
+    "lufs": -14.15,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "2bf3dd5635588aa8ba6af38683a6a6afcc816456b992ab9391089e1db96f9fe6",
+    "frame_hashes": [
+      "8e166a6507271300",
+      "4c140c0c00252700",
+      "4e142e2c00252700",
+      "0c1c0b1b00515100",
+      "0ca24a4400595100",
+      "0c040c0f172b2500",
+      "0e060c0b173b6500",
+      "4c080a0a00494900",
+      "0e080a2b1f495900",
+      "070c0a2327332300"
+    ],
+    "similarity_score": 0.786
   }
 ]
