@@ -1844,5 +1844,38 @@
       "070c0a2327332300"
     ],
     "similarity_score": 0.786
+  },
+  {
+    "title": "When Metals Fuse In Deep Space #shorts",
+    "topic": "The cold welding phenomenon where clean metals fuse permanently on contact in space",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "nebula_violet",
+    "duration_sec": 41.12,
+    "lufs": -14.0,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "METRIC_COMPARISON",
+      "MECH_PLANETARY_ORBIT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "12256b757c5a44a00380f3774f887ee98e7a6cfca02c713dfd3ad50a6bbeeadd",
+    "frame_hashes": [
+      "0c004a2b4d272f00",
+      "4c006a4c00331300",
+      "74090c86a03b13c8",
+      "16041f1f00171e00",
+      "1c040e02003b1100",
+      "0c1c0a0800171700",
+      "0e044c6acd170c00",
+      "0c180a2237071600",
+      "0e0c0e0a0c371300",
+      "0d000c280e4d4d00"
+    ],
+    "similarity_score": 0.778
   }
 ]

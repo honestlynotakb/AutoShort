@@ -2598,6 +2598,74 @@
         "index.html": "9829948756391a7a746fe9b2a34c7e6659be49310ba66e1c7515b7822e6799f3"
       },
       "recorded_at": "2026-12-11T00:04:11.668353+00:00"
+    },
+    {
+      "run_id": "slot2-20261211063524-3685",
+      "asset_seed": "3ac263064f4a2b4d",
+      "project_dir_name": "slot2-20261211063524-3685_when-metals-fuse-in-deep-space",
+      "title": "When Metals Fuse In Deep Space #shorts",
+      "topic": "The cold welding phenomenon where clean metals fuse permanently on contact in space",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "nebula_violet",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "METRIC_COMPARISON",
+        "MECH_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "VACUUM FUSION",
+        "WHEN METALS FUSE IN DEEP SPACE",
+        "WHEN METALS FUSE",
+        "OXIDE BARRIER",
+        "2 NM",
+        "PASSIVE OXIDE",
+        "ELECTRON ISOLATION",
+        "NANOMETER-THI",
+        "BARRIER PREVENTS ROAMING",
+        "ORBITAL VACUUM",
+        "METALLIC CONTACT",
+        "TOUCH",
+        "CRYSTAL LATTICE",
+        "SURFACE ATOMS",
+        "MERGE CONTINUOUS",
+        "COLD WELDING",
+        "SEPARATING MECHANICAL",
+        "PERMANENT BOND",
+        "EXPLAINING TERRIFYING"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 220.0,
+        "bpm": 86,
+        "music_seed": 92678
+      },
+      "shots_sha256": "a57c68b51c271e1041d98fa9b3a008f093402837889be22f3ec0e652770779d6",
+      "file_hashes": {
+        "src/core/kit2d.js": "00fd161f68794fa21b41a5ddbad73ddbd4ba1a45059e28b074857efbf5d0492e",
+        "src/shots.js": "a57c68b51c271e1041d98fa9b3a008f093402837889be22f3ec0e652770779d6",
+        "src/main.js": "30507d4c4bc97a33bdd5e9d31c3d936c4021706f6d3c96709d656e5e2537ac23",
+        "tools/mix.py": "5e5b0c192e75dc91b377048b0a705309ca3f600359e1a80012f71563c7813e66",
+        "index.html": "b510739846a53e2307c8537b4d589ce486208f9e17efa5a9158423013cf4721d"
+      },
+      "recorded_at": "2026-12-11T06:39:29.415598+00:00"
     }
   ]
 }

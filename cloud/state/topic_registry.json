@@ -1231,6 +1231,25 @@
       "status": "published",
       "published_at": "2026-12-11T00:04:11.677738+00:00",
       "youtube_url": "[Zapier Release] earth-s-hidden-second-moon.mp4"
+    },
+    "earths hidden second moon": {
+      "topic": "Earth's Hidden Second Moon #shorts",
+      "title": "Earth's Hidden Second Moon #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-11",
+      "youtube_url": "[Zapier Release] earth-s-hidden-second-moon.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-earths hidde"
+    },
+    "the cold welding phenomenon where clean metals fuse permanently on contact in space": {
+      "topic": "The cold welding phenomenon where clean metals fuse permanently on contact in space",
+      "title": "When Metals Fuse In Deep Space #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261211063524-3685",
+      "status": "published",
+      "published_at": "2026-12-11T06:39:29.429873+00:00",
+      "youtube_url": "[Zapier Release] when-metals-fuse-in-deep-space.mp4"
     }
   }
 }

@@ -472,6 +472,14 @@
       "line_count": 6,
       "created_at": "2026-12-11T00:04:11.670290+00:00",
       "sha256": "5b7eb11c6eb89dc886cb1a9dcb7ecc2603083e550e44ad15af1ea72d567c6bdb"
+    },
+    "be5b79f08d070b119d3dcc75884fd81433ba6297aced44ad49ea3c609639c994": {
+      "topic": "The cold welding phenomenon where clean metals fuse permanently on contact in space",
+      "title": "When Metals Fuse In Deep Space #shorts",
+      "full_text": "Why do two pieces of bare metal fuse instantly in space? On Earth, atmospheric oxygen forms a microscopic protective oxide crust over metals. This nanometer-thin barrier prevents roaming valence electrons from ever interacting. But inside the pure vacuum of orbit, that boundary layer vanishes. Touch two polished pieces of identical metal together with zero heat, and their surface atoms instantly merge into a single continuous crystal. Without air molecules separating them, mechanical joints lock permanently shut, explaining the terrifying reason...",
+      "line_count": 8,
+      "created_at": "2026-12-11T06:39:29.417846+00:00",
+      "sha256": "be5b79f08d070b119d3dcc75884fd81433ba6297aced44ad49ea3c609639c994"
     }
   }
 }
