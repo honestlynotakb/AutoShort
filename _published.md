@@ -80,3 +80,4 @@
 | 2026-12-11 | The cold welding phenomenon where clean metals fuse permanently on contact in space | 2d-motion | When Metals Fuse In Deep Space #shorts | [Zapier Release] when-metals-fuse-in-deep-space.mp4 |
 | 2026-12-11 | Suspension trauma and the physiological danger of harness hang syndrome | 2d-motion | Why Safety Harnesses Can Kill In Minutes #shorts | [Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4 |
 | 2026-12-12 | The gravitational time dilation on the surface of neutron stars where seconds stretch into decades | 2d-motion | When A Second Takes A Decade #shorts | [Zapier Release] when-a-second-takes-a-decade.mp4 |
+| 2026-12-12 | The mechanics of Prince Rupert's drops and explosive strain energy release | 2d-motion | When Glass Can Shatter Bullets #shorts | [Zapier Release] when-glass-can-shatter-bullets.mp4 |

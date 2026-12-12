@@ -1288,6 +1288,25 @@
       "status": "published",
       "published_at": "2026-12-12T00:30:00.602089+00:00",
       "youtube_url": "[Zapier Release] when-a-second-takes-a-decade.mp4"
+    },
+    "when a second takes a decade": {
+      "topic": "When A Second Takes A Decade #shorts",
+      "title": "When A Second Takes A Decade #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-12",
+      "youtube_url": "[Zapier Release] when-a-second-takes-a-decade.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when a secon"
+    },
+    "the mechanics of prince ruperts drops and explosive strain energy release": {
+      "topic": "The mechanics of Prince Rupert's drops and explosive strain energy release",
+      "title": "When Glass Can Shatter Bullets #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261212063247-3629",
+      "status": "published",
+      "published_at": "2026-12-12T06:36:53.557054+00:00",
+      "youtube_url": "[Zapier Release] when-glass-can-shatter-bullets.mp4"
     }
   }
 }

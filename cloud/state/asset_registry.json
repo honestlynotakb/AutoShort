@@ -2786,6 +2786,69 @@
         "index.html": "48ae654ee5e7b95f76f0774ffd4eb9aaf75fc1af7a1a3fd65b1651f0e691f774"
       },
       "recorded_at": "2026-12-12T00:30:00.592288+00:00"
+    },
+    {
+      "run_id": "slot2-20261212063247-3629",
+      "asset_seed": "419731258b536ce9",
+      "project_dir_name": "slot2-20261212063247-3629_when-glass-can-shatter-bullets",
+      "title": "When Glass Can Shatter Bullets #shorts",
+      "topic": "The mechanics of Prince Rupert's drops and explosive strain energy release",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "ASTEROID_FIELD",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_ASTEROID_FIELD",
+        "HAZARD_TWIST",
+        "WAVE_OSCILLATION",
+        "VECTOR_CALLOUT_ASTEROID_FIELD",
+        "METRIC_COMPARISON",
+        "MECH_ASTEROID_FIELD",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "RUPERTS DROP",
+        "WHEN GLASS CAN SHATTER BULLETS",
+        "WHEN GLASS CAN SHATTER",
+        "THERMAL SHOCK",
+        "INTERNAL TENSION",
+        "CORE COOLS CONTRACTS WAVE",
+        "COMPRESSION SHIELD",
+        "20 TONS",
+        "HYDRAULIC RESISTANCE",
+        "TAIL TRIGGER",
+        "CLIP FRAGILE",
+        "TAIL LOCKED",
+        "SHOCKWAVE VELOCITY",
+        "RACE CORE FOUR",
+        "EXPLOSIVE RUPTURE",
+        "STORED STRAIN ENERGY"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 74,
+        "music_seed": 22817
+      },
+      "shots_sha256": "1dbbe07dc9dc02448bd6fc0a9147570c513e6aa18b1f2df6c00cb36f3ca21e3c",
+      "file_hashes": {
+        "src/core/kit2d.js": "01fc83a7b666fd7b1303f44d62475dd724caec1658df1fb3506ce67bb800f330",
+        "src/shots.js": "1dbbe07dc9dc02448bd6fc0a9147570c513e6aa18b1f2df6c00cb36f3ca21e3c",
+        "src/main.js": "43757949edb00422a6e8b91ca3f01b9646abc0387ca275a804759fbe15455bfe",
+        "tools/mix.py": "e946ca620bfeaab36da4155795b6e02fe5204701d7a49bab0cb7ade393242384",
+        "index.html": "23050aacda6005c56c872018bd9d2e5e6228381a507f7a4346ac9a0cdc62d7e6"
+      },
+      "recorded_at": "2026-12-12T06:36:53.541910+00:00"
     }
   ]
 }

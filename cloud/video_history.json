@@ -1939,5 +1939,37 @@
       "0f0c0c0f5f1a0e00"
     ],
     "similarity_score": 0.794
+  },
+  {
+    "title": "When Glass Can Shatter Bullets #shorts",
+    "topic": "The mechanics of Prince Rupert's drops and explosive strain energy release",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "quantum_matrix",
+    "duration_sec": 37.12,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "HOOK_ASTEROID_FIELD",
+      "HAZARD_TWIST",
+      "WAVE_OSCILLATION",
+      "VECTOR_CALLOUT_ASTEROID_FIELD",
+      "METRIC_COMPARISON",
+      "MECH_ASTEROID_FIELD",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "6adfe5545cad54d27b1a6a024514fa9db8a94f667ad70c12382f8fdf1c31815d",
+    "frame_hashes": [
+      "4c331b331f276700",
+      "4f858c0b176b4b80",
+      "4d8f2b8280533380",
+      "0e151c0d80371380",
+      "1f0fab02800b3b80",
+      "1e101d8c00271b00",
+      "0d0d2323a4171b80",
+      "0c2232216d373780",
+      "0706272a0c2b2b80",
+      "0f1b9a3b27070740"
+    ],
+    "similarity_score": 0.719
   }
 ]
