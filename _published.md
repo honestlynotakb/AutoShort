@@ -82,3 +82,4 @@
 | 2026-12-12 | The gravitational time dilation on the surface of neutron stars where seconds stretch into decades | 2d-motion | When A Second Takes A Decade #shorts | [Zapier Release] when-a-second-takes-a-decade.mp4 |
 | 2026-12-12 | The mechanics of Prince Rupert's drops and explosive strain energy release | 2d-motion | When Glass Can Shatter Bullets #shorts | [Zapier Release] when-glass-can-shatter-bullets.mp4 |
 | 2026-12-12 | The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer | stick-story | Escape A Burning Room #shorts | [Zapier Release] escape-a-burning-room.mp4 |
+| 2026-12-12 | The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring. | 2d-motion | When A Moon Becomes A Ring #shorts | [Zapier Release] when-a-moon-becomes-a-ring.mp4 |

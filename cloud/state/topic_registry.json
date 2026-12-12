@@ -1326,6 +1326,25 @@
       "status": "published",
       "published_at": "2026-12-12T08:56:19.975422+00:00",
       "youtube_url": "[Zapier Release] escape-a-burning-room.mp4"
+    },
+    "escape a burning room": {
+      "topic": "Escape A Burning Room #shorts",
+      "title": "Escape A Burning Room #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-12",
+      "youtube_url": "[Zapier Release] escape-a-burning-room.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-escape a bur"
+    },
+    "the bizarre orbital mechanics of marss doomed moon phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring": {
+      "topic": "The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring.",
+      "title": "When A Moon Becomes A Ring #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261212230331-3896",
+      "status": "published",
+      "published_at": "2026-12-12T23:07:25.171563+00:00",
+      "youtube_url": "[Zapier Release] when-a-moon-becomes-a-ring.mp4"
     }
   }
 }

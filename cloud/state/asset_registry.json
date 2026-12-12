@@ -2912,6 +2912,67 @@
         "index.html": "b3719aa5fde024db663d851d2c378198cb05fd1be30da04e569135a6adbddb9e"
       },
       "recorded_at": "2026-12-12T08:56:19.965760+00:00"
+    },
+    {
+      "run_id": "slot1-20261212230331-3896",
+      "asset_seed": "4879a96516e13f46",
+      "project_dir_name": "slot1-20261212230331-3896_when-a-moon-becomes-a-ring",
+      "title": "When A Moon Becomes A Ring #shorts",
+      "topic": "The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring.",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "solar_stellar",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "BIG_STAT_METRIC",
+        "METRIC_COMPARISON",
+        "MECH_PLANETARY_ORBIT",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR"
+      ],
+      "card_texts": [
+        "ORBITAL DOOM",
+        "WHEN A MOON BECOMES A RING",
+        "WHEN A MOON BECOMES",
+        "PHOBOS DECAY",
+        "18 M",
+        "YEARS TO IMPACT",
+        "TIDAL STRESS",
+        "1200 PSI",
+        "TENSILE LIMIT",
+        "STRUCTURAL FAILURE",
+        "MILLIONS YEARS",
+        "RIP ENTIRE",
+        "RING FORMATION",
+        "SPREAD FORM STUNNING",
+        "COSMIC CYCLE",
+        "MARTIAN RING SYSTEM"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 293.7,
+        "bpm": 90,
+        "music_seed": 62005
+      },
+      "shots_sha256": "5fa81219b2ae43a5c856fa8828e357a71e519f7c0111277c69fcd50ff3ab9a68",
+      "file_hashes": {
+        "src/core/kit2d.js": "b32af1a1bdc45bbd4d86a7bac25b8e0041f7ac050d31af74424c76a3fa3d5c02",
+        "src/shots.js": "5fa81219b2ae43a5c856fa8828e357a71e519f7c0111277c69fcd50ff3ab9a68",
+        "src/main.js": "4b28f443fb0aed1b4570acbf602876de9e5497941587b0dc38bf2ba9cdf139bf",
+        "tools/mix.py": "e39b4465202779d5d7c2436e4a7689e762c14ffb11be5620dbdfc35392753fbf",
+        "index.html": "628d2b36f9ce026c77fef2f54ddee8631e5847db965cd0052b9531444e70bd9d"
+      },
+      "recorded_at": "2026-12-12T23:07:25.156662+00:00"
     }
   ]
 }

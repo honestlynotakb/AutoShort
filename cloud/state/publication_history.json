@@ -704,6 +704,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-12T08:56:19.973589+00:00"
+    },
+    "slot1-20261212230331-3896": {
+      "run_id": "slot1-20261212230331-3896",
+      "topic": "The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring.",
+      "title": "When A Moon Becomes A Ring #shorts",
+      "video_hash": "4d20aff419f5a9223707c06541fed4988288de86f19b7228aa426574e0a6a16b",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-moon-becomes-a-ring.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T23:07:25.169539+00:00"
     }
   },
   "by_video_hash": {
@@ -1410,6 +1421,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-12T08:56:19.973589+00:00"
+    },
+    "4d20aff419f5a9223707c06541fed4988288de86f19b7228aa426574e0a6a16b": {
+      "run_id": "slot1-20261212230331-3896",
+      "topic": "The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring.",
+      "title": "When A Moon Becomes A Ring #shorts",
+      "video_hash": "4d20aff419f5a9223707c06541fed4988288de86f19b7228aa426574e0a6a16b",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-moon-becomes-a-ring.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T23:07:25.169539+00:00"
     }
   }
 }

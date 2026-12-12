@@ -2005,5 +2005,36 @@
       "71eace34b1f4f6d4"
     ],
     "similarity_score": 0.681
+  },
+  {
+    "title": "When A Moon Becomes A Ring #shorts",
+    "topic": "The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring.",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "solar_stellar",
+    "duration_sec": 29.79,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "BIG_STAT_METRIC",
+      "METRIC_COMPARISON",
+      "MECH_PLANETARY_ORBIT",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "4d20aff419f5a9223707c06541fed4988288de86f19b7228aa426574e0a6a16b",
+    "frame_hashes": [
+      "8c024a4745335b00",
+      "0c060e04003f3f00",
+      "0c024e4acc0f3f00",
+      "4c042e6e00070f00",
+      "0c004d0d00070f00",
+      "0e0c0a2a00333700",
+      "0e0c0e022d555300",
+      "4e040e2a00733300",
+      "0c060e040e533300",
+      "0f000e070d5b5f00"
+    ],
+    "similarity_score": 0.789
   }
 ]
