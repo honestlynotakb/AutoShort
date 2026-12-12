@@ -2849,6 +2849,69 @@
         "index.html": "23050aacda6005c56c872018bd9d2e5e6228381a507f7a4346ac9a0cdc62d7e6"
       },
       "recorded_at": "2026-12-12T06:36:53.541910+00:00"
+    },
+    {
+      "run_id": "slot3-20261212084347-3421",
+      "asset_seed": "7a60968dfbeac3d3",
+      "project_dir_name": "slot3-20261212084347-3421_escape-a-burning-room",
+      "title": "Escape A Burning Room #shorts",
+      "topic": "The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_ROOM",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_ROOM",
+        "STICK_HAZARD",
+        "STICK_ROOM",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "SMOKE",
+        "SMOKE-FILLED ROOM",
+        "600 DEGREE",
+        "TOXIC GASES HEAT",
+        "RESPIRATORY",
+        "LUNGS INHALING",
+        "20 INCH",
+        "ZONE EXISTS LOWEST",
+        "LOW CRAWL",
+        "BENEATH LETHAL",
+        "FATAL ERROR",
+        "STANDING"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 220.0,
+        "bpm": 82,
+        "music_seed": 98658
+      },
+      "shots_sha256": "8ff57c6205b104baa0d28d6bf9c6215c46cd461dd6a7d062786f196e3362bdda",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "8ff57c6205b104baa0d28d6bf9c6215c46cd461dd6a7d062786f196e3362bdda",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "1e94b9262385008127309cdc727febf3a138298b58c301a74bf0cea51f557103",
+        "index.html": "b3719aa5fde024db663d851d2c378198cb05fd1be30da04e569135a6adbddb9e"
+      },
+      "recorded_at": "2026-12-12T08:56:19.965760+00:00"
     }
   ]
 }

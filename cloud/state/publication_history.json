@@ -693,6 +693,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-12T06:36:53.555017+00:00"
+    },
+    "slot3-20261212084347-3421": {
+      "run_id": "slot3-20261212084347-3421",
+      "topic": "The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer",
+      "title": "Escape A Burning Room #shorts",
+      "video_hash": "ab85203dcdda09aa71af78c7b90252900a616c3e93f0a91ca674797fe93e300c",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-burning-room.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T08:56:19.973589+00:00"
     }
   },
   "by_video_hash": {
@@ -1388,6 +1399,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-12T06:36:53.555017+00:00"
+    },
+    "ab85203dcdda09aa71af78c7b90252900a616c3e93f0a91ca674797fe93e300c": {
+      "run_id": "slot3-20261212084347-3421",
+      "topic": "The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer",
+      "title": "Escape A Burning Room #shorts",
+      "video_hash": "ab85203dcdda09aa71af78c7b90252900a616c3e93f0a91ca674797fe93e300c",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-a-burning-room.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T08:56:19.973589+00:00"
     }
   }
 }

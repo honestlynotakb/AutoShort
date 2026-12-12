@@ -1971,5 +1971,39 @@
       "0f1b9a3b27070740"
     ],
     "similarity_score": 0.719
+  },
+  {
+    "title": "Escape A Burning Room #shorts",
+    "topic": "The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 37.5,
+    "lufs": -14.17,
+    "scene_sequence": [
+      "STICK_ROOM",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_ROOM",
+      "STICK_HAZARD",
+      "STICK_ROOM",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "ab85203dcdda09aa71af78c7b90252900a616c3e93f0a91ca674797fe93e300c",
+    "frame_hashes": [
+      "e4f831b07272f0c4",
+      "0b0be42b33331a2a",
+      "0b0be40b33331b4b",
+      "69c88a32b3f2d0cc",
+      "69e88c4c63e0e6da",
+      "0b36946861716d35",
+      "8c29295774a51d73",
+      "71e8f0c4f1f2de9a",
+      "61caf0c461f2deb8",
+      "71eace34b1f4f6d4"
+    ],
+    "similarity_score": 0.681
   }
 ]

@@ -1307,6 +1307,25 @@
       "status": "published",
       "published_at": "2026-12-12T06:36:53.557054+00:00",
       "youtube_url": "[Zapier Release] when-glass-can-shatter-bullets.mp4"
+    },
+    "when glass can shatter bullets": {
+      "topic": "When Glass Can Shatter Bullets #shorts",
+      "title": "When Glass Can Shatter Bullets #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-12",
+      "youtube_url": "[Zapier Release] when-glass-can-shatter-bullets.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when glass c"
+    },
+    "the mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer": {
+      "topic": "The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer",
+      "title": "Escape A Burning Room #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261212084347-3421",
+      "status": "published",
+      "published_at": "2026-12-12T08:56:19.975422+00:00",
+      "youtube_url": "[Zapier Release] escape-a-burning-room.mp4"
     }
   }
 }
