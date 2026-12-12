@@ -1269,6 +1269,25 @@
       "status": "published",
       "published_at": "2026-12-11T08:34:52.428824+00:00",
       "youtube_url": "[Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4"
+    },
+    "why safety harnesses can kill in minutes": {
+      "topic": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "title": "Why Safety Harnesses Can Kill In Minutes #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-11",
+      "youtube_url": "[Zapier Release] why-safety-harnesses-can-kill-in-mi.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why safety h"
+    },
+    "the gravitational time dilation on the surface of neutron stars where seconds stretch into decades": {
+      "topic": "The gravitational time dilation on the surface of neutron stars where seconds stretch into decades",
+      "title": "When A Second Takes A Decade #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261212002619-3405",
+      "status": "published",
+      "published_at": "2026-12-12T00:30:00.602089+00:00",
+      "youtube_url": "[Zapier Release] when-a-second-takes-a-decade.mp4"
     }
   }
 }

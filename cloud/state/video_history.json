@@ -1908,5 +1908,36 @@
       "0f0e8e070b632100"
     ],
     "similarity_score": 0.766
+  },
+  {
+    "title": "When A Second Takes A Decade #shorts",
+    "topic": "The gravitational time dilation on the surface of neutron stars where seconds stretch into decades",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 30.7,
+    "lufs": -14.14,
+    "scene_sequence": [
+      "HOOK_NEUTRON_STAR",
+      "MECH_NEUTRON_STAR",
+      "BIG_STAT_METRIC",
+      "METRIC_TELEMETRY",
+      "HAZARD_TWIST",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "1f1e08a9b21eef278d869dc980dce3ef3b2e75e03b8b1c4469ec136fdc07c52c",
+    "frame_hashes": [
+      "8c030f0c69175700",
+      "4c000f0f002f2700",
+      "4c280f0a04160c00",
+      "0c040c0c00373300",
+      "1c000f0f001b1300",
+      "0c000f0c00171600",
+      "4c000c1c002b2b00",
+      "4c180c06002b2b00",
+      "4e040c495d071600",
+      "0f0c0c0f5f1a0e00"
+    ],
+    "similarity_score": 0.794
   }
 ]

@@ -2727,6 +2727,65 @@
         "index.html": "70cff8d87723bc0a08547488965d7860156dedb066e7339bd8f0a86f9911aa0d"
       },
       "recorded_at": "2026-12-11T08:34:52.415693+00:00"
+    },
+    {
+      "run_id": "slot1-20261212002619-3405",
+      "asset_seed": "c8cab232694d0ee9",
+      "project_dir_name": "slot1-20261212002619-3405_when-a-second-takes-a-decade",
+      "title": "When A Second Takes A Decade #shorts",
+      "topic": "The gravitational time dilation on the surface of neutron stars where seconds stretch into decades",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "NEUTRON_STAR",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_NEUTRON_STAR",
+        "MECH_NEUTRON_STAR",
+        "BIG_STAT_METRIC",
+        "METRIC_TELEMETRY",
+        "HAZARD_TWIST",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH"
+      ],
+      "card_texts": [
+        "GRAVITATIONAL TIME",
+        "WHEN A SECOND TAKES A DECADE",
+        "1 SECOND",
+        "EXTREME GRAVITY",
+        "STAR GRAVITY INTENSELY",
+        "CRUST DENSITY",
+        "1 SPOONFUL",
+        "1 BILLION TONS",
+        "TEMPORAL SHIFT",
+        "TAKE",
+        "ORDINARY BREATH WHOLE",
+        "COSMIC AGING",
+        "TIME LOOP",
+        "ASK YOURSELF SECOND"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 196.0,
+        "bpm": 82,
+        "music_seed": 66211
+      },
+      "shots_sha256": "d2de01b039482dfd0aa8a85a6c90693bd626a0b674997b5770ff4f45165757f2",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "d2de01b039482dfd0aa8a85a6c90693bd626a0b674997b5770ff4f45165757f2",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "a7a64f184678cd984d332bbd85c2dac3547642cc5883b75b28237af7a4348698",
+        "index.html": "48ae654ee5e7b95f76f0774ffd4eb9aaf75fc1af7a1a3fd65b1651f0e691f774"
+      },
+      "recorded_at": "2026-12-12T00:30:00.592288+00:00"
     }
   ]
 }

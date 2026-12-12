@@ -671,6 +671,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-11T08:34:52.426856+00:00"
+    },
+    "slot1-20261212002619-3405": {
+      "run_id": "slot1-20261212002619-3405",
+      "topic": "The gravitational time dilation on the surface of neutron stars where seconds stretch into decades",
+      "title": "When A Second Takes A Decade #shorts",
+      "video_hash": "1f1e08a9b21eef278d869dc980dce3ef3b2e75e03b8b1c4469ec136fdc07c52c",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-second-takes-a-decade.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T00:30:00.600594+00:00"
     }
   },
   "by_video_hash": {
@@ -1344,6 +1355,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-11T08:34:52.426856+00:00"
+    },
+    "1f1e08a9b21eef278d869dc980dce3ef3b2e75e03b8b1c4469ec136fdc07c52c": {
+      "run_id": "slot1-20261212002619-3405",
+      "topic": "The gravitational time dilation on the surface of neutron stars where seconds stretch into decades",
+      "title": "When A Second Takes A Decade #shorts",
+      "video_hash": "1f1e08a9b21eef278d869dc980dce3ef3b2e75e03b8b1c4469ec136fdc07c52c",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-second-takes-a-decade.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-12T00:30:00.600594+00:00"
     }
   }
 }
