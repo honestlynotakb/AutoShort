@@ -84,3 +84,4 @@
 | 2026-12-12 | The mechanics of escaping a burning building during heavy smoke by crawling beneath the thermal inversion layer | stick-story | Escape A Burning Room #shorts | [Zapier Release] escape-a-burning-room.mp4 |
 | 2026-12-12 | The bizarre orbital mechanics of Mars's doomed moon Phobos which is slowly spiraling inward and will eventually be torn apart into a planetary ring. | 2d-motion | When A Moon Becomes A Ring #shorts | [Zapier Release] when-a-moon-becomes-a-ring.mp4 |
 | 2026-12-13 | The quantum Zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying | 2d-motion | Can Watching An Atom Stop It From Dying? #shorts | [Zapier Release] can-watching-an-atom-stop-it-from-d.mp4 |
+| 2026-12-13 | Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup | stick-story | Escape An Avalanche Burial #shorts | [Zapier Release] escape-an-avalanche-burial.mp4 |

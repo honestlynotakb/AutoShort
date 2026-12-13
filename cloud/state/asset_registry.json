@@ -3038,6 +3038,77 @@
         "index.html": "fe40891c06b4936651b8b7a728db93cad3bcaac9fb6f1597a941be8901bee0ac"
       },
       "recorded_at": "2026-12-13T05:18:01.537379+00:00"
+    },
+    {
+      "run_id": "slot3-20261213065114-4167",
+      "asset_seed": "1d4c88cb9c549aff",
+      "project_dir_name": "slot3-20261213065114-4167_escape-an-avalanche-burial",
+      "title": "Escape An Avalanche Burial #shorts",
+      "topic": "Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_OUTDOOR",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_OUTDOOR",
+        "STICK_HAZARD",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "AVALANCHE",
+        "5 FEET",
+        "SNOW DENSITY",
+        "SNOW STOPS",
+        "CHEST",
+        "CANNOT EXPAND",
+        "AIR POCKET",
+        "PUNCH HAND",
+        "CO2 TOXICITY",
+        "TINY THERMAL",
+        "OXYGEN",
+        "4 TIMES",
+        "SURVIVAL",
+        "PHYSICAL REACTION"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 293.7,
+        "bpm": 74,
+        "music_seed": 94322
+      },
+      "shots_sha256": "cede042dcc99ce7e4d65a45a57db08525608074431eacfc17fc59eb224e21f10",
+      "file_hashes": {
+        "src/core/kit.js": "da08da51fa700b762feb5cb310644d8fa49226a9871179779a6a63cb15573fd8",
+        "src/shots.js": "cede042dcc99ce7e4d65a45a57db08525608074431eacfc17fc59eb224e21f10",
+        "src/main.js": "602434b9142f5709282649a672dadcda0de3efc9ba6f4a4f9ea270505e04803c",
+        "tools/mix.py": "d5ee2233c42fcda9a439d12268e02cbe0f0a4f175410a545be9699bcf7619773",
+        "index.html": "43c7940805d8f141c30df324f0862e98708d1ecf80b232538f5718b3526c9128"
+      },
+      "recorded_at": "2026-12-13T07:01:03.570338+00:00"
     }
   ]
 }

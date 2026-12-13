@@ -2068,5 +2068,42 @@
       "b03030d4c4d2da00"
     ],
     "similarity_score": 0.816
+  },
+  {
+    "title": "Escape An Avalanche Burial #shorts",
+    "topic": "Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 36.96,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "fd3302abe48fb7313658724d2feb66a834854b91c7ed909ce37b9eb30903ffd8",
+    "frame_hashes": [
+      "963929446cb52161",
+      "962969c6ec341653",
+      "60611b242225a4c8",
+      "32314ccc6061ee9e",
+      "0e8923976060e4d8",
+      "616913323171d894",
+      "61693332f071ea8e",
+      "8c2939466cb5194b",
+      "0c493333e460eada",
+      "d4c934307135b28a"
+    ],
+    "similarity_score": 0.68
   }
 ]

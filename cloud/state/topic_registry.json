@@ -1364,6 +1364,25 @@
       "status": "published",
       "published_at": "2026-12-13T05:18:01.551310+00:00",
       "youtube_url": "[Zapier Release] can-watching-an-atom-stop-it-from-d.mp4"
+    },
+    "can watching an atom stop it from dying": {
+      "topic": "Can Watching An Atom Stop It From Dying? #shorts",
+      "title": "Can Watching An Atom Stop It From Dying? #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-13",
+      "youtube_url": "[Zapier Release] can-watching-an-atom-stop-it-from-d.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-can watching"
+    },
+    "surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup": {
+      "topic": "Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup",
+      "title": "Escape An Avalanche Burial #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261213065114-4167",
+      "status": "published",
+      "published_at": "2026-12-13T07:01:03.581540+00:00",
+      "youtube_url": "[Zapier Release] escape-an-avalanche-burial.mp4"
     }
   }
 }

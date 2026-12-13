@@ -726,6 +726,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-13T05:18:01.549572+00:00"
+    },
+    "slot3-20261213065114-4167": {
+      "run_id": "slot3-20261213065114-4167",
+      "topic": "Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup",
+      "title": "Escape An Avalanche Burial #shorts",
+      "video_hash": "fd3302abe48fb7313658724d2feb66a834854b91c7ed909ce37b9eb30903ffd8",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-an-avalanche-burial.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-13T07:01:03.579221+00:00"
     }
   },
   "by_video_hash": {
@@ -1454,6 +1465,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-13T05:18:01.549572+00:00"
+    },
+    "fd3302abe48fb7313658724d2feb66a834854b91c7ed909ce37b9eb30903ffd8": {
+      "run_id": "slot3-20261213065114-4167",
+      "topic": "Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup",
+      "title": "Escape An Avalanche Burial #shorts",
+      "video_hash": "fd3302abe48fb7313658724d2feb66a834854b91c7ed909ce37b9eb30903ffd8",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] escape-an-avalanche-burial.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-13T07:01:03.579221+00:00"
     }
   }
 }
