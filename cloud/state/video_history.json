@@ -2105,5 +2105,37 @@
       "d4c934307135b28a"
     ],
     "similarity_score": 0.68
+  },
+  {
+    "title": "When A Starquake Hit Earth #shorts",
+    "topic": "The 2004 SGR 1806-20 magnetar starquake and its impact on Earth",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "cosmic_abyss",
+    "duration_sec": 38.32,
+    "lufs": -14.13,
+    "scene_sequence": [
+      "HOOK_NEUTRON_STAR",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_NEUTRON_STAR",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "e4865b7842d744496f2da9ec61ffe62bd1b208f6bb464780f195cd24ab1aca10",
+    "frame_hashes": [
+      "96200c0f5d060600",
+      "d4034f0c00272b00",
+      "628c4d4ccc1313c4",
+      "1c004d4d001e0600",
+      "14008e0e00475700",
+      "1c0a0f28000f0e00",
+      "0c060c0c4d0d1900",
+      "06100c0e4d0f4f00",
+      "16180c0c04172700",
+      "4f280f0b174d4d00"
+    ],
+    "similarity_score": 0.775
   }
 ]

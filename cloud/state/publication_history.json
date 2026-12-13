@@ -737,6 +737,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-13T07:01:03.579221+00:00"
+    },
+    "slot1-20261213224818-3411": {
+      "run_id": "slot1-20261213224818-3411",
+      "topic": "The 2004 SGR 1806-20 magnetar starquake and its impact on Earth",
+      "title": "When A Starquake Hit Earth #shorts",
+      "video_hash": "e4865b7842d744496f2da9ec61ffe62bd1b208f6bb464780f195cd24ab1aca10",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-starquake-hit-earth.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-13T22:51:11.019830+00:00"
     }
   },
   "by_video_hash": {
@@ -1476,6 +1487,17 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-13T07:01:03.579221+00:00"
+    },
+    "e4865b7842d744496f2da9ec61ffe62bd1b208f6bb464780f195cd24ab1aca10": {
+      "run_id": "slot1-20261213224818-3411",
+      "topic": "The 2004 SGR 1806-20 magnetar starquake and its impact on Earth",
+      "title": "When A Starquake Hit Earth #shorts",
+      "video_hash": "e4865b7842d744496f2da9ec61ffe62bd1b208f6bb464780f195cd24ab1aca10",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] when-a-starquake-hit-earth.mp4",
+      "slot_id": "1",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-13T22:51:11.019830+00:00"
     }
   }
 }

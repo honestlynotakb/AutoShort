@@ -1383,6 +1383,25 @@
       "status": "published",
       "published_at": "2026-12-13T07:01:03.581540+00:00",
       "youtube_url": "[Zapier Release] escape-an-avalanche-burial.mp4"
+    },
+    "escape an avalanche burial": {
+      "topic": "Escape An Avalanche Burial #shorts",
+      "title": "Escape An Avalanche Burial #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-13",
+      "youtube_url": "[Zapier Release] escape-an-avalanche-burial.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-escape an av"
+    },
+    "the 2004 sgr 180620 magnetar starquake and its impact on earth": {
+      "topic": "The 2004 SGR 1806-20 magnetar starquake and its impact on Earth",
+      "title": "When A Starquake Hit Earth #shorts",
+      "slot_id": "1",
+      "run_id": "slot1-20261213224818-3411",
+      "status": "published",
+      "published_at": "2026-12-13T22:51:11.021344+00:00",
+      "youtube_url": "[Zapier Release] when-a-starquake-hit-earth.mp4"
     }
   }
 }

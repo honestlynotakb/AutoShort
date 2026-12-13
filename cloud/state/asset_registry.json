@@ -3109,6 +3109,71 @@
         "index.html": "43c7940805d8f141c30df324f0862e98708d1ecf80b232538f5718b3526c9128"
       },
       "recorded_at": "2026-12-13T07:01:03.570338+00:00"
+    },
+    {
+      "run_id": "slot1-20261213224818-3411",
+      "asset_seed": "c52170b625bebfe0",
+      "project_dir_name": "slot1-20261213224818-3411_when-a-starquake-hit-earth",
+      "title": "When A Starquake Hit Earth #shorts",
+      "topic": "The 2004 SGR 1806-20 magnetar starquake and its impact on Earth",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "cosmic_abyss",
+      "focal_vector": "NEUTRON_STAR",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_NEUTRON_STAR",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_NEUTRON_STAR",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX"
+      ],
+      "card_texts": [
+        "MAGNETAR FRACTURE",
+        "WHEN A STARQUAKE HIT EARTH",
+        "WHEN A STARQUAKE HIT",
+        "CRUST DISPLACEMENT",
+        "1 CM",
+        "MAGNETAR CRUST SLIP",
+        "ENERGY DISCHARGE",
+        "10^39 J",
+        "TENTH-SECOND OUTPUT",
+        "GAMMA WAVEFRONT",
+        "ATMOSPHERIC IMPACT",
+        "60 KM",
+        "IONOSPHERE DROP",
+        "EXTINCTION THRESHOLD",
+        "TEN LIGHT-YEARS",
+        "EARTHS OZONE",
+        "COSMIC HAZARD",
+        "MAGNETAR STARQUAKE"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 220.0,
+        "bpm": 78,
+        "music_seed": 6200
+      },
+      "shots_sha256": "9ce4de331ffe047bce6931eecb3002673193108f2b86e8311175699c31bca674",
+      "file_hashes": {
+        "src/core/kit2d.js": "a43186e4e34a8de33e95cc8c6297e46f480cd5cfcaaa9e0d73d6ba23bf5ec112",
+        "src/shots.js": "9ce4de331ffe047bce6931eecb3002673193108f2b86e8311175699c31bca674",
+        "src/main.js": "a67448fb78e83b39a915678f1d5f6af052fd8601e106ca4dc2b46c281bfaa766",
+        "tools/mix.py": "b33721756d505a224eb7288db819511cc7c5fe43d1847e4867795ac99218fd14",
+        "index.html": "1a13bb54a350fe11660bad3d3acb3ab6d4a806c41e38e13a99df601c7ef647a1"
+      },
+      "recorded_at": "2026-12-13T22:51:11.009967+00:00"
     }
   ]
 }
