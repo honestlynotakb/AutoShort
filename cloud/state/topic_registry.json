@@ -1345,6 +1345,25 @@
       "status": "published",
       "published_at": "2026-12-12T23:07:25.171563+00:00",
       "youtube_url": "[Zapier Release] when-a-moon-becomes-a-ring.mp4"
+    },
+    "when a moon becomes a ring": {
+      "topic": "When A Moon Becomes A Ring #shorts",
+      "title": "When A Moon Becomes A Ring #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-12",
+      "youtube_url": "[Zapier Release] when-a-moon-becomes-a-ring.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when a moon "
+    },
+    "the quantum zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying": {
+      "topic": "The quantum Zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying",
+      "title": "Can Watching An Atom Stop It From Dying? #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261213051306-3420",
+      "status": "published",
+      "published_at": "2026-12-13T05:18:01.551310+00:00",
+      "youtube_url": "[Zapier Release] can-watching-an-atom-stop-it-from-d.mp4"
     }
   }
 }

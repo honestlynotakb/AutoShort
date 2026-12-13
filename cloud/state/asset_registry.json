@@ -2973,6 +2973,71 @@
         "index.html": "628d2b36f9ce026c77fef2f54ddee8631e5847db965cd0052b9531444e70bd9d"
       },
       "recorded_at": "2026-12-12T23:07:25.156662+00:00"
+    },
+    {
+      "run_id": "slot2-20261213051306-3420",
+      "asset_seed": "de8204df8a8a594c",
+      "project_dir_name": "slot2-20261213051306-3420_can-watching-an-atom-stop-it-from-d",
+      "title": "Can Watching An Atom Stop It From Dying? #shorts",
+      "topic": "The quantum Zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "2d-motion",
+      "palette_id": "editorial_ivory",
+      "focal_vector": "RADIATION_CORE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_RADIATION_CORE",
+        "VECTOR_CALLOUT_RADIATION_CORE",
+        "WAVE_OSCILLATION",
+        "METRIC_COMPARISON",
+        "MECH_RADIATION_CORE",
+        "METRIC_TELEMETRY",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "QUANTUM ZENO EFFECT",
+        "CAN WATCHING AN ATOM STOP IT FROM DYING",
+        "CAN WATCHING AN ATOM",
+        "RADIOACTIVE DECAY",
+        "100%",
+        "NORMAL DECAY",
+        "PROBABILITY WAVES",
+        "TRANSITION NATURALLY",
+        "CONTINUOUS MEASUREMENT",
+        "MEASURE STATE",
+        "MICROSCOPIC",
+        "WAVE FUNCTION COLLAPSE",
+        "FORCES WAVE FUNCTION",
+        "ATOMIC TRAP",
+        "CONSTANTLY",
+        "CHECKING PARTICLE TRAP",
+        "INFINITE WATCHING",
+        "OBSERVATION HALTS TIME"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 293.7,
+        "bpm": 86,
+        "music_seed": 83443
+      },
+      "shots_sha256": "d5f8456b33ab9e37b7290d96c9be34b3c39229bb13a0b7e6f36a531da0442623",
+      "file_hashes": {
+        "src/core/kit2d.js": "c61ad29e1063ec369ca99f436311097cfcc0155d4a7d24569e083f92e599cd27",
+        "src/shots.js": "d5f8456b33ab9e37b7290d96c9be34b3c39229bb13a0b7e6f36a531da0442623",
+        "src/main.js": "4fb3af34bf912887f4de62c65f59fec05d7e25c2ec5f47af8273bca42e123876",
+        "tools/mix.py": "de1ab11c97b25587d966d1fe27940490aa26eae1cd798d46c155656ab86cdc3f",
+        "index.html": "fe40891c06b4936651b8b7a728db93cad3bcaac9fb6f1597a941be8901bee0ac"
+      },
+      "recorded_at": "2026-12-13T05:18:01.537379+00:00"
     }
   ]
 }

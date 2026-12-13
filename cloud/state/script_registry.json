@@ -520,6 +520,14 @@
       "line_count": 6,
       "created_at": "2026-12-12T23:07:25.159320+00:00",
       "sha256": "28f479caec65d7a5ce0ea3c6f22a0093a9d3fa08794e1a266863ada4b8990149"
+    },
+    "61cda36c54711eb5b0cd0201294a26242c6cb674f01e2a89ddb740d85e3bb122": {
+      "topic": "The quantum Zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying",
+      "title": "Can Watching An Atom Stop It From Dying? #shorts",
+      "full_text": "Can simply watching an unstable atom actually stop it from decaying? In quantum mechanics, a radioactive atom changes states over time by releasing energy. Normally, this transition happens naturally according to strict probability laws. But if you measure its state continuously at a microscopic interval, everything freezes. Each measurement forces the wave function to collapse back into its original starting point. By constantly checking on the particle, you trap it forever in time, which begs the question: Can simply watching an unstable atom actually stop it from decaying?",
+      "line_count": 7,
+      "created_at": "2026-12-13T05:18:01.539780+00:00",
+      "sha256": "61cda36c54711eb5b0cd0201294a26242c6cb674f01e2a89ddb740d85e3bb122"
     }
   }
 }

@@ -2036,5 +2036,37 @@
       "0f000e070d5b5f00"
     ],
     "similarity_score": 0.789
+  },
+  {
+    "title": "Can Watching An Atom Stop It From Dying? #shorts",
+    "topic": "The quantum Zeno effect where continuous observation traps a radioactive atom in its initial state and stops it from decaying",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "2d-motion",
+    "palette": "editorial_ivory",
+    "duration_sec": 41.04,
+    "lufs": -14.21,
+    "scene_sequence": [
+      "HOOK_RADIATION_CORE",
+      "VECTOR_CALLOUT_RADIATION_CORE",
+      "WAVE_OSCILLATION",
+      "METRIC_COMPARISON",
+      "MECH_RADIATION_CORE",
+      "METRIC_TELEMETRY",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "8adb74879af8b7494f697851d552206f12ebb830fce75d58c841c47f683131cb",
+    "frame_hashes": [
+      "200030b2b2f2da00",
+      "2010301000c4e400",
+      "2000303030f4c400",
+      "a030308800f8d400",
+      "e800301000dccc00",
+      "e010300092d0ec00",
+      "e020301030ecec00",
+      "d060303000d8dc00",
+      "b000306000d8dc00",
+      "b03030d4c4d2da00"
+    ],
+    "similarity_score": 0.816
   }
 ]
