@@ -25,6 +25,12 @@
         "fri",
         "sat"
       ],
+      "days_of_week_03utc": [
+        "tue",
+        "thu",
+        "sat",
+        "sun"
+      ],
       "target_share": 0.6,
       "time_pkt": "08:00 PM",
       "cron_utc": "0 15 * * *",
@@ -1206,6 +1212,10 @@
         "tue",
         "thu"
       ],
+      "days_of_week_03utc": [
+        "mon",
+        "fri"
+      ],
       "target_share": 0.25,
       "time_pkt": "08:00 PM",
       "cron_utc": "0 15 * * *",
@@ -2385,6 +2395,9 @@
       "name": "Everyday Sensory & Physics Paradoxes",
       "days_of_week": [
         "sun"
+      ],
+      "days_of_week_03utc": [
+        "wed"
       ],
       "target_share": 0.15,
       "time_pkt": "08:00 PM",

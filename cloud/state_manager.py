@@ -29,6 +29,7 @@ LEGACY_VIDEO_HISTORY = ROOT / "cloud" / "video_history.json"
 PUBLISHED_MD = ROOT / "_published.md"
 
 STATE_SCHEMA_VERSION = 1
+DEFAULT_COOLDOWN_HOURS = 9.5
 
 
 def _now_iso() -> str:
@@ -182,6 +183,7 @@ class StateManager:
                         "topic": str(rec.get("topic") or ""),
                         "slot_id": str(rec.get("slot_id") or ""),
                         "style": str(rec.get("style") or ""),
+                        "publish_window": str(rec.get("publish_window") or ""),
                         "short_url": str(rec.get("short_url") or f"https://www.youtube.com/shorts/{vid}"),
                     })
             data = {"version": STATE_SCHEMA_VERSION, "videos": migrated}
@@ -474,10 +476,18 @@ class StateManager:
 
     def check_publication_cooldown(
         self,
-        cooldown_hours: float = 20.0,
+        cooldown_hours: Optional[float] = None,
         now_utc: Optional[datetime] = None,
     ) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
         """Enforces a minimum cooldown window since the most recent publication."""
+        if cooldown_hours is None:
+            raw_cd = os.environ.get("PUBLICATION_COOLDOWN_HOURS", "").strip()
+            try:
+                cooldown_hours = float(raw_cd) if raw_cd else DEFAULT_COOLDOWN_HOURS
+            except ValueError:
+                cooldown_hours = DEFAULT_COOLDOWN_HOURS
+        cooldown_hours = float(cooldown_hours)
+
         now_dt = now_utc or datetime.now(timezone.utc)
         if now_dt.tzinfo is None:
             now_dt = now_dt.replace(tzinfo=timezone.utc)
@@ -527,6 +537,7 @@ class StateManager:
         style: str = "",
         short_url: str = "",
         run_id: str = "",
+        publish_window: str = "",
     ) -> Optional[Dict[str, Any]]:
         """Persists a confirmed YouTube upload ID and timestamp into published_videos.json."""
         vid = str(youtube_video_id or "").strip()
@@ -542,6 +553,7 @@ class StateManager:
             "topic": str(topic or ""),
             "slot_id": str(slot_id or ""),
             "style": str(style or ""),
+            "publish_window": str(publish_window or ""),
             "short_url": str(short_url or f"https://www.youtube.com/shorts/{vid}"),
         }
         videos = self.published_videos.setdefault("videos", [])
@@ -579,6 +591,7 @@ class StateManager:
         concept_key: str = "",
         core_phenomenon: str = "",
         style: str = "",
+        publish_window: str = "",
     ):
         """Records an approved, published video with idempotency keys."""
         pub_ts = _now_iso()
@@ -594,6 +607,7 @@ class StateManager:
             "short_url": str(short_url),
             "slot_id": str(slot_id),
             "style": str(style or ""),
+            "publish_window": str(publish_window or ""),
             "status": status,
             "published_at": pub_ts,
         }
@@ -611,6 +625,7 @@ class StateManager:
                 style=style,
                 short_url=short_url,
                 run_id=run_id,
+                publish_window=publish_window,
             )
 
         # Update topic registry status to permanently published

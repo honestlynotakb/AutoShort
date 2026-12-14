@@ -117,6 +117,7 @@ def compute_performance_summary(
             "topic": str(rec.get("topic") or ""),
             "slot_id": str(rec.get("slot_id") or "unknown"),
             "style": str(rec.get("style") or "unknown"),
+            "publish_window": str(rec.get("publish_window") or "unknown"),
             "published_at": str(rec.get("published_at") or ""),
             "duration_iso": str(st.get("duration_iso", rec.get("duration_iso", ""))),
             "views": views,
@@ -138,6 +139,7 @@ def compute_performance_summary(
         "total_videos": len(enriched),
         "by_slot": _aggregate_group(enriched, "slot_id"),
         "by_style": _aggregate_group(enriched, "style"),
+        "by_window": _aggregate_group(enriched, "publish_window"),
         "top_performers": top_performers,
         "bottom_performers": bottom_performers,
         "videos": ranked,
@@ -165,6 +167,7 @@ def format_performance_prompt_guidance(
         for r in top[:5]:
             lines.append(
                 f'- "{r.get("title", "")}" (style={r.get("style", "unknown")}, '
+                f'window={r.get("publish_window", "unknown")}, '
                 f'views={r.get("views", 0)}, like_rate={float(r.get("like_rate", 0.0)):.2%})'
             )
     if bottom:
@@ -172,6 +175,7 @@ def format_performance_prompt_guidance(
         for r in bottom[:5]:
             lines.append(
                 f'- "{r.get("title", "")}" (style={r.get("style", "unknown")}, '
+                f'window={r.get("publish_window", "unknown")}, '
                 f'views={r.get("views", 0)}, like_rate={float(r.get("like_rate", 0.0)):.2%})'
             )
     return "\n".join(lines) + "\n"

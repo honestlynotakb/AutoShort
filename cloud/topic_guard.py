@@ -11,6 +11,7 @@ Enforces strict concept-level uniqueness before script generation:
 """
 from __future__ import annotations
 
+import functools
 import json
 import re
 import difflib
@@ -45,6 +46,7 @@ STOP_WORDS: Set[str] = {
 }
 
 
+@functools.lru_cache(maxsize=4096)
 def normalize_text(text: str) -> str:
     """Removes punctuation, quotes, #shorts, and collapses whitespace."""
     if not text:
@@ -56,6 +58,7 @@ def normalize_text(text: str) -> str:
     return clean
 
 
+@functools.lru_cache(maxsize=4096)
 def stem_word(word: str) -> str:
     """Lightweight deterministic English stemmer for plural/verb normalization."""
     w = word.lower().strip()
@@ -74,8 +77,8 @@ def stem_word(word: str) -> str:
     return w
 
 
-def extract_stemmed_tokens(text: str, filter_stop_words: bool = True) -> List[str]:
-    """Extracts ordered stemmed tokens from text."""
+@functools.lru_cache(maxsize=4096)
+def _cached_stemmed_tokens(text: str, filter_stop_words: bool = True) -> Tuple[str, ...]:
     norm = normalize_text(text)
     tokens: List[str] = []
     for w in norm.split():
@@ -84,12 +87,17 @@ def extract_stemmed_tokens(text: str, filter_stop_words: bool = True) -> List[st
         if filter_stop_words and w in STOP_WORDS:
             continue
         tokens.append(stem_word(w))
-    return tokens
+    return tuple(tokens)
+
+
+def extract_stemmed_tokens(text: str, filter_stop_words: bool = True) -> List[str]:
+    """Extracts ordered stemmed tokens from text."""
+    return list(_cached_stemmed_tokens(str(text or ""), filter_stop_words))
 
 
 def extract_content_tokens(text: str) -> Set[str]:
     """Extracts informative content word stems, filtering out common stop words."""
-    return set(extract_stemmed_tokens(text, filter_stop_words=True))
+    return set(_cached_stemmed_tokens(str(text or ""), True))
 
 
 def extract_stem_bigrams(tokens: List[str]) -> Set[Tuple[str, str]]:
@@ -99,6 +107,7 @@ def extract_stem_bigrams(tokens: List[str]) -> Set[Tuple[str, str]]:
     return {(tokens[i], tokens[i + 1]) for i in range(len(tokens) - 1)}
 
 
+@functools.lru_cache(maxsize=4096)
 def normalize_concept_key(concept_key: str) -> str:
     """Normalizes a canonical concept_key into lowercase underscore-joined root tokens."""
     if not concept_key:
@@ -116,7 +125,7 @@ def normalize_concept_key(concept_key: str) -> str:
 
 def extract_concept_key_tokens(concept_key: str) -> Set[str]:
     """Extracts stemmed root tokens from a concept_key."""
-    norm_ck = normalize_concept_key(concept_key)
+    norm_ck = normalize_concept_key(str(concept_key or ""))
     if not norm_ck:
         return set()
     return {p for p in norm_ck.split("_") if p}

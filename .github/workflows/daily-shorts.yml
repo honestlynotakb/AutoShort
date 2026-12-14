@@ -4,11 +4,12 @@ run-name: "${{ inputs.slot != '' && inputs.slot != 'auto' && format('Manual: {0}
 
 'on':
   schedule:
-    # 1x Daily at optimal US/Global Shorts discovery time: 15:00 UTC (10:00 AM EST / 8:00 PM PKT)
-    # Day-of-week auto-router enforces 60/25/15 split:
-    #   Mon/Wed/Fri/Sat (~60%): Slot 1 - Human Body Mechanics & Everyday Myths
-    #   Tue/Thu         (~25%): Slot 2 - Counterintuitive Survival Physics
-    #   Sun             (~15%): Slot 3 - Everyday Sensory & Physics Paradoxes
+    # 2x Daily spaced 12h apart for non-overlapping Shorts discovery + 8/4/2 niche split:
+    #   03:00 UTC (10:00 PM EST / 8:00 AM PKT): Mon=2, Tue=1, Wed=3, Thu=1, Fri=2, Sat=1, Sun=1
+    #   15:00 UTC (10:00 AM EST / 8:00 PM PKT): Mon=1, Tue=2, Wed=1, Thu=2, Fri=1, Sat=1, Sun=3
+    # Combined weekly share: 8x Slot 1 (57%), 4x Slot 2 (29%), 2x Slot 3 (14%)
+    # Kill-switch: set GitHub repo variable ENABLE_DUAL_DAILY=false to pause 03:00 UTC anytime.
+    - cron: '0 3 * * *'
     - cron: '0 15 * * *'
 
   # Allows triggering manually anytime from GitHub Actions tab
@@ -80,7 +81,10 @@ jobs:
   # Job 2: Master autonomous video generation, render, and Zapier publishing
   make-and-publish-short:
     needs: test-pipeline-audit
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' &&
+       (github.event.schedule != '0 3 * * *' || vars.ENABLE_DUAL_DAILY != 'false'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -137,6 +141,8 @@ jobs:
           INPUT_SLOT: ${{ inputs.slot }}
           INPUT_FORCE: ${{ inputs.force }}
           GITHUB_SCHEDULE: ${{ github.event.schedule }}
+          ENABLE_DUAL_DAILY: ${{ vars.ENABLE_DUAL_DAILY || 'true' }}
+          PUBLICATION_COOLDOWN_HOURS: "9.5"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}

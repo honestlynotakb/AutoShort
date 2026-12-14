@@ -195,12 +195,15 @@ class TestPipelineAuditSuite(unittest.TestCase):
         self.assertEqual(perms.get('actions'), 'write')
 
         schedules = doc['on'].get('schedule', [])
-        self.assertEqual(len(schedules), 1)
-        self.assertEqual(schedules[0].get('cron'), '0 15 * * *')
+        self.assertEqual([s.get('cron') for s in schedules], ['0 3 * * *', '0 15 * * *'])
 
         jobs = doc['jobs']
         self.assertIn('test-pipeline-audit', jobs)
         self.assertIn('make-and-publish-short', jobs)
+        self.assertIn('ENABLE_DUAL_DAILY', str(jobs['make-and-publish-short'].get('if', '')))
+        gen_env = jobs['make-and-publish-short']['steps'][8]['env']
+        self.assertEqual(str(gen_env.get('PUBLICATION_COOLDOWN_HOURS')), '9.5')
+        self.assertIn('ENABLE_DUAL_DAILY', gen_env)
 
     def test_tier1_cloud_module_importability(self):
         """Assert cloud modules can be imported directly and ROOT is registered in sys.path."""
@@ -215,25 +218,26 @@ class TestPipelineAuditSuite(unittest.TestCase):
     # Tier 2: Slot Routing & Deterministic Deduplication
     # =========================================================================
     def test_tier2_slot_auto_detection_boundaries(self):
-        """Test day-of-week auto-slot router maps Mon-Sun to the exact 60 / 25 / 15 split."""
+        """Test dual-window auto-slot router maps 14 weekly uploads to exact 8/4/2 (60/25/15) split."""
         from unittest.mock import patch
         # 2026-12-14 is a Monday (weekday=0)
-        day_expectations = [
-            (14, "1"),  # Mon -> Slot 1 (Human Body)
-            (15, "2"),  # Tue -> Slot 2 (Survival Physics)
-            (16, "1"),  # Wed -> Slot 1 (Human Body)
-            (17, "2"),  # Thu -> Slot 2 (Survival Physics)
-            (18, "1"),  # Fri -> Slot 1 (Human Body)
-            (19, "1"),  # Sat -> Slot 1 (Human Body)
-            (20, "3"),  # Sun -> Slot 3 (Sensory & Physics Paradoxes)
+        expectations_15 = [
+            (14, "1"), (15, "2"), (16, "1"), (17, "2"), (18, "1"), (19, "1"), (20, "3"),
         ]
-        for day, expected_slot in day_expectations:
-            with self.subTest(day=day, expected_slot=expected_slot):
-                mock_time = datetime(2026, 12, day, 15, 0, 0, tzinfo=timezone.utc)
-                with patch('cloud.cloud_runner.datetime') as mock_dt:
-                    mock_dt.now.return_value = mock_time
-                    detected = detect_current_slot(self.slots_cfg)
-                    self.assertEqual(detected, expected_slot)
+        expectations_03 = [
+            (14, "2"), (15, "1"), (16, "3"), (17, "1"), (18, "2"), (19, "1"), (20, "1"),
+        ]
+        weekly_counts = {"1": 0, "2": 0, "3": 0}
+        for cron_expr, hour_utc, rows in [("0 15 * * *", 15, expectations_15), ("0 3 * * *", 3, expectations_03)]:
+            for day, expected_slot in rows:
+                with self.subTest(cron=cron_expr, day=day, expected_slot=expected_slot):
+                    mock_time = datetime(2026, 12, day, hour_utc, 0, 0, tzinfo=timezone.utc)
+                    with patch('cloud.cloud_runner.datetime') as mock_dt:
+                        mock_dt.now.return_value = mock_time
+                        detected = detect_current_slot(self.slots_cfg, schedule_cron=cron_expr)
+                        self.assertEqual(detected, expected_slot)
+                        weekly_counts[detected] += 1
+        self.assertEqual(weekly_counts, {"1": 8, "2": 4, "3": 2})
 
     def test_tier2_published_history_deduplication(self):
         """Test published history parser indexes lowercased topics without mutating live state."""
@@ -280,11 +284,12 @@ class TestPipelineAuditSuite(unittest.TestCase):
             mock_dt.now.return_value = sunday_night
             self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="0 15 * * *"), "3")
 
-        # Monday 2026-12-14 early morning -> Slot 1
+        # Monday 2026-12-14 early morning (02:15 UTC): 03_utc window -> Slot 2, explicit 15:00 cron -> Slot 1
         monday_early = datetime(2026, 12, 14, 2, 15, 0, tzinfo=timezone.utc)
         with patch('cloud.cloud_runner.datetime') as mock_dt:
             mock_dt.now.return_value = monday_early
-            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron=""), "1")
+            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron=""), "2")
+            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="0 15 * * *"), "1")
 
     def test_tier1_write_step_summary_generates_markdown(self):
         """Verify write_step_summary writes telemetry summary markdown instead of returning early."""
@@ -2273,6 +2278,85 @@ class TestPipelineAuditSuite(unittest.TestCase):
         self.assertIn("Short Hook Number 9", guidance)
         self.assertIn("LOW PERFORMERS", guidance)
         self.assertIn("Short Hook Number 0", guidance)
+
+    # =========================================================================
+    # Tier 17: Option A 2x/Day Spaced Cadence, Kill-Switch & Window Analytics
+    # =========================================================================
+    def test_option_a_dual_cooldown_and_kill_switch(self):
+        """Option A: Default 9.5h cooldown blocks 5h re-runs but clears 11.5h spaced runs; kill-switch pauses 03:00 UTC."""
+        import io
+        from contextlib import redirect_stdout
+        from datetime import timedelta
+        from unittest.mock import patch
+        import cloud.cloud_runner as cr
+
+        now = datetime(2026, 12, 15, 15, 0, 0, tzinfo=timezone.utc)
+        self.state_mgr.record_publication(
+            run_id="win-03-run",
+            topic="Why your fingers wrinkle underwater",
+            title="Why Your Fingers Wrinkle Underwater",
+            video_hash="h03",
+            youtube_id="yt03",
+            short_url="https://youtube.com/shorts/yt03",
+            slot_id="1",
+            publish_window="03_utc",
+        )
+        # 5h ago -> blocked by default 9.5h cooldown
+        self.state_mgr.publications["records"]["win-03-run"]["published_at"] = (now - timedelta(hours=5)).isoformat()
+        ok_5h, _, _ = self.state_mgr.check_publication_cooldown(now_utc=now)
+        self.assertFalse(ok_5h)
+
+        # 11.5h ago (previous 03:00 UTC + drift -> 15:00 UTC) -> allowed cleanly
+        self.state_mgr.publications["records"]["win-03-run"]["published_at"] = (now - timedelta(hours=11.5)).isoformat()
+        ok_11h, msg_11h, _ = self.state_mgr.check_publication_cooldown(now_utc=now)
+        self.assertTrue(ok_11h, msg_11h)
+
+        # Verify ENABLE_DUAL_DAILY=false pauses 03:00 UTC cleanly without picking a topic
+        buf = io.StringIO()
+        with patch.dict(os.environ, {"GITHUB_SCHEDULE": "0 3 * * *", "ENABLE_DUAL_DAILY": "false"}), \
+             patch.object(sys, "argv", ["cloud_runner.py", "--slot", "auto"]), \
+             patch("cloud.cloud_runner.pick_topic_for_slot") as mock_pick, \
+             redirect_stdout(buf):
+            cr.main()
+        self.assertIn("[Kill-Switch]", buf.getvalue())
+        self.assertFalse(mock_pick.called)
+
+    def test_option_a_analytics_sync_by_window_breakdown(self):
+        """Option A: analytics_sync aggregates AM (03_utc) vs PM (15_utc) metrics cleanly."""
+        from unittest.mock import MagicMock
+        from cloud.analytics_sync import sync_performance, format_performance_prompt_guidance
+
+        self.state_mgr.record_published_video(
+            youtube_video_id="VID_AM_1",
+            published_at="2026-12-15T03:10:00+00:00",
+            title="Morning Window Test Short",
+            topic="Morning topic",
+            slot_id="1",
+            style="stick-story",
+            publish_window="03_utc",
+        )
+        self.state_mgr.record_published_video(
+            youtube_video_id="VID_PM_1",
+            published_at="2026-12-15T15:10:00+00:00",
+            title="Afternoon Window Test Short",
+            topic="Afternoon topic",
+            slot_id="2",
+            style="literal-diagram",
+            publish_window="15_utc",
+        )
+        fake_yt = MagicMock()
+        fake_yt.videos.return_value.list.return_value.execute.return_value = {
+            "items": [
+                {"id": "VID_AM_1", "statistics": {"viewCount": "2000", "likeCount": "90", "commentCount": "10"}, "contentDetails": {"duration": "PT27S"}},
+                {"id": "VID_PM_1", "statistics": {"viewCount": "5000", "likeCount": "250", "commentCount": "30"}, "contentDetails": {"duration": "PT29S"}},
+            ]
+        }
+        summary = sync_performance(state_dir=self.state_mgr.state_dir, youtube_service=fake_yt)
+        self.assertIn("03_utc", summary["by_window"])
+        self.assertIn("15_utc", summary["by_window"])
+        self.assertEqual(summary["by_window"]["15_utc"]["total_views"], 5000)
+        guidance = format_performance_prompt_guidance(state_dir=self.state_mgr.state_dir)
+        self.assertIn("window=15_utc", guidance)
 
 
 if __name__ == '__main__':

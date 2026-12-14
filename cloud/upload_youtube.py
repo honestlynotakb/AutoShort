@@ -229,6 +229,7 @@ def prepare_upload_bundle(
         "slot_id": str(meta.get("slot_id") or ""),
         "style": str(meta.get("style") or ""),
         "topic": str(meta.get("topic") or ""),
+        "publish_window": str(meta.get("publish_window") or ""),
     }
 
 
@@ -244,6 +245,7 @@ def upload_short(
     slot_id: str = "",
     style: str = "",
     topic: str = "",
+    publish_window: str = "",
     dry_run: bool = False,
 ) -> Tuple[str, str]:
     """Uploads MP4 video to YouTube with Gate 5 idempotency, pinned comment & state tracking.
@@ -348,6 +350,7 @@ def upload_short(
         style=style,
         short_url=short_url,
         run_id=str(run_id or ""),
+        publish_window=publish_window,
     )
 
     return video_id, short_url
@@ -406,5 +409,6 @@ if __name__ == "__main__":
         slot_id=bundle["slot_id"],
         style=bundle["style"],
         topic=bundle["topic"],
+        publish_window=bundle["publish_window"],
         dry_run=args.dry_run,
     )

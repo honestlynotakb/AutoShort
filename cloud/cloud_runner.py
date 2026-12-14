@@ -69,13 +69,23 @@ SLOTS_FILE = ROOT / 'config' / 'slots.json'
 
 
 DAY_OF_WEEK_SLOT_MAP: Dict[int, str] = {
-    0: "1",  # Monday    -> Slot 1: Human Body Mechanics & Everyday Myths (~60%)
-    1: "2",  # Tuesday   -> Slot 2: Counterintuitive Survival Physics (~25%)
-    2: "1",  # Wednesday -> Slot 1: Human Body Mechanics & Everyday Myths
-    3: "2",  # Thursday  -> Slot 2: Counterintuitive Survival Physics
-    4: "1",  # Friday    -> Slot 1: Human Body Mechanics & Everyday Myths
-    5: "1",  # Saturday  -> Slot 1: Human Body Mechanics & Everyday Myths
-    6: "3",  # Sunday    -> Slot 3: Everyday Sensory & Physics Paradoxes (~15%)
+    0: "1",  # Monday    15:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    1: "2",  # Tuesday   15:00 UTC -> Slot 2: Counterintuitive Survival Physics
+    2: "1",  # Wednesday 15:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    3: "2",  # Thursday  15:00 UTC -> Slot 2: Counterintuitive Survival Physics
+    4: "1",  # Friday    15:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    5: "1",  # Saturday  15:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    6: "3",  # Sunday    15:00 UTC -> Slot 3: Everyday Sensory & Physics Paradoxes
+}
+
+DAY_OF_WEEK_SLOT_MAP_03UTC: Dict[int, str] = {
+    0: "2",  # Monday    03:00 UTC -> Slot 2: Counterintuitive Survival Physics
+    1: "1",  # Tuesday   03:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    2: "3",  # Wednesday 03:00 UTC -> Slot 3: Everyday Sensory & Physics Paradoxes
+    3: "1",  # Thursday  03:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    4: "2",  # Friday    03:00 UTC -> Slot 2: Counterintuitive Survival Physics
+    5: "1",  # Saturday  03:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
+    6: "1",  # Sunday    03:00 UTC -> Slot 1: Human Body Mechanics & Everyday Myths
 }
 
 WEEKDAY_ABBR = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
@@ -91,23 +101,45 @@ def load_slots_config():
     return load_slots_payload()['slots']
 
 
-def detect_current_slot(slots_cfg: dict, schedule_cron: Optional[str] = None) -> str:
-    """Routes `--slot auto` by UTC day-of-week enforcing the 60 / 25 / 15 niche split.
+def detect_publish_window(
+    schedule_cron: Optional[str] = None,
+    now_utc: Optional[datetime] = None,
+) -> str:
+    """Identifies the spaced daily window ('03_utc' vs '15_utc') from cron or UTC clock."""
+    sched = (schedule_cron if schedule_cron is not None else os.environ.get("GITHUB_SCHEDULE", "")).strip()
+    if sched == "0 3 * * *":
+        return "03_utc"
+    if sched == "0 15 * * *":
+        return "15_utc"
+    dt = now_utc or datetime.now(timezone.utc)
+    return "03_utc" if dt.hour < 9 else "15_utc"
 
-    Mon, Wed, Fri, Sat (~60%) -> Slot 1 (Human Body Mechanics & Everyday Myths)
-    Tue, Thu           (~25%) -> Slot 2 (Counterintuitive Survival Physics)
-    Sun                (~15%) -> Slot 3 (Everyday Sensory & Physics Paradoxes)
+
+def detect_current_slot(
+    slots_cfg: dict,
+    schedule_cron: Optional[str] = None,
+    now_utc: Optional[datetime] = None,
+) -> str:
+    """Routes `--slot auto` across 14 spaced weekly slots (8/4/2 complementary 60/25/15 split).
+
+    15:00 UTC: Mon=1, Tue=2, Wed=1, Thu=2, Fri=1, Sat=1, Sun=3 (4 / 2 / 1)
+    03:00 UTC: Mon=2, Tue=1, Wed=3, Thu=1, Fri=2, Sat=1, Sun=1 (4 / 2 / 1)
+    Combined weekly distribution: 8x Slot 1 (57.1%), 4x Slot 2 (28.6%), 2x Slot 3 (14.3%).
     """
-    _ = schedule_cron if schedule_cron is not None else os.environ.get("GITHUB_SCHEDULE", "")
-    weekday_idx = datetime.now(timezone.utc).weekday()
+    dt = now_utc or datetime.now(timezone.utc)
+    window = detect_publish_window(schedule_cron=schedule_cron, now_utc=dt)
+    weekday_idx = dt.weekday()
     weekday_tag = WEEKDAY_ABBR[weekday_idx]
 
+    day_field = "days_of_week_03utc" if window == "03_utc" else "days_of_week"
+    fallback_map = DAY_OF_WEEK_SLOT_MAP_03UTC if window == "03_utc" else DAY_OF_WEEK_SLOT_MAP
+
     for slot_id, info in slots_cfg.items():
-        days = [str(d).strip().lower() for d in info.get("days_of_week", [])]
+        days = [str(d).strip().lower() for d in info.get(day_field, [])]
         if weekday_tag in days:
             return str(slot_id)
 
-    mapped = DAY_OF_WEEK_SLOT_MAP.get(weekday_idx, "1")
+    mapped = fallback_map.get(weekday_idx, "1")
     return mapped if mapped in slots_cfg else next(iter(slots_cfg.keys()), "1")
 
 
@@ -524,6 +556,7 @@ def build_release_metadata(
     description: str = "",
     core_claim: str = "",
     ending_type: str = "payoff_punchline",
+    publish_window: str = "",
 ) -> Dict[str, Any]:
     """Builds rich SEO metadata payload for direct YouTube upload and Zapier GitHub Releases."""
     clean_title = re.sub(r'#shorts', '', title, flags=re.IGNORECASE).strip()
@@ -591,6 +624,7 @@ def build_release_metadata(
         "lufs": lufs,
         "cover_file": cover_file,
         "mirror_url": mirror_url,
+        "publish_window": publish_window,
     }
 
 
@@ -1091,8 +1125,23 @@ def main():
     args = parser.parse_args()
 
     print("=" * 60, flush=True)
-    print(" 1x-DAILY AUTONOMOUS SHORTS PIPELINE (60/25/15 NICHE SPLIT)", flush=True)
+    print(" 2x-DAILY SPACED AUTONOMOUS SHORTS PIPELINE (8/4/2 NICHE SPLIT)", flush=True)
     print("=" * 60, flush=True)
+
+    schedule_cron = os.environ.get("GITHUB_SCHEDULE", "").strip()
+    publish_window = detect_publish_window(schedule_cron=schedule_cron)
+    dual_enabled = os.environ.get("ENABLE_DUAL_DAILY", "true").strip().lower() not in ("0", "false", "no")
+    if schedule_cron == "0 3 * * *" and not dual_enabled and not args.force:
+        msg = "03:00 UTC second daily slot skipped because ENABLE_DUAL_DAILY is disabled."
+        print(f"[Kill-Switch] {msg}", flush=True)
+        summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+        if summary_path:
+            try:
+                with open(summary_path, 'a', encoding='utf-8') as sf:
+                    sf.write(f"## ⏸️ Dual-Daily Slot Paused\n\n{msg}\n")
+            except Exception:
+                pass
+        return
 
     state_mgr = get_state_manager(
         state_dir=Path(args.state_dir) if args.state_dir else None,
@@ -1100,7 +1149,7 @@ def main():
     )
 
     if not args.dry_run and not args.force:
-        cooldown_ok, cooldown_msg, _ = state_mgr.check_publication_cooldown(cooldown_hours=20.0)
+        cooldown_ok, cooldown_msg, _ = state_mgr.check_publication_cooldown()
         if not cooldown_ok:
             print(f"[Cooldown Guard] {cooldown_msg}", flush=True)
             summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -1316,6 +1365,7 @@ def main():
         description=item.get("description", ""),
         core_claim=item.get("core_claim", item.get("core_phenomenon", "")),
         ending_type=item.get("ending_type", "payoff_punchline"),
+        publish_window=publish_window,
     )
     try:
         qa_summary = run_pre_render_qa_gates(
@@ -1406,6 +1456,7 @@ def main():
         description=item.get("description", ""),
         core_claim=item.get("core_claim", item.get("core_phenomenon", "")),
         ending_type=item.get("ending_type", "payoff_punchline"),
+        publish_window=publish_window,
     )
     (renders_dir / "release_metadata.json").write_text(
         json.dumps(rel_meta, indent=2, ensure_ascii=False),
@@ -1428,6 +1479,7 @@ def main():
                 slot_id=effective_slot_id,
                 style=chosen_style,
                 topic=topic,
+                publish_window=publish_window,
             )
             pub_status = "PUBLISHED"
         except HttpError as he:
@@ -1484,6 +1536,7 @@ def main():
         concept_key=item.get("concept_key", ""),
         core_phenomenon=item.get("core_phenomenon", ""),
         style=chosen_style,
+        publish_window=publish_window,
     )
 
     today = datetime.now().strftime("%Y-%m-%d")
@@ -1508,7 +1561,7 @@ def main():
     )
 
     print("\n" + "=" * 60)
-    print(" 3-DAILY AUTONOMOUS RUN COMPLETE!")
+    print(f" 2x-DAILY AUTONOMOUS RUN COMPLETE! ({publish_window})")
     print(f" Published: {title}")
     print(f" Genre:     {effective_slot_info['name']}")
     print(f" Output:    {video_out.name}")
