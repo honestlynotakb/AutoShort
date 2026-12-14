@@ -2169,5 +2169,41 @@
       "170c0c2b0f570b00"
     ],
     "similarity_score": 0.791
+  },
+  {
+    "title": "Why Quicksand Cannot Drown You #shorts",
+    "topic": "How quicksand density and shear-thinning fluid mechanics make sinking completely impossible",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 37.83,
+    "lufs": -14.07,
+    "scene_sequence": [
+      "STICK_OUTDOOR",
+      "STICK_CLOSEUP",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_OUTDOOR",
+      "STICK_HAZARD",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "d1838a75654f7f02744af511fcdc1adccf01cdeeb380f66563938e48a9b1fbaa",
+    "frame_hashes": [
+      "e8e933323371e2b2",
+      "8e6969c6ec341537",
+      "606199242225a69a",
+      "30311ccc6969e696",
+      "3739494cf070caa6",
+      "e0e933323373cab2",
+      "e0c931323373c8a6",
+      "70314ccc6961ee9e",
+      "169973932461e8c8",
+      "c0c934307135b2b8"
+    ],
+    "similarity_score": 0.741
   }
 ]

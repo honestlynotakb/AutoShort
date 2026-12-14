@@ -1421,6 +1421,25 @@
       "status": "published",
       "published_at": "2026-12-14T04:27:58.565260+00:00",
       "youtube_url": "[Zapier Release] can-sound-turn-into-pure-light.mp4"
+    },
+    "can sound turn into pure light": {
+      "topic": "Can Sound Turn Into Pure Light? #shorts",
+      "title": "Can Sound Turn Into Pure Light? #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-14",
+      "youtube_url": "[Zapier Release] can-sound-turn-into-pure-light.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-can sound tu"
+    },
+    "how quicksand density and shearthinning fluid mechanics make sinking completely impossible": {
+      "topic": "How quicksand density and shear-thinning fluid mechanics make sinking completely impossible",
+      "title": "Why Quicksand Cannot Drown You #shorts",
+      "slot_id": "3",
+      "run_id": "slot3-20261214070236-3684",
+      "status": "published",
+      "published_at": "2026-12-14T07:10:29.988220+00:00",
+      "youtube_url": "[Zapier Release] why-quicksand-cannot-drown-you.mp4"
     }
   }
 }

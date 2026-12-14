@@ -759,6 +759,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-14T04:27:58.563226+00:00"
+    },
+    "slot3-20261214070236-3684": {
+      "run_id": "slot3-20261214070236-3684",
+      "topic": "How quicksand density and shear-thinning fluid mechanics make sinking completely impossible",
+      "title": "Why Quicksand Cannot Drown You #shorts",
+      "video_hash": "d1838a75654f7f02744af511fcdc1adccf01cdeeb380f66563938e48a9b1fbaa",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-quicksand-cannot-drown-you.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-14T07:10:29.985949+00:00"
     }
   },
   "by_video_hash": {
@@ -1520,6 +1531,17 @@
       "slot_id": "2",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-14T04:27:58.563226+00:00"
+    },
+    "d1838a75654f7f02744af511fcdc1adccf01cdeeb380f66563938e48a9b1fbaa": {
+      "run_id": "slot3-20261214070236-3684",
+      "topic": "How quicksand density and shear-thinning fluid mechanics make sinking completely impossible",
+      "title": "Why Quicksand Cannot Drown You #shorts",
+      "video_hash": "d1838a75654f7f02744af511fcdc1adccf01cdeeb380f66563938e48a9b1fbaa",
+      "youtube_id": "zapier-release",
+      "short_url": "[Zapier Release] why-quicksand-cannot-drown-you.mp4",
+      "slot_id": "3",
+      "status": "RELEASE_READY_ZAPIER",
+      "published_at": "2026-12-14T07:10:29.985949+00:00"
     }
   }
 }

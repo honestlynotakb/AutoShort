@@ -87,3 +87,4 @@
 | 2026-12-13 | Surviving an avalanche burial by creating an air pocket using the physics of carbon dioxide buildup | stick-story | Escape An Avalanche Burial #shorts | [Zapier Release] escape-an-avalanche-burial.mp4 |
 | 2026-12-13 | The 2004 SGR 1806-20 magnetar starquake and its impact on Earth | 2d-motion | When A Starquake Hit Earth #shorts | [Zapier Release] when-a-starquake-hit-earth.mp4 |
 | 2026-12-14 | Sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light | 2d-motion | Can Sound Turn Into Pure Light? #shorts | [Zapier Release] can-sound-turn-into-pure-light.mp4 |
+| 2026-12-14 | How quicksand density and shear-thinning fluid mechanics make sinking completely impossible | stick-story | Why Quicksand Cannot Drown You #shorts | [Zapier Release] why-quicksand-cannot-drown-you.mp4 |
