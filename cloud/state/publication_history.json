@@ -770,6 +770,22 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-14T07:10:29.985949+00:00"
+    },
+    "slot1-20261214205347-3906": {
+      "run_id": "slot1-20261214205347-3906",
+      "topic": "Why clenching your fist stops a gag reflex instantly",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "concept_key": "fist_gag_reflex",
+      "core_phenomenon": "Clenching your left fist compresses your nervous system pathways, instantly distracting your brain stem and overriding your gag reflex.",
+      "video_hash": "bc80d7384f952d00590bac3d12059678446dd61f438feda9243f535721dbcf88",
+      "youtube_id": "O5mvwmsr5SQ",
+      "youtube_video_id": "O5mvwmsr5SQ",
+      "short_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ",
+      "slot_id": "1",
+      "style": "literal-diagram",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-14T20:58:04.317020+00:00"
     }
   },
   "by_video_hash": {
@@ -1542,6 +1558,22 @@
       "slot_id": "3",
       "status": "RELEASE_READY_ZAPIER",
       "published_at": "2026-12-14T07:10:29.985949+00:00"
+    },
+    "bc80d7384f952d00590bac3d12059678446dd61f438feda9243f535721dbcf88": {
+      "run_id": "slot1-20261214205347-3906",
+      "topic": "Why clenching your fist stops a gag reflex instantly",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "concept_key": "fist_gag_reflex",
+      "core_phenomenon": "Clenching your left fist compresses your nervous system pathways, instantly distracting your brain stem and overriding your gag reflex.",
+      "video_hash": "bc80d7384f952d00590bac3d12059678446dd61f438feda9243f535721dbcf88",
+      "youtube_id": "O5mvwmsr5SQ",
+      "youtube_video_id": "O5mvwmsr5SQ",
+      "short_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ",
+      "slot_id": "1",
+      "style": "literal-diagram",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-14T20:58:04.317020+00:00"
     }
   }
 }

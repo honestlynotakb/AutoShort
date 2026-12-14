@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "videos": [
+    {
+      "youtube_video_id": "O5mvwmsr5SQ",
+      "published_at": "2026-12-14T20:58:04.317020+00:00",
+      "run_id": "slot1-20261214205347-3906",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "topic": "Why clenching your fist stops a gag reflex instantly",
+      "slot_id": "1",
+      "style": "literal-diagram",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ"
+    }
+  ]
+}

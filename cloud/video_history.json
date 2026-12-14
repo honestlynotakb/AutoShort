@@ -2205,5 +2205,35 @@
       "c0c934307135b2b8"
     ],
     "similarity_score": 0.741
+  },
+  {
+    "title": "Stop Your Gag Reflex With One Fist",
+    "topic": "Why clenching your fist stops a gag reflex instantly",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "literal-diagram",
+    "palette": "quantum_matrix",
+    "duration_sec": 25.4,
+    "lufs": -14.05,
+    "scene_sequence": [
+      "HOOK_THERMAL_CONDUCTION",
+      "HAZARD_TWIST",
+      "COMPARE_SPLIT",
+      "VECTOR_CALLOUT_AIRFLOW_PRESSURE",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "bc80d7384f952d00590bac3d12059678446dd61f438feda9243f535721dbcf88",
+    "frame_hashes": [
+      "8d0e260f1f0e2640",
+      "1d0e260f0f662200",
+      "0d0f1e07250c9860",
+      "1e2c1c172f0c1820",
+      "3d1e1e0f1f1e2680",
+      "1d1e0e071f1e2640",
+      "1c2667632c9c1c40",
+      "0d1e0e26991e2640",
+      "04260e0e981c2400",
+      "0f0f1e1f1f2d9c60"
+    ],
+    "similarity_score": 0.695
   }
 ]

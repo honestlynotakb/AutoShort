@@ -3307,6 +3307,61 @@
         "index.html": "621088d9f5cf26d9df2362bb400ab3abeca5ce4ecf43b1f143a7ff88c7370847"
       },
       "recorded_at": "2026-12-14T07:10:29.976841+00:00"
+    },
+    {
+      "run_id": "slot1-20261214205347-3906",
+      "asset_seed": "e44eed29e9892ca3",
+      "project_dir_name": "slot1-20261214205347-3906_stop-your-gag-reflex-with-one-fist",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "topic": "Why clenching your fist stops a gag reflex instantly",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "literal-diagram",
+      "palette_id": "quantum_matrix",
+      "focal_vector": "AIRFLOW_PRESSURE",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_THERMAL_CONDUCTION",
+        "HAZARD_TWIST",
+        "COMPARE_SPLIT",
+        "VECTOR_CALLOUT_AIRFLOW_PRESSURE",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "TRIGGERING THE GAG",
+        "STOP YOUR GAG REFLEX WITH ONE FIST",
+        "STOP YOUR GAG REFLEX",
+        "SQUEEZE LEFT THUMB",
+        "NERVE DISTRACTION",
+        "BEFORE",
+        "RESULT",
+        "CORD SIGNALS",
+        "BRAIN CONFUSION",
+        "BRAIN",
+        "SIMPLE BODY HACK",
+        "CLENCHING YOUR LEFT FIST"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 82,
+        "music_seed": 4728
+      },
+      "shots_sha256": "c65682e88ae0d6b320733dbd5a5fd00331007ae52da72b50de7021eb3ced364d",
+      "file_hashes": {
+        "src/core/kit2d.js": "562f58a8a96908677bdc8194cfbc0a96ca0860e7aedabeca8fe85d9485b7ebca",
+        "src/shots.js": "c65682e88ae0d6b320733dbd5a5fd00331007ae52da72b50de7021eb3ced364d",
+        "src/main.js": "3eaa60eb6e77e136235b2d979ba76777cdf9d90136cb6eb354d3b93b02d30f7b",
+        "tools/mix.py": "6a2b27de42baed74a63b7a53d27949870b56ec20404f496ab9eb088e7658b255",
+        "index.html": "0ff91a87ffe9365190746962679ef1d2b2c06b9e430be1aa9422501518dfe882"
+      },
+      "recorded_at": "2026-12-14T20:58:02.037182+00:00"
     }
   ]
 }

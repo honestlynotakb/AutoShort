@@ -1440,6 +1440,27 @@
       "status": "published",
       "published_at": "2026-12-14T07:10:29.988220+00:00",
       "youtube_url": "[Zapier Release] why-quicksand-cannot-drown-you.mp4"
+    },
+    "why quicksand cannot drown you": {
+      "topic": "Why Quicksand Cannot Drown You #shorts",
+      "title": "Why Quicksand Cannot Drown You #shorts",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-14",
+      "youtube_url": "[Zapier Release] why-quicksand-cannot-drown-you.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why quicksan"
+    },
+    "why clenching your fist stops a gag reflex instantly": {
+      "topic": "Why clenching your fist stops a gag reflex instantly",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "concept_key": "fist_gag_reflex",
+      "core_phenomenon": "Clenching your left fist compresses your nervous system pathways, instantly distracting your brain stem and overriding your gag reflex.",
+      "slot_id": "1",
+      "run_id": "slot1-20261214205347-3906",
+      "status": "published",
+      "published_at": "2026-12-14T20:58:04.319966+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ"
     }
   }
 }
