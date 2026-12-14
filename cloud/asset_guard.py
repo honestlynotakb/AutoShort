@@ -214,7 +214,7 @@ class AssetGuard:
             return False, f"Stale asset_manifest.json run_id={manifest.get('run_id')} != {run_id}"
 
         style_name = manifest.get("style", "2d-motion")
-        kit_rel = "src/core/kit2d.js" if style_name == "2d-motion" else "src/core/kit.js"
+        kit_rel = "src/core/kit2d.js" if style_name in ("2d-motion", "literal-diagram") else "src/core/kit.js"
         required_files = [
             kit_rel,
             "src/shots.js",

@@ -14,7 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FPS = +(process.env.FPS || 24);
+const FPS = +(process.env.FPS || 30);
 const CHROME = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
   '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium',
   '/usr/bin/chromium-browser', '/snap/bin/chromium', 'C:/Program Files/Google/Chrome/Application/chrome.exe',
@@ -78,6 +78,38 @@ async function openPage(port) {
 }
 const jpg = (d) => Buffer.from(d.slice(d.indexOf(',') + 1), 'base64');
 const FRAME = (t, q, label) => `(() => { const d = OP.frame(${t}, ${q}); ${label ? `const cv = document.getElementById('cv'), c = cv.getContext('2d'); c.setTransform(1,0,0,1,0,0); c.fillStyle = '#000'; c.fillRect(0, 0, 250, 86); c.fillStyle = '#fff'; c.font = '700 60px sans-serif'; c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.fillText('${(+t).toFixed(2)}', 14, 64); return cv.toDataURL('image/jpeg', ${q});` : 'return d;'} })()`;
+const PROBE = (t) => `(() => {
+  globalThis.__OP_COLLECT_TELEMETRY = true;
+  globalThis.__OP_TELEMETRY = { textBoxes: [], captionBoxes: [], cardBoxes: [] };
+  const d = OP.frame(${t}, 0.88);
+  globalThis.__OP_COLLECT_TELEMETRY = false;
+  const cv = document.getElementById('cv');
+  const pc = window.__probeCv || (window.__probeCv = Object.assign(document.createElement('canvas'), { width: 64, height: 64 }));
+  const pctx = pc.getContext('2d', { willReadFrequently: true });
+  pctx.drawImage(cv, 0, 0, 64, 64);
+  const px = pctx.getImageData(0, 0, 64, 64).data;
+  let sumL = 0, minL = 255, maxL = 0, staticPx = 0;
+  const prev = window.__prevProbePx || null;
+  const curRgb = new Uint8Array(64 * 64 * 3);
+  for (let i = 0, j = 0; i < px.length; i += 4, j += 3) {
+    const r = px[i], g = px[i + 1], b = px[i + 2];
+    curRgb[j] = r; curRgb[j + 1] = g; curRgb[j + 2] = b;
+    const l = 0.299 * r + 0.587 * g + 0.114 * b;
+    sumL += l; if (l < minL) minL = l; if (l > maxL) maxL = l;
+    if (prev && (Math.abs(r - prev[j]) + Math.abs(g - prev[j + 1]) + Math.abs(b - prev[j + 2])) <= 15) staticPx++;
+  }
+  const nPx = 64 * 64;
+  window.__prevProbePx = curRgb;
+  return {
+    t: +(${t}).toFixed(3),
+    dataUrl: d,
+    mean_luma: +(sumL / nPx).toFixed(2),
+    min_luma: +minL.toFixed(1),
+    max_luma: +maxL.toFixed(1),
+    static_ratio: prev ? +(staticPx / nPx).toFixed(4) : null,
+    telemetry: globalThis.__OP_TELEMETRY || { textBoxes: [], captionBoxes: [], cardBoxes: [] },
+  };
+})()`;
 
 const srv = await serve(mode === 'preview' ? 8765 : 0), port = srv.address().port;
 if (mode === 'preview') { console.log(`open http://127.0.0.1:${port}/  (Ctrl+C to stop)`); }
@@ -90,6 +122,42 @@ else {
       for (const s of await P.ev('OP.shots()')) console.log(`${s.id.padEnd(5)} ${s.at.toFixed(2).padStart(6)} → ${s.end.toFixed(2).padStart(6)}  (${(s.end - s.at).toFixed(2)} s)  ${s.note}`);
       console.log('captions:'); for (const c of await P.ev('OP.captions()')) console.log(`  ${c.s.toFixed(2).padStart(6)}–${c.e.toFixed(2).padEnd(6)} ${c.text}`);
       let bad = 0; for (let t = 0; t < dur; t += 0.25) { try { await P.ev(`OP.draw(${t})`); } catch (e) { bad++; console.log(`ERROR at ${t.toFixed(2)}: ${e.message.split('\n')[0]}`); } }
+      const baseDur = +(process.env.PROBE_DURATION || dur) || dur;
+      const clampT = (t) => Math.max(0.01, Math.min(Math.max(0.02, dur - 0.02), t));
+      const probeTimes = [clampT(0.05), clampT(baseDur * 0.25), clampT(baseDur * 0.50), clampT(baseDur * 0.75), clampT(baseDur * 0.95)];
+      const checkDir = path.join(ROOT, 'review', 'check'), hookDir = path.join(ROOT, 'review', 'hook');
+      fs.mkdirSync(checkDir, { recursive: true }); fs.mkdirSync(hookDir, { recursive: true });
+      const probeFrames = [];
+      for (let idx = 0; idx < probeTimes.length; idx++) {
+        const res = await P.ev(PROBE(probeTimes[idx]));
+        const outJpg = path.join(checkDir, `probe_${idx}.jpg`);
+        fs.writeFileSync(outJpg, jpg(res.dataUrl));
+        if (idx === 0) fs.writeFileSync(path.join(hookDir, 't0.05.jpg'), jpg(res.dataUrl));
+        const tb = res.telemetry.textBoxes || [], cb = res.telemetry.captionBoxes || [], cards = res.telemetry.cardBoxes || [];
+        probeFrames.push({
+          index: idx, t: res.t, image: `review/check/probe_${idx}.jpg`,
+          mean_luma: res.mean_luma, min_luma: res.min_luma, max_luma: res.max_luma, static_ratio: res.static_ratio,
+          textBoxes: tb, captionBoxes: cb, cardBoxes: cards,
+        });
+        if (res.mean_luma < 18.0) { bad++; console.log(`TELEMETRY FAIL [luma] frame=${idx} t=${res.t} mean_luma=${res.mean_luma}`); }
+        if (res.static_ratio !== null && res.static_ratio > 0.98) { bad++; console.log(`TELEMETRY FAIL [static] frame=${idx} t=${res.t} static_ratio=${res.static_ratio}`); }
+        for (const b of [...tb, ...cb]) {
+          if (b.clipped) { bad++; console.log(`TELEMETRY FAIL [clipped] frame=${idx} t=${res.t} text=${b.text}`); }
+          if (b.x < 0 || b.y < 0 || (b.x + b.w) > 920 || (b.y + b.h) > 1560) {
+            bad++; console.log(`TELEMETRY FAIL [safe_zone] frame=${idx} t=${res.t} text=${b.text} rect=${b.x},${b.y},${b.w},${b.h}`);
+          }
+        }
+        for (const cap of cb) {
+          for (const card of cards) {
+            const ix = Math.max(0, Math.min(cap.x + cap.w, card.x + card.w) - Math.max(cap.x, card.x));
+            const iy = Math.max(0, Math.min(cap.y + cap.h, card.y + card.h) - Math.max(cap.y, card.y));
+            if (ix * iy > 0) { bad++; console.log(`TELEMETRY FAIL [overlap] frame=${idx} t=${res.t} cap='${cap.text}' card='${card.text}' area=${(ix * iy).toFixed(0)}`); }
+          }
+        }
+      }
+      const telPayload = { duration_sec: +dur.toFixed(3), probe_duration_sec: +baseDur.toFixed(3), frames: probeFrames };
+      fs.writeFileSync(path.join(ROOT, 'review', 'check_telemetry.json'), JSON.stringify(telPayload, null, 2));
+      console.log(`telemetry: review/check_telemetry.json (${probeFrames.length} keyframes)`);
       if (P.logs.length) console.log(P.logs.join('\n'));
       console.log(bad || P.logs.length ? 'CHECK FAILED' : 'CHECK OK');
     } else if (mode === 'cues') {

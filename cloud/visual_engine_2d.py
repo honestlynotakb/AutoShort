@@ -221,7 +221,8 @@ STOP_WORDS = {
     "very", "was", "way", "we", "were", "what", "when", "where", "which", "while",
     "who", "why", "will", "with", "within", "without", "would", "you", "your",
     "actually", "literally", "really", "happens", "happen", "happened", "thing",
-    "time", "every", "single", "inch", "called", "known", "using", "making", "causing"
+    "time", "every", "single", "inch", "called", "known", "using", "making", "causing",
+    "people", "person", "think", "thinks", "believe", "believed", "seems", "looks", "feels"
 }
 
 
@@ -284,28 +285,108 @@ def detect_topic_focal_vector(topic: str, lines: List[Dict]) -> Tuple[str, str, 
     """
     text = (topic + " " + " ".join(l.get("text", "") for l in lines)).lower()
 
-    # 1. Grain Silo Entrapment
+    # 1. Anatomical: Finger Skin / Constriction / Frostbite / Sand Pore Suction
+    if has_keyword(text, ["finger", "wrinkle", "prune", "goosebump", "follicle", "hair", "frostbite", "skin", "tread", "vasoconstriction", "wet sand", "dilatancy"]):
+        return (
+            "FINGER_SKIN",
+            "K.drawFingerSkin(465, 610, 560, 360, lt + 0.35);",
+            "K.drawFingerSkin(465, 590, 540, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 2. Anatomical: Ear Canal / Eustachian Valve / Skull Bone Acoustics / Spoon Chime
+    if has_keyword(text, ["ear", "eardrum", "eustachian", "swallow", "recorded voice", "skull bone", "bone conduction", "spoon", "cathedral bell", "chime"]):
+        return (
+            "EAR_CANAL",
+            "K.drawEarCanal(465, 610, 560, 360, lt + 0.35);",
+            "K.drawEarCanal(465, 590, 540, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 3. Anatomical: Spine Discs / Nerve Compression / Pins and Needles
+    if has_keyword(text, ["spine", "vertebra", "disc", "taller", "shrink", "pins and needles", "pinched nerve", "cross-legged", "paresthesia", "diaphragm", "hiccup"]):
+        return (
+            "SPINE_DISCS",
+            "K.drawSpineDiscs(465, 610, 520, 380, lt + 0.35);",
+            "K.drawSpineDiscs(465, 590, 500, 350, lt * 1.2 + 0.4);"
+        )
+
+    # 4. Anatomical: Joint Cavitation / Knuckle Popping
+    if has_keyword(text, ["knuckle", "cavitation", "synovial", "joint", "arthritis"]):
+        return (
+            "JOINT_CAVITY",
+            "K.drawJointCavity(465, 610, 540, 360, lt + 0.35);",
+            "K.drawJointCavity(465, 590, 520, 340, lt * 1.3 + 0.4);"
+        )
+
+    # 5. Anatomical & Optical: Eye Pupil / Blink Mask / Eyelid Twitch / Wagon Wheel
+    if has_keyword(text, ["pupil", "iris", "blink", "eyelid", "twitch", "myokymia", "retina", "wagon", "wheel", "rims", "spoke", "streetlamp", "strobe"]):
+        return (
+            "EYE_PUPIL",
+            "K.drawEyePupil(465, 610, 540, 360, lt + 0.35);",
+            "K.drawEyePupil(465, 590, 520, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 6. Anatomical & Circulatory: Stomach Acid Mucus / Brain Freeze / Capsaicin / Yawning / Veins / Hemoglobin
+    if has_keyword(text, ["stomach", "gastric", "bicarbonate", "mucus", "brain freeze", "palate", "trigeminal", "chili", "capsaicin", "spicy", "yawn", "carotid", "veins", "hemoglobin", "carbon monoxide", "snakebite", "venom", "phantom", "buzz"]):
+        return (
+            "CIRCULATORY_BLOOD",
+            "K.drawCirculatoryVessel(465, 610, 560, 360, lt + 0.35);",
+            "K.drawCirculatoryVessel(465, 590, 540, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 7. Thermal Conduction & Ice / Breath / Metal vs Wood / Alcohol Core Heat
+    if has_keyword(text, ["metal spoon", "wooden spoon", "conduction", "subzero", "tongue", "ice cube", "regelation", "wide lips", "pursed lips", "breath", "whiskey", "alcohol", "core heat", "car window", "greenhouse", "desert water", "ration"]):
+        return (
+            "THERMAL_CONDUCTION",
+            "K.drawThermalConduction(465, 610, 560, 360, lt + 0.35);",
+            "K.drawThermalConduction(465, 590, 540, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 8. Airflow & Pressure Physics (Tornado Windows, Overpass Venturi, Bernoulli Paper, Elevator Inertia, Bicycle Trail)
+    if has_keyword(text, ["tornado", "roof", "overpass", "venturi", "bernoulli", "paper strip", "elevator", "bicycle", "trail", "caster", "smoke", "ceiling"]):
+        return (
+            "AIRFLOW_PRESSURE",
+            "K.drawAirflowPressure(465, 610, 560, 360, lt + 0.35);",
+            "K.drawAirflowPressure(465, 590, 540, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 9. Fluid Chamber & Paradoxes (Teacup Leaves, Raw Egg Spin, Pour Pitch, Seawater Osmosis)
+    if has_keyword(text, ["tea", "teacup", "leaves", "egg", "yolk", "pouring", "viscosity", "seawater", "salinity", "osmosis"]):
+        return (
+            "FLUID_CHAMBER",
+            "K.drawFluidChamber(465, 610, 540, 360, lt + 0.35);",
+            "K.drawFluidChamber(465, 590, 520, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 10. Mirror Optics
+    if has_keyword(text, ["mirror", "reflection", "depth inversion"]):
+        return (
+            "MIRROR_OPTICS",
+            "K.drawMirrorOptics(465, 610, 540, 360, lt + 0.35);",
+            "K.drawMirrorOptics(465, 590, 520, 340, lt * 1.25 + 0.4);"
+        )
+
+    # 11. Grain Silo Entrapment
     if has_keyword(text, ["grain silo", "flowing grain", "kernels", "auger"]):
         return (
             "GRAIN_SILO",
-            "K.drawGrainSilo(540, 660, 520, 480, lt, clamp(seg(lt, 0.1, d * 0.8), 0.25, 0.9));",
-            "K.drawGrainSilo(540, 620, 480, 440, lt * 1.3, 0.78);"
+            "K.drawGrainSilo(465, 610, 500, 380, lt + 0.35, clamp(seg(lt, 0.05, d * 0.8), 0.35, 0.9));",
+            "K.drawGrainSilo(465, 590, 480, 360, lt * 1.3 + 0.4, 0.78);"
         )
 
-    # 2. Crowd Crush Wave Dynamics
+    # 12. Crowd Crush Wave Dynamics
     if has_keyword(text, ["crowd crush", "crowd surge", "compressive asphyxiation", "square meter"]):
         return (
             "CROWD_SURGE",
-            "K.drawCrowdWave(540, 660, 640, 440, lt);",
-            "K.drawCrowdWave(540, 620, 620, 420, lt * 1.4);"
+            "K.drawCrowdWave(465, 610, 580, 380, lt + 0.35);",
+            "K.drawCrowdWave(465, 590, 560, 360, lt * 1.4 + 0.4);"
         )
 
-    # 3. Avalanche Burial & Snow Layers
+    # 13. Avalanche Burial & Snow Layers
     if has_keyword(text, ["avalanche", "air pocket", "snow grains", "icy cast"]):
         return (
             "AVALANCHE_LAYERS",
-            "K.drawAvalancheLayers(540, 660, 640, 440, lt);",
-            "K.drawAvalancheLayers(540, 620, 620, 420, lt * 1.3);"
+            "K.drawAvalancheLayers(465, 610, 580, 380, lt + 0.35);",
+            "K.drawAvalancheLayers(465, 590, 560, 360, lt * 1.3 + 0.4);"
         )
 
     # 4. Radiation Core (Chernobyl / Radium) - checked BEFORE quicksand/sand
@@ -476,45 +557,56 @@ def detect_topic_focal_vector(topic: str, lines: List[Dict]) -> Tuple[str, str, 
             "K.drawArchiveMap(540, 620, 540, 380, lt * 1.2);"
         )
 
-    # Default clean crystal/diagram vector (no hardcoded dummy cards)
+    # Default literal force/diagram vector (never crystal lattice on human/everyday topics)
     return (
-        "ATOMIC_LATTICE",
-        "K.drawAtomicLattice(540, 660, 480, 420, lt, 0.4);",
-        "K.drawAtomicLattice(540, 620, 440, 380, lt, 0.8);"
+        "AIRFLOW_PRESSURE",
+        "K.drawAirflowPressure(465, 610, 560, 360, lt + 0.35);",
+        "K.drawAirflowPressure(465, 590, 540, 340, lt * 1.2 + 0.4);"
     )
 
 
 def _vector_draw_call(vector_name: str, is_hook: bool = True) -> str:
-    """Maps any vector archetype name to its Canvas 2D draw invocation positioned in safe zone y=400..880."""
-    y = 660 if is_hook else 620
+    """Maps any vector archetype name to its Canvas 2D draw invocation in safe zone x=60..880, y=360..1140."""
+    y = 610 if is_hook else 590
+    phase = "lt + 0.35" if is_hook else "lt * 1.25 + 0.4"
     mapping = {
-        "GRAIN_SILO": f"K.drawGrainSilo(540, {y}, 520, 440, lt, {'clamp(seg(lt, 0.1, d * 0.85), 0.25, 0.9)' if is_hook else '0.78'});",
-        "CROWD_SURGE": f"K.drawCrowdWave(540, {y}, 620, 420, lt * {'1.0' if is_hook else '1.35'});",
-        "AVALANCHE_LAYERS": f"K.drawAvalancheLayers(540, {y}, 620, 420, lt * {'1.0' if is_hook else '1.25'});",
-        "RADIATION_CORE": f"K.drawRadiationCore(540, {y}, {205 if is_hook else 185}, lt * {'1.0' if is_hook else '1.35'});",
-        "STEP_VOLTAGE": f"K.drawStepVoltage(540, {y}, 580, 420, lt * {'1.0' if is_hook else '1.3'});",
-        "VOLCANIC_PLUME": f"K.drawVolcanoPlume(540, {y}, 600, 430, lt * {'1.0' if is_hook else '1.25'});",
-        "GAS_VALLEY": f"K.drawGasValley(540, {y}, 620, 420, lt * {'1.0' if is_hook else '1.3'});",
-        "CANYON_SURGE": f"K.drawCanyonSurge(540, {y}, 580, 420, lt * {'1.0' if is_hook else '1.3'});",
-        "SUBMERSIBLE_HULL": f"K.drawSubmersibleHull(540, {y}, 560, 360, lt * {'1.0' if is_hook else '1.35'});",
-        "DIAMOND_RAIN": f"K.drawDiamondRain(540, {y}, 580, 430, lt * {'1.0' if is_hook else '1.3'});",
-        "THERMAL_GRADIENT": f"K.drawThermalGradient(540, {y}, 390, 370, {'seg(lt, 0, d)' if is_hook else '0.85'}, lt * {'1.0' if is_hook else '1.4'});",
-        "BLACK_HOLE": f"K.drawBlackHole(540, {y}, {175 if is_hook else 150}, lt * {'1.0' if is_hook else '1.4'}, {0 if is_hook else 0.5});",
-        "NEUTRON_STAR": f"K.drawNeutronStar(540, {y}, {130 if is_hook else 110}, lt * {'1.0' if is_hook else '1.7'}, {1.15 if is_hook else 1.35});",
-        "HYDRO_FLOW": f"K.drawHydroFlow(540, {y}, 560, 380, lt * {'1.0' if is_hook else '1.3'}, {2.5 if is_hook else 3.0});",
-        "TELEMETRY_COMPASS": f"K.drawTelemetryCompass(540, {y}, {185 if is_hook else 165}, lt * {'0.4' if is_hook else '0.65'}, lt);",
-        "FLAG_EMBLEM": f"K.drawFlagEmblem(540, {y}, 540, 360, lt);",
-        "SUBMERGED_CABIN": f"K.drawSubmergedCabin(540, {y}, 470, 340, lt, {'seg(lt, 0, d)' if is_hook else '0.85'});",
-        "PLANETARY_ORBIT": f"K.drawPlanetaryOrbit(540, {y}, {220 if is_hook else 195}, lt * {'1.0' if is_hook else '1.3'}, {4 if is_hook else 3});",
-        "ASTEROID_FIELD": f"K.drawAsteroidField(540, {y}, 550, 400, lt * {'1.0' if is_hook else '1.4'}, {35 if is_hook else 45});",
-        "ATOMIC_LATTICE": f"K.drawAtomicLattice(540, {y}, 480, 420, lt, {'eio(seg(lt, 0.2, 1.2))' if is_hook else '1.0'});",
-        "MOLECULAR_SIM": f"K.drawMolecularSimulation(540, {y}, {215 if is_hook else 195}, lt * {'1.0' if is_hook else '1.4'}, {1.5 if is_hook else 2.0});",
-        "PRISM_REFRACTION": f"K.drawPrismRefraction(540, {y}, {175 if is_hook else 155}, lt * {'1.0' if is_hook else '1.25'});",
-        "QUICKSAND_VORTEX": f"K.drawQuicksandVortex(540, {y}, {215 if is_hook else 195}, lt, {'seg(lt, 0, d)' if is_hook else '0.82'});",
-        "ACOUSTIC_RESONATOR": f"K.drawAcousticResonator(540, {y}, {1.2 if is_hook else 1.1}, lt, {1.0 if is_hook else 1.2});",
-        "ARCHIVE_MAP": f"K.drawArchiveMap(540, {y}, 560, 400, lt * {'1.0' if is_hook else '1.2'});",
+        "FINGER_SKIN": f"K.drawFingerSkin(465, {y}, 560, 360, {phase});",
+        "EAR_CANAL": f"K.drawEarCanal(465, {y}, 560, 360, {phase});",
+        "SPINE_DISCS": f"K.drawSpineDiscs(465, {y}, 520, 360, {phase});",
+        "JOINT_CAVITY": f"K.drawJointCavity(465, {y}, 540, 350, {phase});",
+        "EYE_PUPIL": f"K.drawEyePupil(465, {y}, 540, 350, {phase});",
+        "CIRCULATORY_BLOOD": f"K.drawCirculatoryVessel(465, {y}, 560, 360, {phase});",
+        "THERMAL_CONDUCTION": f"K.drawThermalConduction(465, {y}, 560, 360, {phase});",
+        "AIRFLOW_PRESSURE": f"K.drawAirflowPressure(465, {y}, 560, 360, {phase});",
+        "FLUID_CHAMBER": f"K.drawFluidChamber(465, {y}, 540, 350, {phase});",
+        "MIRROR_OPTICS": f"K.drawMirrorOptics(465, {y}, 540, 350, {phase});",
+        "GRAIN_SILO": f"K.drawGrainSilo(465, {y}, 500, 370, {phase}, {'clamp(seg(lt, 0.05, d * 0.85), 0.35, 0.9)' if is_hook else '0.78'});",
+        "CROWD_SURGE": f"K.drawCrowdWave(465, {y}, 580, 360, {phase});",
+        "AVALANCHE_LAYERS": f"K.drawAvalancheLayers(465, {y}, 580, 360, {phase});",
+        "RADIATION_CORE": f"K.drawRadiationCore(465, {y}, {185 if is_hook else 170}, {phase});",
+        "STEP_VOLTAGE": f"K.drawStepVoltage(465, {y}, 560, 360, {phase});",
+        "VOLCANIC_PLUME": f"K.drawVolcanoPlume(465, {y}, 560, 360, {phase});",
+        "GAS_VALLEY": f"K.drawGasValley(465, {y}, 580, 360, {phase});",
+        "CANYON_SURGE": f"K.drawCanyonSurge(465, {y}, 560, 360, {phase});",
+        "SUBMERSIBLE_HULL": f"K.drawSubmersibleHull(465, {y}, 540, 340, {phase});",
+        "DIAMOND_RAIN": f"K.drawDiamondRain(465, {y}, 560, 360, {phase});",
+        "THERMAL_GRADIENT": f"K.drawThermalGradient(465, {y}, 380, 350, {'seg(lt, 0, d)' if is_hook else '0.85'}, {phase});",
+        "BLACK_HOLE": f"K.drawBlackHole(465, {y}, {165 if is_hook else 145}, {phase}, {0 if is_hook else 0.5});",
+        "NEUTRON_STAR": f"K.drawNeutronStar(465, {y}, {125 if is_hook else 105}, {phase}, {1.15 if is_hook else 1.35});",
+        "HYDRO_FLOW": f"K.drawHydroFlow(465, {y}, 540, 350, {phase}, {2.5 if is_hook else 3.0});",
+        "TELEMETRY_COMPASS": f"K.drawTelemetryCompass(465, {y}, {175 if is_hook else 155}, lt * {'0.4' if is_hook else '0.65'}, lt);",
+        "FLAG_EMBLEM": f"K.drawFlagEmblem(465, {y}, 520, 340, lt);",
+        "SUBMERGED_CABIN": f"K.drawSubmergedCabin(465, {y}, 460, 330, lt, {'seg(lt, 0, d)' if is_hook else '0.85'});",
+        "PLANETARY_ORBIT": f"K.drawPlanetaryOrbit(465, {y}, {200 if is_hook else 180}, {phase}, {4 if is_hook else 3});",
+        "ASTEROID_FIELD": f"K.drawAsteroidField(465, {y}, 530, 360, {phase}, {35 if is_hook else 45});",
+        "ATOMIC_LATTICE": f"K.drawAtomicLattice(465, {y}, 460, 380, lt, {'eio(seg(lt, 0.2, 1.2))' if is_hook else '1.0'});",
+        "MOLECULAR_SIM": f"K.drawMolecularSimulation(465, {y}, {195 if is_hook else 175}, {phase}, {1.5 if is_hook else 2.0});",
+        "PRISM_REFRACTION": f"K.drawPrismRefraction(465, {y}, {165 if is_hook else 145}, {phase});",
+        "QUICKSAND_VORTEX": f"K.drawQuicksandVortex(465, {y}, {195 if is_hook else 175}, lt, {'seg(lt, 0, d)' if is_hook else '0.82'});",
+        "ACOUSTIC_RESONATOR": f"K.drawAcousticResonator(465, {y}, {1.1 if is_hook else 1.0}, lt, {1.0 if is_hook else 1.2});",
+        "ARCHIVE_MAP": f"K.drawArchiveMap(465, {y}, 540, 360, {phase});",
     }
-    return mapping.get(vector_name, mapping["ATOMIC_LATTICE"])
+    return mapping.get(vector_name, mapping["AIRFLOW_PRESSURE"])
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -557,6 +649,8 @@ def _clean_short_phrase(text: str, max_len: int = 24) -> str:
     clean = re.sub(r'[?!.,;:"\']+', '', clean)
     clean = re.sub(r'\s+', ' ', clean).strip()
     words = clean.split()
+    if not words:
+        return ""
     if len(clean) > max_len:
         out = []
         for w in words:
@@ -564,10 +658,11 @@ def _clean_short_phrase(text: str, max_len: int = 24) -> str:
             if len(candidate) > max_len:
                 break
             out.append(w)
-        words = out if out else [clean[:max_len]]
+        # Never slice mid-word: keep at least the first full word
+        words = out if out else [words[0]]
     while len(words) > 1 and words[-1].lower() in _DANGLING_TAIL:
         words.pop()
-    return (" ".join(words) if words else clean[:max_len]).upper()
+    return " ".join(words).upper()
 
 
 def _extract_focus_word(line: Dict[str, Any]) -> str:
@@ -692,17 +787,17 @@ def _extract_split_from_line(line_text: str, topic_anchor: str) -> Tuple[str, st
     if any(k in lower for k in ["instead", "but", "however", "rather", "not"]):
         parts = re.split(r'\b(?:instead|but|however|rather than)\b|[:;,]', line_text, maxsplit=1, flags=re.IGNORECASE)
         if len(parts) == 2 and parts[0].strip() and parts[1].strip():
-            left_title = _clean_short_phrase(" ".join(w for w in parts[0].split() if w.lower() not in STOP_WORDS)[:28], 18)
-            right_title = _clean_short_phrase(" ".join(w for w in parts[1].split() if w.lower() not in STOP_WORDS)[:28], 18)
+            left_title = _clean_short_phrase(" ".join(w for w in parts[0].split() if w.lower() not in STOP_WORDS), 22)
+            right_title = _clean_short_phrase(" ".join(w for w in parts[1].split() if w.lower() not in STOP_WORDS), 22)
             if left_title and right_title and left_title != right_title:
-                return ("AVOID / MYTH", left_title, "REAL MECHANISM", right_title)
+                return ("AVOID MYTH", left_title, "REAL MECHANISM", right_title)
 
     mid = max(1, len(content) // 2)
-    left_title = _clean_short_phrase(" ".join(content[:2]) or topic_anchor, 18)
-    right_title = _clean_short_phrase(" ".join(content[mid:mid + 2]) or content[-1] if content else topic_anchor, 18)
+    left_title = _clean_short_phrase(" ".join(content[:2]) or topic_anchor, 22)
+    right_title = _clean_short_phrase(" ".join(content[mid:mid + 2]) or (content[-1] if content else topic_anchor), 22)
     if left_title == right_title:
-        right_title = _clean_short_phrase(" ".join(content[-2:]) or "OUTCOME", 18)
-    return ("CAUSE", left_title, "EFFECT", right_title)
+        right_title = _clean_short_phrase(" ".join(content[-2:]) or topic_anchor, 22)
+    return ("BEFORE", left_title, "RESULT", right_title)
 
 
 def _extract_pipeline_stages(lines: List[Dict], topic_anchor: str) -> List[str]:
@@ -761,19 +856,24 @@ def compose_video_visual_plan(
 ) -> Dict[str, Any]:
     """Creates a per-line, zero-boilerplate storyboard plan with diverse layouts and backgrounds."""
     clean_title = re.sub(r'#shorts', '', title, flags=re.IGNORECASE).strip()
+    if not clean_title:
+        raise ValueError("Cannot compose visual plan with an empty title.")
     vector_name, _, _ = detect_topic_focal_vector(topic, lines)
-    topic_anchor = _clean_short_phrase(clean_title or topic, 22)
+    topic_anchor = _clean_short_phrase(clean_title or topic, 24)
+    if not topic_anchor:
+        raise ValueError("Cannot compose visual plan with an empty topic anchor.")
 
-    bg_pool = ["STARFIELD", "HEX", "CONTOURS", "RADAR", "BLUEPRINT", "WAVEMESH"]
+    # Clean diagram backgrounds only (no starfield warp, laser radar sweeps, or wavy mesh clutter)
+    bg_pool = ["CLEAN_GRID", "BLUEPRINT", "CONTOURS"]
     seed_int = int(hashlib.sha256((asset_seed or topic).encode("utf-8")).hexdigest()[:8], 16)
     bg_offset = seed_int % len(bg_pool)
 
-    # Theme-preferred widget guarantees Tier 8 theme diversity while varying every shot's content
+    # Concrete literal-diagram widgets only (WAVE_OSCILLATION and PIPELINE_FLOW retired)
     theme_required_kind = {
         "SURVIVAL_TACTICAL": "COMPARE_SPLIT",
         "COSMIC_SPACE": "BIG_STAT_METRIC",
-        "ATOMIC_PHYSICS": "WAVE_OSCILLATION",
-        "HISTORIC_DOCUMENTARY": "PIPELINE_FLOW",
+        "ATOMIC_PHYSICS": "COMPARE_SPLIT",
+        "HISTORIC_DOCUMENTARY": "HERO_MECHANISM",
     }.get(theme, "BIG_STAT_METRIC")
 
     middle_rotation = [
@@ -782,9 +882,10 @@ def compose_video_visual_plan(
         "FACT_GAUGE",
         "IMPACT_STAMP",
         "CALLOUT_DIAGRAM",
-        "COMPARISON_BAR",
+        "METRIC_COMPARISON",
     ]
-    # Rotate starting offset by seed and guarantee theme_required_kind is at middle index 1 (line 2) with zero duplicates
+    # Deduplicate while preserving order
+    middle_rotation = list(dict.fromkeys(middle_rotation))
     if len(lines) > 3:
         rot = seed_int % len(middle_rotation)
         rotated = middle_rotation[rot:] + middle_rotation[:rot]
@@ -794,7 +895,6 @@ def compose_video_visual_plan(
         middle_rotation = rotated
 
     used_pills: set = set()
-    pipeline_stages = _extract_pipeline_stages(lines, topic_anchor)
     shots_spec: List[Dict[str, Any]] = []
     card_texts: List[str] = []
     scene_sequence: List[str] = []
@@ -802,10 +902,18 @@ def compose_video_visual_plan(
 
     num_lines = len(lines)
     for i, line in enumerate(lines):
-        line_text = str(line.get("text", ""))
+        line_text = str(line.get("text", "")).strip()
+        if not line_text:
+            raise ValueError(f"Line {i} has empty narration text; cannot bind visual template.")
         custom_vis = line.get("visual") if isinstance(line.get("visual"), dict) else None
         if not custom_vis and visual_plan and i < len(visual_plan) and isinstance(visual_plan[i], dict):
             custom_vis = visual_plan[i]
+
+        # Per-beat vector primitive matched to visual_action + beat text
+        beat_action = str(custom_vis.get("visual_action", "") if custom_vis else "")
+        beat_vec_name, _, _ = detect_topic_focal_vector(f"{beat_action} {line_text}", [line])
+        if beat_vec_name == "AIRFLOW_PRESSURE" and not has_keyword(f"{beat_action} {line_text}".lower(), ["tornado", "roof", "overpass", "venturi", "bernoulli", "paper", "elevator", "bicycle", "smoke", "airflow", "wind"]):
+            beat_vec_name = vector_name
 
         focus_word = (custom_vis.get("focus_word") if custom_vis else None) or _extract_focus_word(line)
         pill = ""
@@ -817,79 +925,67 @@ def compose_video_visual_plan(
                 used_pills.add(normalize_card_text(cand_pill))
         if not pill:
             pill = _extract_line_pill(line, used_pills, topic_anchor)
+        if not pill:
+            raise ValueError(f"Line {i} failed to bind a non-empty pill label.")
 
         bg_mode = bg_pool[(bg_offset + i) % len(bg_pool)]
         background_sequence.append(bg_mode)
 
         if i == 0:
-            kind = f"HOOK_{vector_name}"
+            kind = f"HOOK_{beat_vec_name}"
             stat_val, stat_lbl = _extract_stat_from_line(line_text, topic_anchor)
             hook_sub = _clean_short_phrase(stat_val if any(c.isdigit() for c in stat_val) else topic_anchor, 28)
             if normalize_card_text(hook_sub) == normalize_card_text(pill):
                 hook_sub = _clean_short_phrase(line_text, 28)
-            card_data = {"hook_callout": _clean_short_phrase(clean_title, 44), "hook_sub": hook_sub}
-            card_texts.extend([pill, card_data["hook_callout"], hook_sub])
+            # Keep full clean_title (wrapped cleanly via ctx.measureText, never mid-word chopped)
+            card_data = {"hook_callout": clean_title.upper(), "hook_sub": hook_sub or pill}
+            card_texts.extend([pill, card_data["hook_callout"], card_data["hook_sub"]])
         elif i == num_lines - 1:
             kind = "LOOP_OUTRO"
-            loop_label = _clean_short_phrase(clean_title, 44)
+            loop_label = clean_title.upper()
             takeaway = _clean_short_phrase(
-                " ".join([w for w in re.sub(r'[^A-Za-z0-9 ]+', '', line_text).split() if w.lower() not in STOP_WORDS][:3]) or topic_anchor,
-                26
+                " ".join([w for w in re.sub(r'[^A-Za-z0-9 ]+', '', line_text).split() if w.lower() not in STOP_WORDS][:4]) or topic_anchor,
+                28
             )
             if custom_vis and isinstance(custom_vis.get("card_data"), dict):
-                takeaway = _clean_short_phrase(custom_vis["card_data"].get("takeaway", takeaway), 26)
+                takeaway = _clean_short_phrase(custom_vis["card_data"].get("takeaway", takeaway), 28)
             card_data = {"loop_label": loop_label, "takeaway": takeaway}
             card_texts.extend([pill, takeaway])
         else:
             slot_kind = middle_rotation[(i - 1) % len(middle_rotation)]
 
             if slot_kind == "HERO_MECHANISM":
-                kind = f"MECH_{vector_name}"
+                kind = f"MECH_{beat_vec_name}"
                 val, lbl = _extract_stat_from_line(line_text, topic_anchor)
-                card_data = {"pointer_label": _clean_short_phrase(lbl, 22), "metric_val": val}
+                card_data = {"pointer_label": _clean_short_phrase(lbl, 24) or pill, "metric_val": val}
                 card_texts.extend([pill, card_data["pointer_label"]])
             elif slot_kind == "COMPARE_SPLIT":
                 kind = "COMPARE_SPLIT"
                 la, ta, lb, tb = _extract_split_from_line(line_text, topic_anchor)
                 if custom_vis and isinstance(custom_vis.get("card_data"), dict):
                     cd = custom_vis["card_data"]
-                    la = _clean_short_phrase(cd.get("label_a", la), 16)
-                    ta = _clean_short_phrase(cd.get("title_a", ta), 18)
-                    lb = _clean_short_phrase(cd.get("label_b", lb), 16)
-                    tb = _clean_short_phrase(cd.get("title_b", tb), 18)
+                    la = _clean_short_phrase(cd.get("label_a", la), 18)
+                    ta = _clean_short_phrase(cd.get("title_a", ta), 22)
+                    lb = _clean_short_phrase(cd.get("label_b", lb), 18)
+                    tb = _clean_short_phrase(cd.get("title_b", tb), 22)
                 card_data = {"label_a": la, "title_a": ta, "label_b": lb, "title_b": tb}
                 card_texts.extend([pill, la, ta, lb, tb])
             elif slot_kind == "BIG_STAT_METRIC":
                 kind = "BIG_STAT_METRIC"
                 val, lbl = _extract_stat_from_line(line_text, topic_anchor)
                 if custom_vis and isinstance(custom_vis.get("card_data"), dict):
-                    val = _clean_short_phrase(custom_vis["card_data"].get("value", val), 14)
+                    val = _clean_short_phrase(custom_vis["card_data"].get("value", val), 16)
                     lbl = _clean_short_phrase(custom_vis["card_data"].get("label", lbl), 30)
-                card_data = {"value": val, "label": lbl}
-                card_texts.extend([pill, val, lbl])
-            elif slot_kind == "WAVE_OSCILLATION":
-                kind = "WAVE_OSCILLATION"
-                _, lbl = _extract_stat_from_line(line_text, topic_anchor)
-                wave_title = _clean_short_phrase(f"{lbl} WAVE", 26)
-                card_data = {"wave_label": wave_title, "sub_label": pill}
-                card_texts.extend([pill, wave_title])
-            elif slot_kind == "PIPELINE_FLOW":
-                kind = "PIPELINE_FLOW"
-                stages = list(pipeline_stages)
-                if custom_vis and isinstance(custom_vis.get("card_data"), dict):
-                    raw_stages = custom_vis["card_data"].get("stages")
-                    if isinstance(raw_stages, list) and len(raw_stages) == 3:
-                        stages = [_clean_short_phrase(s, 14) for s in raw_stages]
-                card_data = {"stages": stages, "active": min(3, max(1, math.ceil((i / max(1, num_lines - 1)) * 3)))}
-                card_texts.extend([pill] + stages)
+                card_data = {"value": val or pill, "label": lbl or topic_anchor}
+                card_texts.extend([pill, card_data["value"], card_data["label"]])
             elif slot_kind == "FACT_GAUGE":
                 kind = "METRIC_TELEMETRY"
                 val, lbl = _extract_stat_from_line(line_text, topic_anchor)
                 if custom_vis and isinstance(custom_vis.get("card_data"), dict):
-                    val = _clean_short_phrase(custom_vis["card_data"].get("value", val), 14)
-                    lbl = _clean_short_phrase(custom_vis["card_data"].get("label", lbl), 22)
+                    val = _clean_short_phrase(custom_vis["card_data"].get("value", val), 16)
+                    lbl = _clean_short_phrase(custom_vis["card_data"].get("label", lbl), 24)
                 ratio = round(0.55 + ((i * 17 + seed_int) % 40) / 100.0, 2)
-                card_data = {"value": val, "label": _clean_short_phrase(lbl, 22), "ratio": ratio}
+                card_data = {"value": val or pill, "label": _clean_short_phrase(lbl, 24) or topic_anchor, "ratio": ratio}
                 card_texts.extend([pill, card_data["value"], card_data["label"]])
             elif slot_kind == "IMPACT_STAMP":
                 kind = "HAZARD_TWIST"
@@ -909,13 +1005,13 @@ def compose_video_visual_plan(
                 card_data = {"stamp": stamp, "banner": banner}
                 card_texts.extend([pill, banner])
             elif slot_kind == "CALLOUT_DIAGRAM":
-                kind = f"VECTOR_CALLOUT_{vector_name}"
+                kind = f"VECTOR_CALLOUT_{beat_vec_name}"
                 val, lbl = _extract_stat_from_line(line_text, topic_anchor)
                 sub_lbl = pill
                 if custom_vis and isinstance(custom_vis.get("card_data"), dict):
                     val = _clean_short_phrase(custom_vis["card_data"].get("value", val), 18)
                     sub_lbl = _clean_short_phrase(custom_vis["card_data"].get("label", sub_lbl), 28)
-                card_data = {"pointer_label": _clean_short_phrase(val, 18), "sub_label": sub_lbl}
+                card_data = {"pointer_label": _clean_short_phrase(val, 18) or pill, "sub_label": sub_lbl}
                 card_texts.extend([pill, card_data["pointer_label"], card_data["sub_label"]])
             else:
                 kind = "METRIC_COMPARISON"
@@ -929,12 +1025,12 @@ def compose_video_visual_plan(
 
         scene_sequence.append(kind)
         sfx = _select_sfx_cue(line_text, kind, i == 0, i == num_lines - 1)
-        sub_bg_mode = bg_pool[(bg_offset + i + 3) % len(bg_pool)]
+        sub_bg_mode = bg_pool[(bg_offset + i + 1) % len(bg_pool)]
         word_count = len(line_text.split())
         shots_spec.append({
             "index": i,
             "kind": kind,
-            "vector": vector_name,
+            "vector": beat_vec_name,
             "pill": pill,
             "focus_word": focus_word,
             "bg_mode": bg_mode,
@@ -943,9 +1039,9 @@ def compose_video_visual_plan(
             "word_count": word_count,
             "card_data": card_data,
             "sfx": sfx,
-            "cam_zoom": round(0.08 + ((i + seed_int) % 4) * 0.04, 2),
-            "cam_x": 540 + (((i % 3) - 1) * 28),
-            "cam_y": 760 if i % 2 == 0 else 720,
+            "cam_zoom": round(0.06 + ((i + seed_int) % 3) * 0.03, 2),
+            "cam_x": 465 + (((i % 3) - 1) * 14),
+            "cam_y": 720 if i % 2 == 0 else 700,
         })
 
     # Deduplicate card_texts preserving order
@@ -972,9 +1068,36 @@ def generate_kit2d_js(palette: Dict[str, Any]) -> str:
     pal_json = json.dumps(pal_with_defaults)
 
     return f"""// Procedural 2D Motion Graphics & Illustrated Vector Drawing Kit
-import {{ ctx, W, H, TAU, lerp, clamp, seg, eo, eio, eob, rnd, rr, circle, ell, line }} from './lib.js';
+import {{ ctx, W, H, TAU, lerp, clamp, seg, eo, eio, eob, rnd, rr, circle, ell, line, recordLayout }} from './lib.js';
 
 export const P = {pal_json};
+
+export function requireText(val, fieldName = 'label') {{
+  const s = String(val ?? '').trim();
+  if (!s) throw new Error(`Unbound template field: ${{fieldName}}`);
+  return s;
+}}
+
+export function fitAndWrapText(text, maxW, maxLines = 2, startSize = 36, minSize = 18, weight = 900) {{
+  const raw = requireText(text, 'fitAndWrapText');
+  const words = raw.split(/\\s+/);
+  for (let fs = startSize; fs >= minSize; fs -= 2) {{
+    ctx.font = `${{weight}} ${{fs}}px Inter`;
+    const lines = [];
+    let cur = '';
+    let tooWide = false;
+    for (const w of words) {{
+      if (ctx.measureText(w).width > maxW) {{ tooWide = true; break; }}
+      const cand = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(cand).width <= maxW) cur = cand;
+      else {{ lines.push(cur); cur = w; }}
+    }}
+    if (cur) lines.push(cur);
+    if (!tooWide && lines.length <= maxLines) return {{ fs, lines }};
+  }}
+  ctx.font = `${{weight}} ${{minSize}}px Inter`;
+  return {{ fs: minSize, lines: [words.join(' ')] }};
+}}
 
 // ═══════════════════════ PARALLAX BACKGROUNDS ═══════════════════════
 
@@ -1162,31 +1285,274 @@ export function bgWaveMesh(t, color = P.primary) {{
   ctx.restore();
 }}
 
-/** Context-Aware Per-Shot Parallax Background Router */
-export function bgThemeParallax(t, theme = 'COSMIC_SPACE', shotIndex = 0, bgMode = '') {{
-  if (bgMode === 'STARFIELD') {{ bgStarfield(t, 55, 130); bgParticles(t, 20, P.accent); return; }}
-  if (bgMode === 'HEX') {{ bgHex(t, 65, 16); bgParticles(t, 18, P.primary); return; }}
-  if (bgMode === 'CONTOURS') {{ bgContours(t, 7, P.secondary); bgParticles(t, 18, P.accent); return; }}
-  if (bgMode === 'RADAR') {{ bgRadar(t, 0.8, P.primary); bgConcentricWaves(t, 3, P.secondary); return; }}
-  if (bgMode === 'BLUEPRINT') {{ bgBlueprint(t, 18, P.primary); return; }}
-  if (bgMode === 'WAVEMESH') {{ bgWaveMesh(t, P.primary); bgParticles(t, 16, P.accent); return; }}
-
-  if (theme === 'COSMIC_SPACE') {{
-    bgStarfield(t, 55, 130);
-    bgParticles(t, 25, P.accent);
-  }} else if (theme === 'ATOMIC_PHYSICS') {{
-    bgHex(t, 65, 16);
-    bgParticles(t, 20, P.primary);
-  }} else if (theme === 'SURVIVAL_TACTICAL') {{
-    bgContours(t, 7, P.secondary);
-    bgParticles(t, 20, P.accent);
-  }} else if (theme === 'HISTORIC_DOCUMENTARY') {{
-    bgRadar(t, 0.8, P.primary);
-    bgConcentricWaves(t, 4, P.secondary);
-  }} else {{
-    bgGrid(t, 25);
-    bgParticles(t, 30);
+export function bgCleanGrid(t, speed = 16) {{
+  ctx.fillStyle = P.bg;
+  ctx.fillRect(-300, -300, W + 600, H + 600);
+  ctx.save();
+  ctx.strokeStyle = P.primary + '14';
+  ctx.lineWidth = 2;
+  const offY = (t * speed) % 90;
+  for (let y = 240 + offY; y <= 1480; y += 90) {{
+    ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(880, y); ctx.stroke();
   }}
+  for (let x = 80; x <= 860; x += 130) {{
+    ctx.beginPath(); ctx.moveTo(x, 240); ctx.lineTo(x, 1480); ctx.stroke();
+  }}
+  ctx.restore();
+}}
+
+/** Context-Aware Per-Shot Clean Diagram Background Router */
+export function bgThemeParallax(t, theme = 'ATOMIC_PHYSICS', shotIndex = 0, bgMode = '') {{
+  if (bgMode === 'CLEAN_GRID') {{ bgCleanGrid(t, 16); return; }}
+  if (bgMode === 'CONTOURS') {{ bgContours(t, 5, P.secondary); return; }}
+  if (bgMode === 'BLUEPRINT') {{ bgBlueprint(t, 14, P.primary); return; }}
+  bgCleanGrid(t, 16);
+}}
+
+// ═══════════════════════ LITERAL ANATOMICAL & PHYSICAL VECTOR DIAGRAMS ═══════════════════════
+
+/** 1. Skin Cross-Section, Capillary Constriction & Rain-Tread Ridges */
+export function drawFingerSkin(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  const pinch = 0.5 + 0.45 * Math.sin(t * 2.2);
+  // Folded outer epidermis ridges
+  ctx.beginPath();
+  for (let px = -w / 2 + 24; px <= w / 2 - 24; px += 18) {{
+    const ridge = Math.sin(px * 0.08) * (10 + pinch * 22);
+    if (px === -w / 2 + 24) ctx.moveTo(px, -45 + ridge); else ctx.lineTo(px, -45 + ridge);
+  }}
+  ctx.strokeStyle = P.accent; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke();
+  // Subcutaneous constricting blood vessels
+  for (let v = -2; v <= 2; v++) {{
+    const vx = v * 92;
+    const rad = 26 - pinch * 13;
+    circle(vx, 42, rad, P.danger + 'CC');
+    line([[vx - 36, 42], [vx - rad - 4, 42]], P.primary, 5);
+    line([[vx + 36, 42], [vx + rad + 4, 42]], P.primary, 5);
+  }}
+  // Drainage arrow channels
+  for (const dir of [-1, 1]) {{
+    line([[dir * 40, -105], [dir * 170, -105]], P.primary, 7);
+    circle(dir * 170, -105, 9, P.primary);
+  }}
+  ctx.restore();
+}}
+
+/** 2. Outer Ear, Eardrum Membrane & Eustachian Valve */
+export function drawEarCanal(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Ear canal tube
+  rr(-w / 2 + 30, -36, 210, 72, 20);
+  ctx.fillStyle = P.secondary + '45'; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 5; ctx.stroke();
+  // Flexing eardrum membrane
+  const flex = Math.sin(t * 3.0) * 18;
+  ctx.beginPath();
+  ctx.moveTo(-20, -68);
+  ctx.quadraticCurveTo(-20 + flex, 0, -20, 68);
+  ctx.strokeStyle = P.accent; ctx.lineWidth = 10; ctx.stroke();
+  // Middle ear cavity + Eustachian valve opening to throat
+  circle(75, 0, 62, P.primary + '30');
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 4; ctx.stroke();
+  const openGap = 12 + Math.max(0, Math.sin(t * 2.5)) * 24;
+  line([[110, 42], [210, 118]], P.accent, openGap);
+  // Incoming sound/pressure arrows
+  for (let i = -1; i <= 1; i++) {{
+    const ax = -w / 2 + 55 + ((t * 90) % 120);
+    line([[ax, i * 22], [ax + 34, i * 22]], P.accent, 5);
+  }}
+  ctx.restore();
+}}
+
+/** 3. Stacked Vertebrae & Fluid Spinal Discs */
+export function drawSpineDiscs(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  const comp = 0.5 + 0.5 * Math.sin(t * 2.2);
+  const discH = 26 - comp * 12;
+  for (let i = 0; i < 4; i++) {{
+    const vy = -115 + i * (44 + discH);
+    rr(-105, vy, 210, 38, 12);
+    ctx.fillStyle = P.ink; ctx.fill();
+    ctx.strokeStyle = P.primary; ctx.lineWidth = 3; ctx.stroke();
+    if (i < 3) {{
+      rr(-88, vy + 42, 176, discH, 10);
+      ctx.fillStyle = comp > 0.6 ? P.danger : P.accent; ctx.fill();
+    }}
+  }}
+  // Gravity compression arrows
+  line([[-175, -90], [-175, -15]], P.danger, 8);
+  line([[175, 90], [175, 15]], P.danger, 8);
+  ctx.restore();
+}}
+
+/** 4. Synovial Joint Capsule & Cavitation Gas Bubble */
+export function drawJointCavity(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  const pull = Math.abs(Math.sin(t * 2.4)) * 34;
+  // Synovial capsule
+  rr(-160, -105, 320, 210, 80);
+  ctx.fillStyle = P.secondary + '35'; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 5; ctx.stroke();
+  // Two bone ends separating
+  rr(-140 - pull * 0.5, -45, 95, 90, 28);
+  ctx.fillStyle = P.ink; ctx.fill();
+  rr(45 + pull * 0.5, -45, 95, 90, 28);
+  ctx.fillStyle = P.ink; ctx.fill();
+  // Forming cavitation gas bubble in gap
+  const bubR = 10 + pull * 0.85;
+  circle(0, 0, bubR, P.accent);
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.stroke();
+  ctx.restore();
+}}
+
+/** 5. Eye Iris Aperture, Retina & Blink / Strobe Shutter */
+export function drawEyePupil(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Sclera almond
+  ctx.beginPath();
+  ctx.moveTo(-210, 0);
+  ctx.quadraticCurveTo(0, -135, 210, 0);
+  ctx.quadraticCurveTo(0, 135, -210, 0);
+  ctx.closePath();
+  ctx.fillStyle = '#F8FAFC'; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Iris & dynamic pupil dilation
+  const pupR = 32 + (0.5 + 0.5 * Math.sin(t * 2.5)) * 34;
+  circle(0, 0, 86, P.primary);
+  circle(0, 0, pupR, '#0B1120');
+  circle(-18, -18, 12, '#FFFFFF');
+  // Radial iris fibers
+  for (let a = 0; a < 12; a++) {{
+    const ang = (TAU / 12) * a;
+    line([[Math.cos(ang) * (pupR + 6), Math.sin(ang) * (pupR + 6)], [Math.cos(ang) * 80, Math.sin(ang) * 80]], P.accent + 'AA', 3);
+  }}
+  ctx.restore();
+}}
+
+/** 6. Circulatory Vessel, Red Cells & Chemical Barrier */
+export function drawCirculatoryVessel(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Vessel walls
+  rr(-w / 2 + 24, -76, w - 48, 152, 24);
+  ctx.fillStyle = P.danger + '2A'; ctx.fill();
+  ctx.strokeStyle = P.danger; ctx.lineWidth = 8; ctx.stroke();
+  // Flowing blood cells / molecules
+  for (let i = 0; i < 8; i++) {{
+    const bx = -w / 2 + 60 + ((t * 140 + i * 68) % (w - 120));
+    const by = Math.sin(t * 3 + i * 1.4) * 34;
+    circle(bx, by, 18, i % 3 === 0 ? P.accent : P.danger);
+  }}
+  ctx.restore();
+}}
+
+/** 7. Thermal Conduction Heat-Flux Diagram (Metal vs Insulator / Ice) */
+export function drawThermalConduction(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Left fast-conduct block vs right insulator block
+  rr(-220, -90, 190, 180, 18);
+  ctx.fillStyle = P.primary + '55'; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 5; ctx.stroke();
+  rr(30, -90, 190, 180, 18);
+  ctx.fillStyle = P.accent + '45'; ctx.fill();
+  ctx.strokeStyle = P.accent; ctx.lineWidth = 5; ctx.stroke();
+  // Rapid heat flow arrows on left, blocked slow arrows on right
+  for (let k = -1; k <= 1; k++) {{
+    const dy = -115 + ((t * 120 + (k + 1) * 40) % 160);
+    line([[-125 + k * 44, dy], [-125 + k * 44, dy + 36]], P.danger, 7);
+    line([[125 + k * 44, -65], [125 + k * 44, -40]], P.accent, 5);
+  }}
+  ctx.restore();
+}}
+
+/** 8. Airflow, Pressure Differential & Force Vectors */
+export function drawAirflowPressure(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Airfoil / roof / barrier slab
+  rr(-160, -16, 320, 32, 16);
+  ctx.fillStyle = P.ink; ctx.fill();
+  ctx.strokeStyle = P.accent; ctx.lineWidth = 4; ctx.stroke();
+  // Fast streamlines curving above
+  for (let s = 0; s < 3; s++) {{
+    const offX = ((t * 180 + s * 140) % 420) - 210;
+    line([[offX - 60, -76 + s * 18], [offX + 60, -76 + s * 18]], P.primary, 7);
+  }}
+  // Upward lift/pressure arrows from below
+  for (const ax of [-100, 0, 100]) {{
+    const lift = Math.sin(t * 4) * 10;
+    line([[ax, 118], [ax, 40 + lift]], P.accent, 9);
+    circle(ax, 40 + lift, 10, P.accent);
+  }}
+  ctx.restore();
+}}
+
+/** 9. Fluid Chamber & Rotational / Viscous Flow */
+export function drawFluidChamber(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  circle(0, 0, 128, P.secondary + '30');
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  for (let k = 0; k < 6; k++) {{
+    const ang = t * 2.6 + (TAU / 6) * k;
+    const rad = 96 - ((t * 24 + k * 14) % 72);
+    circle(Math.cos(ang) * rad, Math.sin(ang) * rad, 13, k % 2 === 0 ? P.accent : P.primary);
+  }}
+  circle(0, 0, 22, P.accent);
+  ctx.restore();
+}}
+
+/** 10. Mirror Depth Inversion & Optical Ray Path */
+export function drawMirrorOptics(x, y, w, h, t) {{
+  ctx.save();
+  ctx.translate(x, y);
+  rr(-w / 2, -h / 2, w, h, 28);
+  ctx.fillStyle = P.card; ctx.fill();
+  ctx.strokeStyle = P.primary; ctx.lineWidth = 6; ctx.stroke();
+  // Mirror plane
+  line([[0, -135], [0, 135]], P.primary, 12);
+  // Real object left vs depth-inverted image right
+  const pulse = Math.sin(t * 3) * 10;
+  circle(-135, 0, 38, P.accent);
+  circle(135, 0, 38, P.secondary + 'AA');
+  line([[-95, -26], [0, -26 + pulse], [-95, 26]], P.danger, 6);
+  ctx.setLineDash([12, 8]);
+  line([[0, -26 + pulse], [95, -26]], P.primary, 5);
+  ctx.setLineDash([]);
+  ctx.restore();
 }}
 
 // ═══════════════════════ PROCEDURAL TOPIC VECTORS (24+ SCENES) ═══════════════════════
@@ -1734,21 +2100,23 @@ export function drawArchiveMap(x, y, w, h, t) {{
 export function drawProgressStrip(t, dur) {{
   const ratio = clamp(t / Math.max(0.1, dur));
   ctx.save();
+  // Strictly inside safe bounds: y >= 240, x <= 845 (< 880)
   ctx.fillStyle = P.card;
-  ctx.fillRect(90, 96, 900, 10);
+  ctx.fillRect(85, 240, 760, 8);
   ctx.fillStyle = P.accent;
-  ctx.fillRect(90, 96, 900 * ratio, 10);
+  ctx.fillRect(85, 240, 760 * ratio, 8);
   ctx.restore();
 }}
 
 export function drawPointerTag(text, x, y, tx, ty, sc = 1) {{
   if (sc <= 0) return;
+  const label = requireText(text, 'drawPointerTag.text');
   ctx.save();
   ctx.globalAlpha = clamp(sc);
   line([[x, y], [tx, ty]], P.accent, 6);
   circle(tx, ty, 10, P.accent);
   ctx.restore();
-  drawTopicPill(text, x, y, sc);
+  drawTopicPill(label, x, y, sc);
 }}
 
 export function drawImpactStamp(kind, x, y, sc = 1) {{
@@ -1772,6 +2140,8 @@ export function drawImpactStamp(kind, x, y, sc = 1) {{
 
 export function drawRadialGauge(x, y, r, valRatio, label, valText, sc = 1) {{
   if (sc <= 0) return;
+  const vt = requireText(valText, 'drawRadialGauge.valText').toUpperCase();
+  const lt = requireText(label, 'drawRadialGauge.label').toUpperCase();
   ctx.save();
   ctx.translate(x, y); ctx.scale(sc, sc);
   ctx.beginPath();
@@ -1784,163 +2154,175 @@ export function drawRadialGauge(x, y, r, valRatio, label, valText, sc = 1) {{
   ctx.shadowColor = P.primary; ctx.shadowBlur = 15; ctx.stroke();
   ctx.shadowBlur = 0;
 
-  const vt = String(valText).toUpperCase();
-  let vfs = Math.round(r * 0.34);
-  ctx.font = `900 ${{vfs}}px Inter`;
-  while (vfs > 18 && ctx.measureText(vt).width > r * 1.38) {{
-    vfs -= 2;
-    ctx.font = `900 ${{vfs}}px Inter`;
-  }}
+  const vFit = fitAndWrapText(vt, r * 1.38, 2, Math.round(r * 0.34), 18, 900);
+  ctx.font = `900 ${{vFit.fs}}px Inter`;
+  const vMaxW = Math.max(...vFit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = P.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(vt, 0, -4);
+  const vlh = vFit.fs * 1.1;
+  vFit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, -((vFit.lines.length - 1) * vlh) / 2 + idx * vlh));
 
-  const lt = String(label).toUpperCase();
-  let lfs = 24;
-  ctx.font = `800 ${{lfs}}px Inter`;
-  while (lfs > 16 && ctx.measureText(lt).width > 760) {{
-    lfs -= 2;
-    ctx.font = `800 ${{lfs}}px Inter`;
-  }}
+  const lFit = fitAndWrapText(lt, 680, 2, 24, 16, 800);
+  ctx.font = `800 ${{lFit.fs}}px Inter`;
+  const lMaxW = Math.max(...lFit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = P.subtext;
-  ctx.fillText(lt, 0, r + 38);
+  const llh = lFit.fs * 1.15;
+  lFit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, r + 34 + idx * llh));
+  recordLayout('card', `${{vt}} ${{lt}}`, -r - 20, -r - 20, (r + 20) * 2, (r + 20) * 2 + 80, (vMaxW > r * 1.38 + 2) || (lMaxW > 682));
   ctx.restore();
 }}
 
 export function drawComparisonBar(x, y, w, h, ratioA, labelA, labelB, sc = 1) {{
   if (sc <= 0) return;
+  const aTxt = requireText(labelA, 'drawComparisonBar.labelA').toUpperCase();
+  const bTxt = requireText(labelB, 'drawComparisonBar.labelB').toUpperCase();
+  const safeW = Math.min(w, 740);
   ctx.save();
-  ctx.translate(x - w / 2, y); ctx.scale(sc, sc);
-  rr(0, 0, w, h, h / 2);
+  ctx.translate(x - safeW / 2, y); ctx.scale(sc, sc);
+  rr(0, 0, safeW, h, h / 2);
   ctx.fillStyle = P.card; ctx.fill();
   ctx.strokeStyle = P.primary + '55'; ctx.lineWidth = 3; ctx.stroke();
-  const wA = w * clamp(ratioA);
+  const wA = safeW * clamp(ratioA);
   rr(0, 0, wA, h, h / 2);
   ctx.fillStyle = P.primary; ctx.fill();
-  ctx.font = '900 24px Inter'; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
-  ctx.fillText(String(labelA).toUpperCase(), 12, -14);
+  const aFit = fitAndWrapText(aTxt, safeW * 0.45, 1, 24, 15, 900);
+  ctx.font = `900 ${{aFit.fs}}px Inter`; const aW = ctx.measureText(aFit.lines[0]).width;
+  ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+  ctx.fillText(aFit.lines[0], 12, -12);
+  const bFit = fitAndWrapText(bTxt, safeW * 0.45, 1, 24, 15, 900);
+  ctx.font = `900 ${{bFit.fs}}px Inter`; const bW = ctx.measureText(bFit.lines[0]).width;
   ctx.textAlign = 'right'; ctx.fillStyle = P.accent;
-  ctx.fillText(String(labelB).toUpperCase(), w - 12, -14);
+  ctx.fillText(bFit.lines[0], safeW - 12, -12);
+  recordLayout('card', `${{aTxt}} / ${{bTxt}}`, 0, -44, safeW, h + 44, (aW > safeW * 0.45 + 2) || (bW > safeW * 0.45 + 2));
   ctx.restore();
 }}
 
 export function drawStepCard(stepNum, title, x, y, sc = 1) {{
   if (sc <= 0) return;
+  const txt = requireText(title, 'drawStepCard.title').toUpperCase();
   ctx.save();
   ctx.translate(x, y); ctx.scale(sc, sc);
-  const w = 840, h = 116;
+  const w = 760, h = 116;
   rr(-w / 2, -h / 2, w, h, 24);
   ctx.fillStyle = P.primary; ctx.shadowColor = 'rgba(0,0,0,0.35)';
   ctx.shadowBlur = 20; ctx.shadowOffsetY = 8; ctx.fill();
   circle(-w / 2 + 64, 0, 38, P.card);
   ctx.font = '900 34px Inter'; ctx.fillStyle = P.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(String(stepNum), -w / 2 + 64, 2);
-  const txt = title.toUpperCase();
-  let fs = 32;
-  ctx.font = `900 ${{fs}}px Inter`;
-  while (fs > 20 && ctx.measureText(txt).width > w - 165) {{
-    fs -= 2;
-    ctx.font = `900 ${{fs}}px Inter`;
-  }}
+  const fit = fitAndWrapText(txt, w - 165, 2, 32, 18, 900);
+  ctx.font = `900 ${{fit.fs}}px Inter`;
+  const maxTw = Math.max(...fit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = P.on_primary || '#0F172A'; ctx.textAlign = 'left';
-  ctx.fillText(txt, -w / 2 + 124, 2);
+  const lh = fit.fs * 1.12;
+  const y0 = -((fit.lines.length - 1) * lh) / 2 + 2;
+  fit.lines.forEach((ln, idx) => ctx.fillText(ln, -w / 2 + 124, y0 + idx * lh));
+  recordLayout('card', txt, -w / 2, -h / 2, w, h, maxTw > (w - 165) + 2);
   ctx.restore();
 }}
 
 export function drawHazardBanner(text, x, y, sc = 1) {{
   if (sc <= 0) return;
+  const txt = '! ' + requireText(text, 'drawHazardBanner.text').toUpperCase();
   ctx.save();
-  ctx.translate(x, y); ctx.rotate(-0.03); ctx.scale(sc, sc);
-  const w = 840, h = 118;
+  ctx.translate(x, y); ctx.rotate(-0.02); ctx.scale(sc, sc);
+  const w = 760, h = 118;
   rr(-w / 2, -h / 2, w, h, 22);
   ctx.fillStyle = P.danger; ctx.shadowColor = 'rgba(239,68,68,0.45)'; ctx.shadowBlur = 24; ctx.fill();
-  const txt = '! ' + text.toUpperCase();
-  let fs = 36;
-  ctx.font = `900 ${{fs}}px Inter`;
-  while (fs > 22 && ctx.measureText(txt).width > w - 60) {{
-    fs -= 2;
-    ctx.font = `900 ${{fs}}px Inter`;
-  }}
+  const fit = fitAndWrapText(txt, w - 60, 2, 34, 20, 900);
+  ctx.font = `900 ${{fit.fs}}px Inter`;
+  const maxTw = Math.max(...fit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(txt, 0, 2);
+  const lh = fit.fs * 1.12;
+  const y0 = -((fit.lines.length - 1) * lh) / 2 + 2;
+  fit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, y0 + idx * lh));
+  recordLayout('card', txt, -w / 2, -h / 2, w, h, maxTw > (w - 60) + 2);
   ctx.restore();
 }}
 
 export function drawTopicPill(text, x, y, sc = 1) {{
   if (sc <= 0) return;
+  const raw = requireText(text, 'drawTopicPill.text').toUpperCase();
   ctx.save();
   ctx.translate(x, y); ctx.scale(sc, sc);
-  ctx.font = '900 28px Inter';
-  const tw = Math.min(920, ctx.measureText(text.toUpperCase()).width + 72);
-  rr(-tw / 2, -30, tw, 60, 30);
+  const fit = fitAndWrapText(raw, 690, 2, 30, 18, 900);
+  ctx.font = `900 ${{fit.fs}}px Inter`;
+  const maxTw = Math.max(...fit.lines.map((ln) => ctx.measureText(ln).width));
+  const tw = Math.min(760, Math.max(300, maxTw + 72));
+  const th = fit.lines.length > 1 ? 88 : 64;
+  rr(-tw / 2, -th / 2, tw, th, th / 2);
   ctx.fillStyle = P.card; ctx.strokeStyle = P.primary; ctx.lineWidth = 3; ctx.fill(); ctx.stroke();
   ctx.fillStyle = P.primary; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text.toUpperCase(), 0, 2);
+  const lh = fit.fs * 1.12;
+  const y0 = -((fit.lines.length - 1) * lh) / 2 + 1;
+  fit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, y0 + idx * lh));
+  recordLayout('pill', raw, -tw / 2, -th / 2, tw, th, maxTw > 692);
   ctx.restore();
 }}
 
 export function drawBigStat(valText, label, x, y, sc = 1, accentColor = P.accent) {{
   if (sc <= 0) return;
+  const vt = requireText(valText, 'drawBigStat.valText').toUpperCase();
+  const lt = requireText(label, 'drawBigStat.label').toUpperCase();
   ctx.save();
   ctx.translate(x, y); ctx.scale(sc, sc);
-  const w = 840, h = 216;
+  const w = 760, h = 210;
   rr(-w / 2, -h / 2, w, h, 26);
   ctx.fillStyle = P.card; ctx.shadowColor = accentColor + '35'; ctx.shadowBlur = 24; ctx.fill();
   ctx.strokeStyle = accentColor; ctx.lineWidth = 4; ctx.stroke();
-  const vt = String(valText).toUpperCase();
-  let vfs = 70;
-  ctx.font = `900 ${{vfs}}px Inter`;
-  while (vfs > 34 && ctx.measureText(vt).width > w - 70) {{
-    vfs -= 4;
-    ctx.font = `900 ${{vfs}}px Inter`;
-  }}
+  const vFit = fitAndWrapText(vt, w - 64, 2, 54, 22, 900);
+  ctx.font = `900 ${{vFit.fs}}px Inter`;
+  const maxVw = Math.max(...vFit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = P.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(vt, 0, -24);
-  const lt = String(label).toUpperCase();
-  let lfs = 24;
-  ctx.font = `900 ${{lfs}}px Inter`;
-  while (lfs > 16 && ctx.measureText(lt).width > w - 60) {{
-    lfs -= 2;
-    ctx.font = `900 ${{lfs}}px Inter`;
-  }}
+  const vlh = vFit.fs * 1.1;
+  const vy0 = (vFit.lines.length > 1 ? -34 : -26) - ((vFit.lines.length - 1) * vlh) / 2;
+  vFit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, vy0 + idx * vlh));
+
+  const lFit = fitAndWrapText(lt, w - 64, 2, 24, 16, 900);
+  ctx.font = `900 ${{lFit.fs}}px Inter`;
+  const maxLw = Math.max(...lFit.lines.map((ln) => ctx.measureText(ln).width));
   ctx.fillStyle = accentColor;
-  ctx.fillText(lt, 0, 48);
+  const llh = lFit.fs * 1.12;
+  const ly0 = 52 - ((lFit.lines.length - 1) * llh) / 2;
+  lFit.lines.forEach((ln, idx) => ctx.fillText(ln, 0, ly0 + idx * llh));
+  recordLayout('card', `${{vt}} ${{lt}}`, -w / 2, -h / 2, w, h, (maxVw > w - 62) || (maxLw > w - 62));
   ctx.restore();
 }}
 
 export function drawSplitComparison(labelA, titleA, labelB, titleB, x, y, sc = 1) {{
   if (sc <= 0) return;
+  const la = requireText(labelA, 'drawSplitComparison.labelA').toUpperCase();
+  const ta = requireText(titleA, 'drawSplitComparison.titleA').toUpperCase();
+  const lb = requireText(labelB, 'drawSplitComparison.labelB').toUpperCase();
+  const tb = requireText(titleB, 'drawSplitComparison.titleB').toUpperCase();
   ctx.save();
   ctx.translate(x, y); ctx.scale(sc, sc);
-  const boxW = 400, boxH = 360;
-  const fitText = (txt, maxW, startSize) => {{
-    let fs = startSize;
-    ctx.font = `900 ${{fs}}px Inter`;
-    while (fs > 18 && ctx.measureText(txt).width > maxW) {{ fs -= 2; ctx.font = `900 ${{fs}}px Inter`; }}
-  }};
-  rr(-boxW - 18, -boxH / 2, boxW, boxH, 26);
+  const boxW = 365, boxH = 340;
+  rr(-boxW - 14, -boxH / 2, boxW, boxH, 26);
   ctx.fillStyle = P.card; ctx.fill();
   ctx.strokeStyle = P.danger; ctx.lineWidth = 5; ctx.stroke();
-  fitText(labelA.toUpperCase(), boxW - 40, 24);
-  ctx.fillStyle = P.danger; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(labelA.toUpperCase(), -boxW / 2 - 18, -boxH / 2 + 60);
-  fitText(titleA.toUpperCase(), boxW - 40, 34);
-  ctx.fillStyle = P.ink;
-  ctx.fillText(titleA.toUpperCase(), -boxW / 2 - 18, 20);
+  const laFit = fitAndWrapText(la, boxW - 44, 1, 22, 14, 900);
+  ctx.font = `900 ${{laFit.fs}}px Inter`; ctx.fillStyle = P.danger; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(laFit.lines[0], -boxW / 2 - 14, -boxH / 2 + 56);
+  const taFit = fitAndWrapText(ta, boxW - 44, 2, 32, 18, 900);
+  ctx.font = `900 ${{taFit.fs}}px Inter`; ctx.fillStyle = P.ink;
+  const talh = taFit.fs * 1.15;
+  taFit.lines.forEach((ln, idx) => ctx.fillText(ln, -boxW / 2 - 14, 16 - ((taFit.lines.length - 1) * talh) / 2 + idx * talh));
 
-  rr(18, -boxH / 2, boxW, boxH, 26);
+  rr(14, -boxH / 2, boxW, boxH, 26);
   ctx.fillStyle = P.card; ctx.fill();
   ctx.strokeStyle = P.accent; ctx.lineWidth = 5; ctx.stroke();
-  fitText(labelB.toUpperCase(), boxW - 40, 24);
-  ctx.fillStyle = P.accent; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(labelB.toUpperCase(), boxW / 2 + 18, -boxH / 2 + 60);
-  fitText(titleB.toUpperCase(), boxW - 40, 34);
-  ctx.fillStyle = P.ink;
-  ctx.fillText(titleB.toUpperCase(), boxW / 2 + 18, 20);
+  const lbFit = fitAndWrapText(lb, boxW - 44, 1, 22, 14, 900);
+  ctx.font = `900 ${{lbFit.fs}}px Inter`; ctx.fillStyle = P.accent;
+  ctx.fillText(lbFit.lines[0], boxW / 2 + 14, -boxH / 2 + 56);
+  const tbFit = fitAndWrapText(tb, boxW - 44, 2, 32, 18, 900);
+  ctx.font = `900 ${{tbFit.fs}}px Inter`; ctx.fillStyle = P.ink;
+  const tblh = tbFit.fs * 1.15;
+  tbFit.lines.forEach((ln, idx) => ctx.fillText(ln, boxW / 2 + 14, 16 - ((tbFit.lines.length - 1) * tblh) / 2 + idx * tblh));
 
-  circle(0, 0, 38, P.card);
+  circle(0, 0, 34, P.card);
   ctx.strokeStyle = P.primary; ctx.lineWidth = 4; ctx.stroke();
-  ctx.font = '900 24px Inter'; ctx.fillStyle = P.primary; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 22px Inter'; ctx.fillStyle = P.primary; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('VS', 0, 2);
+  recordLayout('card', `${{la}} ${{ta}} vs ${{lb}} ${{tb}}`, -boxW - 14, -boxH / 2, (boxW + 14) * 2, boxH, false);
   ctx.restore();
 }}
 
@@ -2037,19 +2419,19 @@ def generate_shots_js_from_plan(plan: Dict[str, Any]) -> Tuple[str, List[str], s
         i = sp["index"]
         shot_id = f"S{i+1:02d}"
         kind = sp["kind"]
+        beat_vec = sp.get("vector", vector_name)
         bg_mode = json.dumps(sp["bg_mode"])
         sub_bg_mode = json.dumps(sp.get("sub_bg_mode", sp["bg_mode"]))
         has_subcut = bool(sp.get("has_subcut", False))
         theme_js = json.dumps(theme)
-        pill_js = json.dumps(sp["pill"])
         focus_js = json.dumps(sp["focus_word"])
         cd = sp["card_data"]
         sfx = json.dumps(sp["sfx"])
         cx = sp["cam_x"]
         cy = sp["cam_y"]
         zoom = sp["cam_zoom"]
-        sub_cx = 540 + (26 if cx == 540 else -cx + 540)
-        sub_zoom = round(zoom + 0.03, 2)
+        sub_cx = 465 + (14 if cx == 465 else -cx + 465)
+        sub_zoom = round(zoom + 0.02, 2)
 
         def _wrap_middle_or_subcut(note: str, stage_expr_a: str, stage_expr_b: str, sfx_gain: float = 0.6) -> str:
             if not has_subcut:
@@ -2057,21 +2439,22 @@ def generate_shots_js_from_plan(plan: Dict[str, Any]) -> Tuple[str, List[str], s
   {{ const st = cut({i});
     const fw = {focus_js};
     const hit = fw ? Math.max(0.15, Wd(fw, {i}) - st) : 0.3;
+    const pillTxt = K.requireText(beatPill({i}), 'lines[{i}].visual.pill');
     add({{ id: '{shot_id}', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: {json.dumps(note)}, draw(lt, d, t) {{
       K.bgThemeParallax(t, {theme_js}, {i}, {bg_mode});
       K.drawProgressStrip(t, T.dur);
-      K.drawTopicPill({pill_js}, 540, 195, eob(seg(lt, 0.05, 0.35)));
+      K.drawTopicPill(pillTxt, 465, 294, eob(seg(lt, 0.04, 0.28)));
       {stage_expr_b}
     }} }});
     cue(st, 'whoosh', {{ gain: 0.45 }}); cue(st + hit, {sfx}, {{ gain: {sfx_gain} }}); }}"""
             beat_b_expr = re.sub(
                 r'lt\s*>\s*hit\s*\?\s*eob\(seg\(lt,\s*hit,\s*hit\s*\+\s*0\.\d+\)\)\s*:\s*eob\(seg\(lt,\s*0\.\d+,\s*0\.\d+\)\)',
-                'eob(seg(lt, 0.04, 0.30))',
+                'eob(seg(lt, 0.04, 0.28))',
                 stage_expr_b,
             )
             beat_b_expr = re.sub(
                 r'\(\s*lt\s*>\s*hit\s*\?\s*eob\(seg\(lt,\s*hit,\s*hit\s*\+\s*0\.\d+\)\)\s*:\s*eob\(seg\(lt,\s*0\.\d+,\s*0\.\d+\)\)\s*\)',
-                'eob(seg(lt, 0.04, 0.28))',
+                'eob(seg(lt, 0.04, 0.26))',
                 beat_b_expr,
             )
             return f"""
@@ -2080,67 +2463,76 @@ def generate_shots_js_from_plan(plan: Dict[str, Any]) -> Tuple[str, List[str], s
     const rawSplit = fw ? Wd(fw, {i}) - 0.08 : st + 2.0;
     const nextSt = ({i} + 1 < T.lines.length) ? cut({i} + 1) : T.dur;
     const splitAt = (rawSplit > st + 1.4 && rawSplit < nextSt - 1.0) ? rawSplit : (st + (nextSt - st) * 0.52);
+    const pillTxt = K.requireText(beatPill({i}), 'lines[{i}].visual.pill');
     add({{ id: '{shot_id}a', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: {json.dumps(note + ' (setup)')}, draw(lt, d, t) {{
       K.bgThemeParallax(t, {theme_js}, {i}, {bg_mode});
       K.drawProgressStrip(t, T.dur);
-      K.drawTopicPill({pill_js}, 540, 195, eob(seg(lt, 0.04, 0.32)));
+      K.drawTopicPill(pillTxt, 465, 294, eob(seg(lt, 0.04, 0.28)));
       {stage_expr_a}
     }} }});
-    add({{ id: '{shot_id}b', at: splitAt, cam: [{sub_cx}, 710], zoom: {sub_zoom}, note: {json.dumps(note + ' (beat B sub-cut)')}, draw(lt, d, t) {{
-      K.bgThemeParallax(t, {theme_js}, {i + 7}, {sub_bg_mode});
+    add({{ id: '{shot_id}b', at: splitAt, cam: [{sub_cx}, 700], zoom: {sub_zoom}, note: {json.dumps(note + ' (beat B sub-cut)')}, draw(lt, d, t) {{
+      K.bgThemeParallax(t, {theme_js}, {i + 3}, {sub_bg_mode});
       K.drawProgressStrip(t, T.dur);
-      K.drawTopicPill({pill_js}, 540, 195, eob(seg(lt, 0.02, 0.24)));
+      K.drawTopicPill(pillTxt, 465, 294, eob(seg(lt, 0.02, 0.22)));
       {beat_b_expr}
     }} }});
     cue(st, 'whoosh', {{ gain: 0.42 }}); cue(splitAt, 'pop', {{ gain: 0.5 }}); cue(splitAt + 0.14, {sfx}, {{ gain: {sfx_gain} }}); }}"""
 
-        # Safe vertical budget:
-        #   Progress bar: y = 96
-        #   Topic Pill:   y = 195
-        #   Hero scene:   y = 420..880 (center ~620-660)
-        #   Bottom card:  y = 1000..1160 (strictly ABOVE y=1230 caption zone!)
+        # Explicit 1080x1920 YouTube Shorts Safe-Zone Budget:
+        #   Top Exclusion:  y < 240px (clear)
+        #   Progress Strip: y = 240..248px, x = 85..845px (< 880)
+        #   Header Pill:    y = 240..340px (center y=294, x=465, maxW=760)
+        #   Visual Stage:   y = 360..1140px (hero y=590..610, card y=960..1005, x <= 850)
+        #   Caption Band:   y = 1180..1460px (captions ONLY)
+        #   Bottom UI Excl: y > 1520px (clear)
         if i == 0:
-            hero_call = _vector_draw_call(vector_name, is_hook=True)
+            hero_call = _vector_draw_call(beat_vec, is_hook=True)
             hook_callout = json.dumps(cd["hook_callout"])
-            hook_sub_js = json.dumps(cd.get("hook_sub", sp["pill"]))
+            hook_sub_js = json.dumps(cd["hook_sub"])
             block = f"""
   {{ const st = cut({i});
     const fw = {focus_js};
     const hit = fw ? Math.max(0.15, Wd(fw, {i}) - st) : 0.35;
-    add({{ id: '{shot_id}', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: 'Hook: bright frame-0 hero illustration + hook spotlight', draw(lt, d, t) {{
+    const pillTxt = K.requireText(beatPill({i}), 'lines[{i}].visual.pill');
+    const hookTitle = K.requireText(scriptTitle() || {hook_callout}, 'script.title');
+    const hookSub = K.requireText({hook_sub_js}, 'hook_sub');
+    add({{ id: '{shot_id}', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: 'Hook: bright t=0.05s hero vector + dynamic hook card', draw(lt, d, t) {{
       K.bgThemeParallax(t, {theme_js}, {i}, {bg_mode});
       K.drawProgressStrip(t, T.dur);
-      K.drawTopicPill({pill_js}, 540, 195, 0.88 + 0.12 * eob(seg(lt, 0, 0.24)));
+      K.drawTopicPill(pillTxt, 465, 294, 0.94 + 0.06 * eob(seg(lt, 0, 0.22)));
       {hero_call}
-      K.drawBigStat({hook_callout}, {hook_sub_js}, 540, 1050, 0.88 + 0.12 * eob(seg(lt, 0, 0.28)));
+      K.drawBigStat(hookTitle, hookSub, 465, 995, 0.94 + 0.06 * eob(seg(lt, 0, 0.24)));
     }} }});
     cue(st + hit, {sfx}, {{ gain: 0.6 }}); }}"""
 
         elif kind == "LOOP_OUTRO":
-            hero_call = _vector_draw_call(vector_name, is_hook=False)
+            hero_call = _vector_draw_call(beat_vec, is_hook=False)
             takeaway_js = json.dumps(cd["takeaway"])
             loop_js = json.dumps(cd["loop_label"])
             block = f"""
   {{ const st = cut({i});
     const fw = {focus_js};
     const hit = fw ? Math.max(0.15, Wd(fw, {i}) - st) : 0.3;
-    add({{ id: '{shot_id}', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: 'Outro: seamless topic loopback takeaway', draw(lt, d, t) {{
+    const pillTxt = K.requireText(beatPill({i}), 'lines[{i}].visual.pill');
+    const takeawayTxt = K.requireText(beatCard({i}, 'takeaway') || {takeaway_js}, 'lines[{i}].visual.card_data.takeaway');
+    const loopTxt = K.requireText(scriptTitle() || {loop_js}, 'script.title');
+    add({{ id: '{shot_id}', at: st, cam: [{cx}, {cy}], zoom: {zoom}, note: 'Outro: seamless payoff takeaway inside safe stage', draw(lt, d, t) {{
       K.bgThemeParallax(t, {theme_js}, {i}, {bg_mode});
       K.drawProgressStrip(t, T.dur);
-      K.drawTopicPill({pill_js}, 540, 195, eob(seg(lt, 0.04, 0.28)));
+      K.drawTopicPill(pillTxt, 465, 294, eob(seg(lt, 0.04, 0.26)));
       {hero_call}
-      K.drawBigStat({takeaway_js}, {loop_js}, 540, 1040, eob(seg(lt, 0.12, 0.38)));
+      K.drawBigStat(takeawayTxt, loopTxt, 465, 995, eob(seg(lt, 0.10, 0.34)));
     }} }});
     cue(st, 'whoosh', {{ gain: 0.45 }}); cue(st + hit, {sfx}, {{ gain: 0.62 }}); }}"""
 
         elif kind.startswith("MECH_"):
-            mech_call_a = _vector_draw_call(vector_name, is_hook=True)
-            mech_call = _vector_draw_call(vector_name, is_hook=False)
+            mech_call_a = _vector_draw_call(beat_vec, is_hook=True)
+            mech_call = _vector_draw_call(beat_vec, is_hook=False)
             ptr_js = json.dumps(cd["pointer_label"])
             block = _wrap_middle_or_subcut(
-                "Mechanism diagram + word-synced pointer tag",
+                "Literal diagram + word-synced pointer tag",
                 mech_call_a,
-                f"{mech_call}\n      K.drawPointerTag({ptr_js}, 540, 1060, 540, 820, lt > hit ? eob(seg(lt, hit, hit + 0.25)) : eob(seg(lt, 0.15, 0.42)));",
+                f"{mech_call}\n      K.drawPointerTag(K.requireText({ptr_js}, 'pointer_label'), 465, 1005, 465, 790, lt > hit ? eob(seg(lt, hit, hit + 0.24)) : eob(seg(lt, 0.12, 0.38)));",
                 sfx_gain=0.55,
             )
 
@@ -2149,79 +2541,57 @@ def generate_shots_js_from_plan(plan: Dict[str, Any]) -> Tuple[str, List[str], s
             ta = json.dumps(cd["title_a"])
             lb = json.dumps(cd["label_b"])
             tb = json.dumps(cd["title_b"])
-            hero_a = _vector_draw_call(vector_name, is_hook=True)
+            hero_a = _vector_draw_call(beat_vec, is_hook=True)
             block = _wrap_middle_or_subcut(
-                "Full-stage contrast split comparison",
-                f"{hero_a}\n      K.drawBigStat({ta}, {la}, 540, 1050, eob(seg(lt, 0.08, 0.34)));",
-                f"K.drawSplitComparison({la}, {ta}, {lb}, {tb}, 540, 680, lt > hit ? eob(seg(lt, hit, hit + 0.28)) : eob(seg(lt, 0.10, 0.38)));\n      K.drawImpactStamp('x', 320, 420, eob(seg(lt, 0.14, 0.38)) * 0.55);\n      K.drawImpactStamp('check', 760, 420, eob(seg(lt, 0.18, 0.42)) * 0.55);",
+                "Safe-zone contrast split comparison",
+                f"{hero_a}\n      K.drawBigStat(K.requireText({ta}, 'title_a'), K.requireText({la}, 'label_a'), 465, 995, eob(seg(lt, 0.08, 0.32)));",
+                f"K.drawSplitComparison(K.requireText({la}, 'label_a'), K.requireText({ta}, 'title_a'), K.requireText({lb}, 'label_b'), K.requireText({tb}, 'title_b'), 465, 700, lt > hit ? eob(seg(lt, hit, hit + 0.26)) : eob(seg(lt, 0.10, 0.36)));\n      K.drawImpactStamp('x', 270, 440, eob(seg(lt, 0.14, 0.36)) * 0.55);\n      K.drawImpactStamp('check', 660, 440, eob(seg(lt, 0.18, 0.40)) * 0.55);",
                 sfx_gain=0.6,
             )
 
         elif kind == "BIG_STAT_METRIC":
             val_js = json.dumps(cd["value"])
             lbl_js = json.dumps(cd["label"])
-            hero_a = _vector_draw_call(vector_name, is_hook=True)
+            hero_a = _vector_draw_call(beat_vec, is_hook=True)
             block = _wrap_middle_or_subcut(
                 "Hero quantitative stat stage",
                 hero_a,
-                f"K.drawBigStat({val_js}, {lbl_js}, 540, 680, lt > hit ? eob(seg(lt, hit, hit + 0.28)) : eob(seg(lt, 0.10, 0.38)));",
+                f"{hero_a}\n      K.drawBigStat(K.requireText(beatCard({i}, 'value') || {val_js}, 'value'), K.requireText(beatCard({i}, 'label') || {lbl_js}, 'label'), 465, 995, lt > hit ? eob(seg(lt, hit, hit + 0.26)) : eob(seg(lt, 0.10, 0.36)));",
                 sfx_gain=0.6,
-            )
-
-        elif kind == "WAVE_OSCILLATION":
-            wave_js = json.dumps(cd["wave_label"])
-            hero_a = _vector_draw_call(vector_name, is_hook=False)
-            block = _wrap_middle_or_subcut(
-                "Full-stage animated frequency wave",
-                hero_a,
-                f"K.drawWaveform(540, 680, 860, 420, lt, 3.6, {wave_js}, eob(seg(lt, 0.10, 0.38)));",
-                sfx_gain=0.6,
-            )
-
-        elif kind == "PIPELINE_FLOW":
-            stages_js = json.dumps(cd["stages"])
-            active_step = cd["active"]
-            mech_a = _vector_draw_call(vector_name, is_hook=True)
-            mech_call = _vector_draw_call(vector_name, is_hook=False)
-            block = _wrap_middle_or_subcut(
-                "Topic causal progression stage",
-                mech_a,
-                f"ctx.save(); ctx.translate(0, -80); ctx.scale(0.88, 0.88); ctx.translate(72, 0);\n      {mech_call}\n      ctx.restore();\n      K.drawPipelineNodes(540, 990, 740, {active_step}, {stages_js}, lt > hit ? eob(seg(lt, hit, hit + 0.25)) : eob(seg(lt, 0.12, 0.4)));",
-                sfx_gain=0.55,
             )
 
         elif kind == "METRIC_TELEMETRY":
             val_js = json.dumps(cd["value"])
             lbl_js = json.dumps(cd["label"])
             ratio = cd["ratio"]
-            hero_a = _vector_draw_call(vector_name, is_hook=True)
+            hero_a = _vector_draw_call(beat_vec, is_hook=True)
             block = _wrap_middle_or_subcut(
                 "Hero fact-backed radial gauge stage",
                 hero_a,
-                f"const prog = eio(seg(lt, 0.08, Math.max(0.4, d * 0.85))) * {ratio};\n      K.drawRadialGauge(540, 670, 220, prog, {lbl_js}, {val_js}, eob(seg(lt, 0.10, 0.38)));",
+                f"const prog = eio(seg(lt, 0.08, Math.max(0.4, d * 0.85))) * {ratio};\n      K.drawRadialGauge(465, 690, 210, prog, K.requireText(beatCard({i}, 'label') || {lbl_js}, 'label'), K.requireText(beatCard({i}, 'value') || {val_js}, 'value'), eob(seg(lt, 0.10, 0.36)));",
                 sfx_gain=0.55,
             )
 
         elif kind == "HAZARD_TWIST":
             stamp_js = json.dumps(cd["stamp"])
             banner_js = json.dumps(cd["banner"])
-            hero_a = _vector_draw_call(vector_name, is_hook=False)
+            hero_a = _vector_draw_call(beat_vec, is_hook=False)
             block = _wrap_middle_or_subcut(
                 "Word-synced impact stamp + bespoke hazard banner stage",
                 hero_a,
-                f"K.drawImpactStamp({stamp_js}, 540, 560, (lt > hit ? eob(seg(lt, hit, hit + 0.22)) : eob(seg(lt, 0.12, 0.36))) * 1.45);\n      K.drawHazardBanner({banner_js}, 540, 920, eob(seg(lt, 0.12, 0.4)));",
+                f"K.drawImpactStamp({stamp_js}, 465, 580, (lt > hit ? eob(seg(lt, hit, hit + 0.22)) : eob(seg(lt, 0.12, 0.34))) * 1.4);\n      K.drawHazardBanner(K.requireText(beatCard({i}, 'banner') || {banner_js}, 'banner'), 465, 940, eob(seg(lt, 0.12, 0.38)));",
                 sfx_gain=0.65,
             )
 
         elif kind.startswith("VECTOR_CALLOUT_"):
             ptr_js = json.dumps(cd["pointer_label"])
             sub_js = json.dumps(cd["sub_label"])
-            mech_a = _vector_draw_call(vector_name, is_hook=False)
-            mech_call = _vector_draw_call(vector_name, is_hook=True)
+            mech_a = _vector_draw_call(beat_vec, is_hook=False)
+            mech_call = _vector_draw_call(beat_vec, is_hook=True)
             block = _wrap_middle_or_subcut(
                 "Annotated vector detail callout",
                 mech_a,
-                f"{mech_call}\n      K.drawBigStat({ptr_js}, {sub_js}, 540, 1050, lt > hit ? eob(seg(lt, hit, hit + 0.25)) : eob(seg(lt, 0.12, 0.42)));",
+                f"{mech_call}\n      K.drawBigStat(K.requireText({ptr_js}, 'pointer_label'), K.requireText({sub_js}, 'sub_label'), 465, 995, lt > hit ? eob(seg(lt, hit, hit + 0.24)) : eob(seg(lt, 0.12, 0.38)));",
                 sfx_gain=0.55,
             )
 
@@ -2229,22 +2599,39 @@ def generate_shots_js_from_plan(plan: Dict[str, Any]) -> Tuple[str, List[str], s
             left_js = json.dumps(cd["left"])
             right_js = json.dumps(cd["right"])
             ratio = cd["ratio"]
-            mech_a = _vector_draw_call(vector_name, is_hook=True)
-            mech_call = _vector_draw_call(vector_name, is_hook=False)
+            mech_a = _vector_draw_call(beat_vec, is_hook=True)
+            mech_call = _vector_draw_call(beat_vec, is_hook=False)
             block = _wrap_middle_or_subcut(
                 "Dynamic comparison bar + subject scene",
                 mech_a,
-                f"{mech_call}\n      K.drawComparisonBar(540, 1040, 820, 74, {ratio}, {left_js}, {right_js}, eob(seg(lt, 0.12, 0.4)));",
+                f"{mech_call}\n      K.drawComparisonBar(465, 1005, 740, 70, {ratio}, K.requireText({left_js}, 'left'), K.requireText({right_js}, 'right'), eob(seg(lt, 0.12, 0.38)));",
                 sfx_gain=0.6,
             )
 
         shot_blocks.append(block)
 
     shots_body = "\n".join(shot_blocks)
-    code = f"""// Auto-generated Per-Video 2D Motion Graphics Shots (Zero Boilerplate)
+    code = f"""// Auto-generated Literal-Diagram Shots (Strict script.json Binding + Shorts Safe Zones)
 import {{ ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd }} from './core/lib.js';
 import {{ L, Le, Wd, T }} from './core/timing.js';
 import * as K from './core/kit2d.js';
+
+function scriptLines() {{
+  return (typeof window !== 'undefined' && window.OP && window.OP.script && Array.isArray(window.OP.script.lines))
+    ? window.OP.script.lines : [];
+}}
+function scriptTitle() {{
+  return (typeof window !== 'undefined' && window.OP && window.OP.script && window.OP.script.title)
+    ? String(window.OP.script.title).replace(/#shorts/gi, '').trim() : '';
+}}
+function beatPill(idx) {{
+  const ln = scriptLines()[idx];
+  return ln && ln.visual && ln.visual.pill ? ln.visual.pill : '';
+}}
+function beatCard(idx, key) {{
+  const ln = scriptLines()[idx];
+  return (ln && ln.visual && ln.visual.card_data && ln.visual.card_data[key]) ? ln.visual.card_data[key] : '';
+}}
 
 export function buildShots() {{
   const S = [], CUES = [];
@@ -2591,14 +2978,15 @@ setCtx(cv.getContext('2d'));
 const OP = (window.OP = {{ ready: false }});
 
 function draw(t) {{
+  if (globalThis.__OP_COLLECT_TELEMETRY) globalThis.__OP_TELEMETRY = {{ textBoxes: [], captionBoxes: [], cardBoxes: [] }};
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '{bg_color}'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = end - sh.at, lt = t - sh.at;
-  const punch = 1 + 0.11 * (1 - eo(clamp(lt / 0.28)));
-  const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
-  const [cx, cy] = sh.cam || [540, 740];
+  const punch = 1 + 0.06 * (1 - eo(clamp(lt / 0.22)));
+  const drift = 1 + (sh.zoom ?? 0.05) * eio(clamp(lt / d));
+  const [cx, cy] = sh.cam || [465, 720];
   ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
   sh.draw(lt, d, t);
   ctx.restore();
@@ -2612,10 +3000,11 @@ function draw(t) {{
     await document.fonts.load('900 100px Inter');
     const script = await (await fetch('script.json', {{ cache: 'no-store' }})).json();
     await loadTiming();
+    OP.script = script;
     buildCaptions(script);
     const {{ shots, cues }} = buildShots();
     shots.sort((a, b) => a.at - b.at);
-    OP._shots = shots; OP.script = script;
+    OP._shots = shots;
     OP.duration = () => T.dur;
     OP.draw = draw;
     OP.frame = (t, q = 0.92) => {{ draw(t); return cv.toDataURL('image/jpeg', q); }};
@@ -2666,7 +3055,7 @@ body.capture canvas {{ height: auto; width: auto; }}
         "title": title,
         "topic": topic,
         "theme": theme_name,
-        "style": "2d-motion",
+        "style": "literal-diagram",
         "palette_id": palette["id"],
         "focal_vector": focal_vector,
         "has_subcuts": any(sp.get("has_subcut") for sp in plan.get("shots", [])),

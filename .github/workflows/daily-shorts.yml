@@ -4,28 +4,31 @@ run-name: "${{ inputs.slot != '' && inputs.slot != 'auto' && format('Manual: {0}
 
 'on':
   schedule:
-    # 3 Daily Runs in Pakistan Time (PKT, UTC+5)
-    # Optimized to stay within Zapier Free Plan (90 tasks/month out of 100 limit):
-    # Slot 1: 12:10 PM PKT (07:10 UTC) - Space, Cosmic & Flag Curiosities
-    - cron: '10 7 * * *'
-    # Slot 2: 06:10 PM PKT (13:10 UTC) - Mind-Blowing Science & Physics
-    - cron: '10 13 * * *'
-    # Slot 3: 10:10 PM PKT (17:10 UTC) - Survival Scenarios & Dark History
-    - cron: '10 17 * * *'
+    # 1x Daily at optimal US/Global Shorts discovery time: 15:00 UTC (10:00 AM EST / 8:00 PM PKT)
+    # Day-of-week auto-router enforces 60/25/15 split:
+    #   Mon/Wed/Fri/Sat (~60%): Slot 1 - Human Body Mechanics & Everyday Myths
+    #   Tue/Thu         (~25%): Slot 2 - Counterintuitive Survival Physics
+    #   Sun             (~15%): Slot 3 - Everyday Sensory & Physics Paradoxes
+    - cron: '0 15 * * *'
 
   # Allows triggering manually anytime from GitHub Actions tab
   workflow_dispatch:
     inputs:
       slot:
-        description: 'Select Slot / Genre to Run'
+        description: 'Select Slot / Niche to Run (auto uses 60/25/15 day-of-week router)'
         required: false
         default: 'auto'
         type: choice
         options:
           - 'auto'
-          - '1 - Space & Cosmic (12:10 PM)'
-          - '2 - Mind-Blowing Science (6:10 PM)'
-          - '3 - Survival & History (10:10 PM)'
+          - '1 - Human Body Mechanics & Myths (Mon/Wed/Fri/Sat)'
+          - '2 - Counterintuitive Survival Physics (Tue/Thu)'
+          - '3 - Everyday Sensory & Physics Paradoxes (Sun)'
+      force:
+        description: 'Bypass 20-hour publication cooldown guard'
+        required: false
+        default: false
+        type: boolean
 
   # Run diagnostic audit suite on code changes to prevent pipeline regressions
   push:
@@ -129,20 +132,32 @@ jobs:
           python -c "from faster_whisper import WhisperModel; WhisperModel('small.en', device='cpu', compute_type='int8')"
 
       - name: Run Autonomous Short Generator & Publisher
+        id: generate
         env:
           INPUT_SLOT: ${{ inputs.slot }}
+          INPUT_FORCE: ${{ inputs.force }}
           GITHUB_SCHEDULE: ${{ github.event.schedule }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           CHROME: /usr/bin/google-chrome
           SOFTWARE_GL: "1"
           PYTHONPATH: "."
-          FPS: "24"
-          QS: "&res=0.55&aa=1&shadow=512"
+          FPS: "30"
+          QS: "&res=0.85&aa=1&shadow=1024"
           REQUIRE_WHISPER: "1"
-          VOICE_SPEED: "0.91"
+          VOICE_SPEED: "1.10"
+          SCRIPT_LEAD: "0.04"
+          SCRIPT_GAP: "0.06"
+          SCRIPT_OUTRO: "0.12"
           PYTHONUNBUFFERED: "1"
         run: |
-          python cloud/cloud_runner.py --slot "${INPUT_SLOT:-auto}"
+          FORCE_FLAG=""
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python cloud/cloud_runner.py --slot "${INPUT_SLOT:-auto}" ${FORCE_FLAG}
 
       - name: Upload Video Artifact (Backup)
         uses: actions/upload-artifact@v7
@@ -159,6 +174,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Create GitHub Release for Zapier YouTube Upload
+        if: success() && steps.generate.outputs.publish_status == 'RELEASE_READY_ZAPIER'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -172,15 +188,16 @@ jobs:
               TITLE=$(tail -n 1 _published.md | awk -F '|' '{print $5}' | sed 's/^[ \t]*//;s/[ \t]*$//')
             fi
             if [ -z "$TITLE" ] || [[ "$TITLE" == *"Manual/Pending"* ]] || [[ "$TITLE" == *"Zapier Release"* ]] || [[ "$TITLE" == *"Upload Error"* ]]; then
-              TITLE="$(basename "$VIDEO_FILE" .mp4 | tr '-' ' ') #shorts"
+              TITLE="$(basename "$VIDEO_FILE" .mp4 | tr '-' ' ')"
             fi
 
             ASSET_URL="https://github.com/${{ github.repository }}/releases/download/${TAG_NAME}/$(basename "$VIDEO_FILE")"
             echo "Direct GitHub CDN Media Stream: $ASSET_URL"
 
-            NOTES="$ASSET_URL"
-            if [ "${RELEASE_SEO_NOTES:-0}" = "1" ] && [ -n "$META_FILE" ] && [ -f "$META_FILE" ]; then
-              NOTES=$(python -c 'import json, sys; d=json.load(open(sys.argv[1], encoding="utf-8")); print(d.get("description", "") + "\n\nTags: " + ", ".join(d.get("tags", [])) + "\nVideo: " + sys.argv[2])' "$META_FILE" "$ASSET_URL")
+            if [ -n "$META_FILE" ] && [ -f "$META_FILE" ]; then
+              NOTES=$(python cloud/upload_youtube.py --metadata "$META_FILE" --format-release-notes "$ASSET_URL")
+            else
+              NOTES=$(printf "TITLE: %s\nDESCRIPTION: \nHASHTAGS: \nPINNED_COMMENT: \nVIDEO_URL: %s\n" "$TITLE" "$ASSET_URL")
             fi
 
             RELEASE_FILES=("$VIDEO_FILE")
@@ -191,7 +208,7 @@ jobs:
             gh release create "$TAG_NAME" "${RELEASE_FILES[@]}" \
               --title "$TITLE" \
               --notes "$NOTES"
-            echo "Release created successfully for Zapier!"
+            echo "Release created successfully for Zapier fallback!"
           else
             echo "No rendered MP4 found to release."
           fi

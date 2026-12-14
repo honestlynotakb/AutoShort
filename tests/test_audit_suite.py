@@ -115,7 +115,8 @@ class TestPipelineAuditSuite(unittest.TestCase):
                     self.assertIn('topic', fb)
                     self.assertEqual(fb.get('style'), '2d-motion')
                     self.assertIn('title', fb)
-                    self.assertTrue(fb['title'].endswith('#shorts'))
+                    self.assertLessEqual(len(fb['title']), 52)
+                    self.assertNotIn('#shorts', fb['title'].lower())
                     self.assertIn('lines', fb)
                     self.assertGreaterEqual(len(fb['lines']), 4)
 
@@ -194,7 +195,8 @@ class TestPipelineAuditSuite(unittest.TestCase):
         self.assertEqual(perms.get('actions'), 'write')
 
         schedules = doc['on'].get('schedule', [])
-        self.assertEqual(len(schedules), 3)
+        self.assertEqual(len(schedules), 1)
+        self.assertEqual(schedules[0].get('cron'), '0 15 * * *')
 
         jobs = doc['jobs']
         self.assertIn('test-pipeline-audit', jobs)
@@ -213,23 +215,25 @@ class TestPipelineAuditSuite(unittest.TestCase):
     # Tier 2: Slot Routing & Deterministic Deduplication
     # =========================================================================
     def test_tier2_slot_auto_detection_boundaries(self):
-        """Test UTC hour slot router across all operational windows."""
-        test_cases = [
-            (6, "1"),   # Close to Slot 1 (07:10 UTC)
-            (7, "1"),   # Exactly Slot 1
-            (10, "1"),  # Closer to Slot 1 than Slot 2
-            (13, "2"),  # Exactly Slot 2 (13:10 UTC)
-            (14, "2"),  # Closer to Slot 2 than Slot 3
-            (17, "3"),  # Exactly Slot 3 (17:10 UTC)
-            (18, "3"),  # Late evening, closest to Slot 3
+        """Test day-of-week auto-slot router maps Mon-Sun to the exact 60 / 25 / 15 split."""
+        from unittest.mock import patch
+        # 2026-12-14 is a Monday (weekday=0)
+        day_expectations = [
+            (14, "1"),  # Mon -> Slot 1 (Human Body)
+            (15, "2"),  # Tue -> Slot 2 (Survival Physics)
+            (16, "1"),  # Wed -> Slot 1 (Human Body)
+            (17, "2"),  # Thu -> Slot 2 (Survival Physics)
+            (18, "1"),  # Fri -> Slot 1 (Human Body)
+            (19, "1"),  # Sat -> Slot 1 (Human Body)
+            (20, "3"),  # Sun -> Slot 3 (Sensory & Physics Paradoxes)
         ]
-        for hour, expected_slot in test_cases:
-            from unittest.mock import patch
-            mock_time = datetime(2026, 11, 11, hour, 15, 0, tzinfo=timezone.utc)
-            with patch('cloud.cloud_runner.datetime') as mock_dt:
-                mock_dt.now.return_value = mock_time
-                detected = detect_current_slot(self.slots_cfg)
-                self.assertEqual(detected, expected_slot)
+        for day, expected_slot in day_expectations:
+            with self.subTest(day=day, expected_slot=expected_slot):
+                mock_time = datetime(2026, 12, day, 15, 0, 0, tzinfo=timezone.utc)
+                with patch('cloud.cloud_runner.datetime') as mock_dt:
+                    mock_dt.now.return_value = mock_time
+                    detected = detect_current_slot(self.slots_cfg)
+                    self.assertEqual(detected, expected_slot)
 
     def test_tier2_published_history_deduplication(self):
         """Test published history parser indexes lowercased topics without mutating live state."""
@@ -248,9 +252,9 @@ class TestPipelineAuditSuite(unittest.TestCase):
     def test_tier2_slot_choice_resolution(self):
         """Verify robust resolution of workflow_dispatch dropdown choice strings."""
         test_inputs = [
-            ("1 - Space & Cosmic (12:10 PM)", "1"),
-            ("2 - Mind-Blowing Science (6:10 PM)", "2"),
-            ("3 - Survival & History (10:10 PM)", "3"),
+            ("1 - Human Body Mechanics & Myths (Mon/Wed/Fri/Sat)", "1"),
+            ("2 - Counterintuitive Survival Physics (Tue/Thu)", "2"),
+            ("3 - Everyday Sensory & Physics Paradoxes (Sun)", "3"),
             ("1", "1"),
             ("2", "2"),
             ("3", "3"),
@@ -261,24 +265,25 @@ class TestPipelineAuditSuite(unittest.TestCase):
                 self.assertEqual(res, expected)
 
     def test_tier2_schedule_cron_routing_ignores_runner_delay(self):
-        """Verify GITHUB_SCHEDULE routes delayed crons to intended slot and uses 24h wrap-around."""
+        """Verify 0 15 * * * cron & delayed runner times still route by UTC day-of-week."""
         from unittest.mock import patch
-        delayed_time = datetime(2026, 11, 20, 16, 15, 0, tzinfo=timezone.utc)
+        # Tuesday 2026-12-15 even when delayed to 16:45 UTC -> still Slot 2
+        delayed_tue = datetime(2026, 12, 15, 16, 45, 0, tzinfo=timezone.utc)
         with patch('cloud.cloud_runner.datetime') as mock_dt:
-            mock_dt.now.return_value = delayed_time
-            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="10 7 * * *"), "1")
-            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="10 13 * * *"), "2")
-            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="10 17 * * *"), "3")
+            mock_dt.now.return_value = delayed_tue
+            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="0 15 * * *"), "2")
+            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron=""), "2")
 
-        # Verify circular 24h wrap-around when no cron is specified
-        late_night = datetime(2026, 11, 20, 23, 15, 0, tzinfo=timezone.utc)
+        # Sunday 2026-12-20 late night -> Slot 3
+        sunday_night = datetime(2026, 12, 20, 23, 15, 0, tzinfo=timezone.utc)
         with patch('cloud.cloud_runner.datetime') as mock_dt:
-            mock_dt.now.return_value = late_night
-            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron=""), "3")
+            mock_dt.now.return_value = sunday_night
+            self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron="0 15 * * *"), "3")
 
-        early_morning = datetime(2026, 11, 20, 2, 15, 0, tzinfo=timezone.utc)
+        # Monday 2026-12-14 early morning -> Slot 1
+        monday_early = datetime(2026, 12, 14, 2, 15, 0, tzinfo=timezone.utc)
         with patch('cloud.cloud_runner.datetime') as mock_dt:
-            mock_dt.now.return_value = early_morning
+            mock_dt.now.return_value = monday_early
             self.assertEqual(detect_current_slot(self.slots_cfg, schedule_cron=""), "1")
 
     def test_tier1_write_step_summary_generates_markdown(self):
@@ -318,11 +323,47 @@ class TestPipelineAuditSuite(unittest.TestCase):
                 "content": {
                     "parts": [{
                         "text": json.dumps({
-                            "topic": "Fresh AI Topic",
+                            "topic": "Why cold water makes fingertips wrinkle",
+                            "concept_key": "bath_finger_wrinkles",
+                            "core_claim": "Nerve-driven blood vessel shrinking pulls skin into rain treads.",
                             "style": "2d-motion",
-                            "title": "Fresh AI Title #shorts",
-                            "sources": ["Test Source"],
-                            "lines": [{"text": "Hook question?", "caps": "Hook *question?"}]
+                            "title": "Why Your Fingers Wrinkle Underwater",
+                            "ending_type": "payoff_punchline",
+                            "description": "Your skin does not swell like a sponge in the bath. Autonomic nerves shrink vessels to form wet grip treads. #humanbody #anatomy #sciencefacts",
+                            "pinned_comment": "Be honest—did you think your fingers just soaked up bathwater?",
+                            "sources": ["Royal Society Biology Letters"],
+                            "beats": [
+                                {
+                                    "narration": "Your fingers never wrinkle in the bath because skin absorbs water like a sponge.",
+                                    "visual_action": "Cross section of dry fingertip shrinking",
+                                    "pill_label": "SPONGE MYTH BUSTED",
+                                    "scene_type": "HOOK_MECHANISM"
+                                },
+                                {
+                                    "narration": "Instead, your nervous system commands tiny blood vessels beneath each pad to shrink inward.",
+                                    "visual_action": "Nerves constricting capillaries under ridges",
+                                    "pill_label": "NERVE VESSEL SHRINK",
+                                    "scene_type": "HERO_MECHANISM"
+                                },
+                                {
+                                    "narration": "People with severed finger nerves keep completely smooth skin no matter how long they soak.",
+                                    "visual_action": "Smooth finger comparison chart",
+                                    "pill_label": "SEVERED NERVE PROOF",
+                                    "scene_type": "COMPARE_SPLIT"
+                                },
+                                {
+                                    "narration": "Those folded ridges channel moisture sideways exactly like rubber tire treads gripping wet pavement.",
+                                    "visual_action": "Water channels draining off finger grooves",
+                                    "pill_label": "RAIN TIRE TREADS",
+                                    "scene_type": "FACT_GAUGE"
+                                },
+                                {
+                                    "narration": "So your hands shift into wet-grip mode before you ever drop a slippery cup.",
+                                    "visual_action": "Hand catching wet glass cleanly",
+                                    "pill_label": "AUTOMATIC WET GRIP",
+                                    "scene_type": "LOOP_OUTRO"
+                                }
+                            ]
                         })
                     }]
                 }
@@ -336,8 +377,9 @@ class TestPipelineAuditSuite(unittest.TestCase):
             return cm
 
         with patch('urllib.request.urlopen', side_effect=fake_urlopen):
-            res = generate_with_gemini("fake-key", set(), self.slots_cfg["3"])
-            self.assertEqual(res["topic"], "Fresh AI Topic")
+            res = generate_with_gemini("fake-key", set(), self.slots_cfg["1"])
+            self.assertEqual(res["topic"], "Why cold water makes fingertips wrinkle")
+            self.assertEqual(res["ending_type"], "payoff_punchline")
             self.assertTrue(called_urls)
             self.assertNotIn("gemini-1.5-flash", called_urls[0])
             self.assertNotIn("gemini-2.0-flash", called_urls[0])
@@ -363,12 +405,27 @@ class TestPipelineAuditSuite(unittest.TestCase):
 
         sm_hist = StateManager(state_dir=sim_state_dir, published_file=sim_pub)
         tg = TopicGuard(state_mgr=sm_hist)
-        for idx, fb in enumerate(self.slots_cfg["3"]["fallbacks"][15:], start=15):
-            with self.subTest(phase="slot3_replenished", idx=idx, topic=fb["topic"]):
-                is_u, reason, _ = tg.evaluate_topic_uniqueness(fb["topic"], fb["title"])
-                self.assertTrue(is_u, f"New Slot 3[{idx}] failed TopicGuard: {reason}")
-                reserved, _ = tg.reserve_if_unique(fb["topic"], fb["title"], "3", f"curr-3-{idx}")
-                self.assertTrue(reserved)
+        for sid, info in self.slots_cfg.items():
+            for idx, fb in enumerate(info.get("fallbacks", [])):
+                with self.subTest(phase="curriculum_full_history", slot=sid, idx=idx, topic=fb["topic"]):
+                    is_u, reason, _ = tg.evaluate_topic_uniqueness(
+                        fb["topic"],
+                        fb["title"],
+                        concept_key=fb.get("concept_key", ""),
+                        core_phenomenon=fb.get("core_phenomenon", ""),
+                        require_concept_metadata=True,
+                    )
+                    self.assertTrue(is_u, f"Slot {sid}[{idx}] failed TopicGuard: {reason}")
+                    reserved, res_msg = tg.reserve_if_unique(
+                        fb["topic"],
+                        fb["title"],
+                        sid,
+                        f"curr-{sid}-{idx}",
+                        concept_key=fb.get("concept_key", ""),
+                        core_phenomenon=fb.get("core_phenomenon", ""),
+                        require_concept_metadata=True,
+                    )
+                    self.assertTrue(reserved, f"Slot {sid}[{idx}] reservation failed: {res_msg}")
 
     # =========================================================================
     # Tier 3: AI Intelligence Fallback & Audio Pre-flight
@@ -471,14 +528,14 @@ class TestPipelineAuditSuite(unittest.TestCase):
             shutil.rmtree(temp_dir, ignore_errors=True)
 
     def test_tier4_render_performance_invariants(self):
-        """Assert workflow enforces 24 FPS and SwiftShader downsampling parameters."""
+        """Assert workflow enforces 30 FPS and high-res QS parameters."""
         workflow_path = ROOT / '.github' / 'workflows' / 'daily-shorts.yml'
         doc = yaml.safe_load(workflow_path.read_text(encoding='utf-8'))
         steps = doc['jobs']['make-and-publish-short']['steps']
         gen_step = next(s for s in steps if s.get('name') == 'Run Autonomous Short Generator & Publisher')
         step_env = gen_step.get('env', {})
-        self.assertEqual(step_env.get('FPS'), '24')
-        self.assertIn('res=0.55', step_env.get('QS', ''))
+        self.assertEqual(step_env.get('FPS'), '30')
+        self.assertIn('res=0.85', step_env.get('QS', ''))
         self.assertIn('PYTHONPATH', step_env)
 
     # =========================================================================
@@ -594,18 +651,188 @@ class TestPipelineAuditSuite(unittest.TestCase):
     def test_gate1_reservation_lifecycle(self):
         """Gate 1: Reserving topic locks it against concurrent runs; releasing frees it."""
         guard = TopicGuard(state_mgr=self.state_mgr)
-        topic = "The physics of lightning Lichtenberg figures"
-        reserved, _ = guard.reserve_if_unique(topic, "Lightning Scars #shorts", slot_id="1", run_id="run-A")
+        topic = "Why yawning cools down an overworked human brain"
+        reserved, _ = guard.reserve_if_unique(
+            topic,
+            "Why Yawning Cools Your Brain #shorts",
+            slot_id="1",
+            run_id="run-A",
+            concept_key="yawning_brain_cooling",
+            core_phenomenon="Deep jaw stretch chills sinus and carotid blood.",
+            require_concept_metadata=True,
+        )
         self.assertTrue(reserved)
 
         # Immediate second reservation by run-B must fail
-        reserved_b, _ = guard.reserve_if_unique(topic, "Lightning Scars #shorts", slot_id="1", run_id="run-B")
+        reserved_b, _ = guard.reserve_if_unique(
+            topic,
+            "Why Yawning Cools Your Brain #shorts",
+            slot_id="1",
+            run_id="run-B",
+            concept_key="yawning_brain_cooling",
+            core_phenomenon="Deep jaw stretch chills sinus and carotid blood.",
+            require_concept_metadata=True,
+        )
         self.assertFalse(reserved_b)
 
         # Release topic
         self.state_mgr.release_topic(topic)
-        reserved_c, _ = guard.reserve_if_unique(topic, "Lightning Scars #shorts", slot_id="1", run_id="run-C")
+        reserved_c, _ = guard.reserve_if_unique(
+            topic,
+            "Why Yawning Cools Your Brain #shorts",
+            slot_id="1",
+            run_id="run-C",
+            concept_key="yawning_brain_cooling",
+            core_phenomenon="Deep jaw stretch chills sinus and carotid blood.",
+            require_concept_metadata=True,
+        )
         self.assertTrue(reserved_c)
+
+    def test_gate1_blacklisted_concept_rejection(self):
+        """Phase 1 Gate 1: Rejects any topic matching 90_day_concept_blacklist (e.g. quicksand)."""
+        guard = TopicGuard(state_mgr=self.state_mgr)
+        is_u, reason, match = guard.evaluate_topic_uniqueness(
+            candidate_topic="Why Quicksand Never Sucks You Under",
+            candidate_title="Why Quicksand Never Sucks You Under #shorts",
+            concept_key="quicksand_density_buoyancy",
+            core_phenomenon="Human bodies float halfway in dense wet sand.",
+            require_concept_metadata=True,
+        )
+        self.assertFalse(is_u)
+        self.assertIsNotNone(match)
+        self.assertTrue(match.get("blacklisted"))
+        self.assertIn("quicksand", reason.lower())
+
+    def test_gate1_full_history_semantic_rephrasing_and_threshold_rejection(self):
+        """Phase 1 Gate 1: Rejects semantic rephrasings (>0.35 similarity) even beyond the 45th historical entry."""
+        guard = TopicGuard(state_mgr=self.state_mgr)
+        # Seed target topic as entry #0, followed by 50 unrelated historical topics
+        self.state_mgr.confirm_topic_published(
+            topic="Why your fingertips prune into wrinkles after a long bath",
+            title="Why Your Fingers Wrinkle Underwater #shorts",
+            youtube_url="https://youtube.com/shorts/demo0",
+            slot_id="1",
+            run_id="hist-0",
+            concept_key="finger_wrinkles",
+            core_phenomenon="Nerve-driven vasoconstriction channels bath water away.",
+        )
+        for i in range(1, 55):
+            self.state_mgr.confirm_topic_published(
+                topic=f"Unrelated archived curiosity item number {i}",
+                title=f"Archived Topic {i} #shorts",
+                youtube_url=f"https://youtube.com/shorts/demo{i}",
+                slot_id="1",
+                run_id=f"hist-{i}",
+                concept_key=f"archive_item_{i}",
+                core_phenomenon=f"Distinct unrelated mechanism {i}.",
+            )
+
+        # Rephrased title/concept sharing finger + wrinkle (>0.35 Jaccard / concept_key) must still be caught
+        is_u, reason, _ = guard.evaluate_topic_uniqueness(
+            candidate_topic="How bathtub water makes wrinkled fingers grip objects better",
+            candidate_title="Why Fingers Wrinkle In Bathtubs #shorts",
+            concept_key="wrinkled_fingers_grip",
+            core_phenomenon="Autonomic blood vessel constriction pulls fingertip ridges.",
+            require_concept_metadata=True,
+        )
+        self.assertFalse(is_u)
+        self.assertIn("0.35", reason)
+
+    def test_gate1_requires_concept_metadata_and_handles_legacy_schema(self):
+        """Phase 1 Gate 1: Enforces concept_key/core_phenomenon and works seamlessly with legacy schema."""
+        # Legacy topic_registry entry without concept_key or core_phenomenon
+        self.state_mgr.topics["topics"]["legacy metal spoon"] = {
+            "topic": "Why a metal spoon feels colder than wood",
+            "title": "Why Metal Feels Freezing #shorts",
+            "status": "published",
+        }
+        guard = TopicGuard(state_mgr=self.state_mgr)
+        # Missing concept_key rejected under strict mode
+        ok_missing, reason_missing, _ = guard.evaluate_topic_uniqueness(
+            candidate_topic="Completely novel topic about ear canals",
+            candidate_title="Novel Ear Canal Title #shorts",
+            concept_key="",
+            core_phenomenon="Swallowing opens eustachian valve.",
+            require_concept_metadata=True,
+        )
+        self.assertFalse(ok_missing)
+        self.assertIn("concept_key", reason_missing)
+
+        # Rephrasing of legacy entry still caught via title/token Jaccard > 0.35
+        ok_dup, _, _ = guard.evaluate_topic_uniqueness(
+            candidate_topic="Why room temperature metal spoons feel freezing cold",
+            candidate_title="Why Metal Feels Freezing Cold #shorts",
+            concept_key="metal_spoon_cold",
+            core_phenomenon="Metal conducts fingertip heat rapidly.",
+            require_concept_metadata=True,
+        )
+        self.assertFalse(ok_dup)
+
+    def test_cooldown_guard_blocks_within_20h_and_allows_force(self):
+        """Phase 1 Cooldown: Blocks duplicate publication within 20h unless --force or >=20h elapsed."""
+        from datetime import timedelta
+        now = datetime(2026, 12, 14, 15, 0, 0, tzinfo=timezone.utc)
+        self.state_mgr.record_publication(
+            run_id="slot1-recent",
+            topic="Why your fingers wrinkle underwater",
+            title="Why Your Fingers Wrinkle Underwater #shorts",
+            video_hash="abc123",
+            youtube_id="yt123",
+            short_url="https://youtube.com/shorts/yt123",
+            slot_id="1",
+        )
+        # Override published_at to 5 hours ago
+        self.state_mgr.publications["records"]["slot1-recent"]["published_at"] = (now - timedelta(hours=5)).isoformat()
+        self.state_mgr.save_publications()
+
+        ok_5h, msg_5h, _ = self.state_mgr.check_publication_cooldown(cooldown_hours=20.0, now_utc=now)
+        self.assertFalse(ok_5h)
+        self.assertIn("--force", msg_5h)
+
+        # Override published_at to 21 hours ago -> cooldown clear
+        self.state_mgr.publications["records"]["slot1-recent"]["published_at"] = (now - timedelta(hours=21)).isoformat()
+        self.state_mgr.save_publications()
+        ok_21h, _, _ = self.state_mgr.check_publication_cooldown(cooldown_hours=20.0, now_utc=now)
+        self.assertTrue(ok_21h)
+
+        # Verify cloud_runner.main() exits cleanly on cooldown without --force
+        import io
+        from contextlib import redirect_stdout
+        from unittest.mock import patch
+        import cloud.cloud_runner as cr
+
+        self.state_mgr.publications["records"]["slot1-recent"]["published_at"] = datetime.now(timezone.utc).isoformat()
+        self.state_mgr.save_publications()
+        buf = io.StringIO()
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "cloud_runner.py",
+                "--slot", "auto",
+                "--state-dir", str(self.test_dir),
+                "--published-file", str(self.test_dir / "_published.md"),
+            ],
+        ), redirect_stdout(buf):
+            cr.main()
+        self.assertIn("[Cooldown Guard]", buf.getvalue())
+
+        # Verify --force bypasses the 20h cooldown check in cloud_runner.main()
+        buf_force = io.StringIO()
+        with patch.object(
+            sys,
+            "argv",
+            [
+                "cloud_runner.py",
+                "--slot", "auto",
+                "--force",
+                "--state-dir", str(self.test_dir),
+                "--published-file", str(self.test_dir / "_published.md"),
+            ],
+        ), patch("cloud.cloud_runner.pick_topic_for_slot", side_effect=RuntimeError("Reached topic stage")) as mock_pick, redirect_stdout(buf_force):
+            with self.assertRaisesRegex(RuntimeError, "Reached topic stage"):
+                cr.main()
+            self.assertTrue(mock_pick.called)
 
     # =========================================================================
     # Tier 7: Gate 2 Script Narration Originality Tests
@@ -759,13 +986,34 @@ class TestPipelineAuditSuite(unittest.TestCase):
         _, seq_space, _ = generate_shots_js("Space", "Space", lines, "COSMIC_SPACE", THEMES["COSMIC_SPACE"]["palettes"][0])
         self.assertIn("BIG_STAT_METRIC", seq_space)
 
-        # Atomic Physics should generate WAVE_OSCILLATION
+        # Atomic Physics uses concrete diagram primitives (WAVE_OSCILLATION and PIPELINE_FLOW retired)
         _, seq_phys, _ = generate_shots_js("Physics", "Physics", lines, "ATOMIC_PHYSICS", THEMES["ATOMIC_PHYSICS"]["palettes"][0])
-        self.assertIn("WAVE_OSCILLATION", seq_phys)
+        self.assertNotIn("WAVE_OSCILLATION", seq_phys)
+        self.assertNotIn("PIPELINE_FLOW", seq_phys)
+        self.assertIn("COMPARE_SPLIT", seq_phys)
 
-        # Historic Documentary should generate PIPELINE_FLOW
+        # Historic Documentary maps cleanly to literal-diagram HERO_MECHANISM without PIPELINE_FLOW
         _, seq_hist, _ = generate_shots_js("History", "History", lines, "HISTORIC_DOCUMENTARY", THEMES["HISTORIC_DOCUMENTARY"]["palettes"][0])
-        self.assertIn("PIPELINE_FLOW", seq_hist)
+        self.assertNotIn("PIPELINE_FLOW", seq_hist)
+        self.assertTrue(any(s.startswith("MECH_") or s == "COMPARE_SPLIT" or s == "BIG_STAT_METRIC" for s in seq_hist))
+
+    def _assert_js_syntax_batch(self, file_paths: list, context: str = "") -> None:
+        """Validates ESM syntax across many .js files inside a single Node.js process."""
+        if not file_paths or not shutil.which("node"):
+            return
+        payload = json.dumps([str(p) for p in file_paths])
+        script = (
+            "import fs from 'node:fs'; import vm from 'node:vm'; "
+            "const files = JSON.parse(fs.readFileSync(0, 'utf8')); "
+            "for (const f of files) { new vm.SourceTextModule(fs.readFileSync(f, 'utf8'), { identifier: f }); }"
+        )
+        res = subprocess.run(
+            ["node", "--no-warnings", "--experimental-vm-modules", "--input-type=module", "-e", script],
+            input=payload,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(res.returncode, 0, f"JS syntax error ({context}): {res.stderr}")
 
     def test_gate3_zero_boilerplate_cards_across_all_curriculum_topics(self):
         """Scaffold all 90+ topics and verify zero stuck boilerplate cards and valid JS syntax."""
@@ -801,38 +1049,40 @@ class TestPipelineAuditSuite(unittest.TestCase):
                             js_to_check.append((sid, idx, fb["topic"], pdir / "src" / "main.js"))
 
         if has_node and js_to_check:
-            def _chk_js(item):
-                sid_x, idx_x, top_x, fp = item
-                res = subprocess.run(["node", "--check", str(fp)], capture_output=True, text=True)
-                return sid_x, idx_x, top_x, fp.name, res.returncode, res.stderr
-
-            with ThreadPoolExecutor(max_workers=6) as ex:
-                for sid_x, idx_x, top_x, fname, rc, stderr in ex.map(_chk_js, js_to_check):
-                    self.assertEqual(rc, 0, f"JS syntax error in Slot {sid_x}[{idx_x}] {fname} for {top_x}: {stderr}")
+            self._assert_js_syntax_batch([fp for _, _, _, fp in js_to_check], context="curriculum_all")
 
     def test_gate3_caption_safe_zone_no_overlap(self):
-        """Verify generated shots place all cards and widgets above the y=1250..1550 caption zone."""
+        """Verify Shorts safe zones: pills in 240..340, stage in 360..1140, captions in 1180..1460, all x <= 880."""
         from cloud.visual_engine_2d import scaffold_2d_project
         sample_topics = [
-            self.slots_cfg["1"]["fallbacks"][3],
-            self.slots_cfg["2"]["fallbacks"][3],
-            self.slots_cfg["3"]["fallbacks"][15],
-            self.slots_cfg["3"]["fallbacks"][18],
+            self.slots_cfg["1"]["fallbacks"][0],
+            self.slots_cfg["2"]["fallbacks"][0],
+            self.slots_cfg["3"]["fallbacks"][0],
+            self.slots_cfg["3"]["fallbacks"][3],
         ]
-        draw_y_re = re.compile(
-            r'K\.(?:drawTopicPill|drawStepCard|drawBigStat|drawSplitComparison|drawComparisonBar|drawHazardBanner|drawRadialGauge|drawWaveform|drawPipelineNodes|drawPointerTag)\([^)]*?\)'
+        draw_stmt_re = re.compile(
+            r'K\.(drawTopicPill|drawStepCard|drawBigStat|drawSplitComparison|drawComparisonBar|drawHazardBanner|drawRadialGauge|drawPointerTag)\(([^;\n]+)\);'
         )
         for idx, fb in enumerate(sample_topics):
             pdir = self.test_dir / f"safe_{idx}"
             scaffold_2d_project(pdir, fb["title"], fb["topic"], fb["lines"], [], run_id=f"safe-{idx}")
             shots_js = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
-            # Check no hardcoded y=1320 or y inside 1200..1600 caption overlap band
-            self.assertNotIn("1320", shots_js)
-            for call in draw_y_re.findall(shots_js):
-                nums = [int(n) for n in re.findall(r',\s*(\d{3,4})\b', call)]
-                for val in nums:
-                    if 1200 <= val <= 1650:
-                        self.fail(f"Widget coordinate {val} overlaps caption zone in call: {call}")
+            captions_js = (pdir / "src" / "core" / "captions.js").read_text(encoding="utf-8")
+            # Caption band strictly inside y=1180..1460
+            cap_m = re.search(r'y:\s*(\d+)', captions_js)
+            self.assertIsNotNone(cap_m)
+            self.assertTrue(1180 <= int(cap_m.group(1)) <= 1460, f"Caption Y outside 1180..1460: {cap_m.group(1)}")
+            for widget_name, args_str in draw_stmt_re.findall(shots_js):
+                # Strip nested function calls (K.requireText(...), eob(...)) to inspect positional x, y args
+                flat_args = re.sub(r'K\.requireText\([^)]+\)|eob\([^;]+|eio\([^;]+|seg\([^)]+\)', 'ARG', args_str)
+                coords = [int(n) for n in re.findall(r'\b(\d{3,4})\b', flat_args)]
+                self.assertGreaterEqual(len(coords), 2, f"Expected (x, y) coords in K.{widget_name}({args_str})")
+                wx, wy = (coords[0], coords[1]) if widget_name not in ("drawRadialGauge", "drawStepCard") else (coords[0], coords[1])
+                self.assertLessEqual(wx, 880, f"Widget x={wx} exceeds x=880 safe margin in K.{widget_name}({args_str})")
+                if widget_name == "drawTopicPill":
+                    self.assertTrue(240 <= wy <= 340, f"Header pill y={wy} outside 240..340 in K.{widget_name}({args_str})")
+                else:
+                    self.assertTrue(360 <= wy <= 1140, f"Stage widget y={wy} outside 360..1140 in K.{widget_name}({args_str})")
 
     def test_gate3_fresh_assets_enforced_never_reused(self):
         """Gate 3B: Reject boilerplate cards, duplicate seeds, reused cards, stale manifests, and consecutive asset clones."""
@@ -840,8 +1090,8 @@ class TestPipelineAuditSuite(unittest.TestCase):
         from cloud.visual_engine_2d import scaffold_2d_project
         ag = AssetGuard(self.state_mgr)
 
-        fb_a = self.slots_cfg["3"]["fallbacks"][15]
-        fb_b = self.slots_cfg["1"]["fallbacks"][3]
+        fb_a = self.slots_cfg["3"]["fallbacks"][0]
+        fb_b = self.slots_cfg["1"]["fallbacks"][0]
         p1 = self.test_dir / "fresh_1"
         scaffold_2d_project(p1, fb_a["title"], fb_a["topic"], fb_a["lines"], [], run_id="run-fresh-1")
         m1 = json.loads((p1 / "asset_manifest.json").read_text(encoding="utf-8"))
@@ -887,7 +1137,7 @@ class TestPipelineAuditSuite(unittest.TestCase):
     def test_gate3_word_sync_wd_and_shot_diversity(self):
         """Verify shots.js uses Wd() word timing and avoids consecutive duplicate shot layouts."""
         from cloud.visual_engine_2d import scaffold_2d_project
-        fb = self.slots_cfg["3"]["fallbacks"][18]
+        fb = self.slots_cfg["3"]["fallbacks"][0]
         pdir = self.test_dir / "wd_check"
         _, _, seq = scaffold_2d_project(pdir, fb["title"], fb["topic"], fb["lines"], [], run_id="run-wd-1")
         shots_code = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
@@ -1197,25 +1447,45 @@ class TestPipelineAuditSuite(unittest.TestCase):
     # Tier 12: System Upgrades (Multi-Style 2D, Loop Pacing, LUFS, Gate 3C, SEO)
     # =========================================================================
     def test_tier1_slots_expanded_runway(self):
-        """All 3 slots carry at least 30 curated topics each (>= 90 total)."""
+        """All 3 slots carry at least 15 fresh curated topics each (>= 45 total) plus 90-day blacklist."""
+        from cloud.cloud_runner import load_slots_payload
+        payload = load_slots_payload()
+        self.assertIn("90_day_concept_blacklist", payload)
+        self.assertGreaterEqual(len(payload["90_day_concept_blacklist"]), 14)
+
         total = 0
         for sid, info in self.slots_cfg.items():
             cnt = len(info.get("fallbacks", []))
-            self.assertGreaterEqual(cnt, 30, f"Slot {sid} expected >= 30 topics, got {cnt}")
+            self.assertGreaterEqual(cnt, 15, f"Slot {sid} expected >= 15 topics, got {cnt}")
+            for fb in info.get("fallbacks", []):
+                self.assertTrue(fb.get("concept_key"), f"Missing concept_key in Slot {sid}: {fb.get('topic')}")
+                self.assertTrue(fb.get("core_phenomenon"), f"Missing core_phenomenon in Slot {sid}: {fb.get('topic')}")
             total += cnt
-        self.assertGreaterEqual(total, 90)
+        self.assertGreaterEqual(total, 45)
 
     def test_multistyle_scaffold_compatibility(self):
-        """2d-motion, paper-atlas, and stick-story scaffold valid bright-start JS and AssetGuard manifests."""
+        """Phase 3: Only literal-diagram and stick-story are active (paper-atlas retired), with valid JS and manifests."""
         from cloud.asset_guard import AssetGuard
         from cloud.style_router import scaffold_styled_project
 
         ag = AssetGuard(self.state_mgr)
         has_node = shutil.which("node") is not None
+
+        # paper-atlas must raise ValueError when requested
+        with self.assertRaises(ValueError):
+            scaffold_styled_project(
+                proj_dir=self.test_dir / "retired_pa",
+                title=self.slots_cfg["1"]["fallbacks"][0]["title"],
+                topic=self.slots_cfg["1"]["fallbacks"][0]["topic"],
+                lines=self.slots_cfg["1"]["fallbacks"][0]["lines"],
+                recent_palette_ids=[],
+                run_id="retired-pa",
+                requested_style="paper-atlas",
+            )
+
         samples = [
-            ("2d-motion", self.slots_cfg["1"]["fallbacks"][3]),
-            ("paper-atlas", self.slots_cfg["3"]["fallbacks"][18]),
-            ("stick-story", self.slots_cfg["3"]["fallbacks"][15]),
+            ("literal-diagram", self.slots_cfg["1"]["fallbacks"][0]),
+            ("stick-story", self.slots_cfg["2"]["fallbacks"][5]),
         ]
         for idx, (target_style, fb) in enumerate(samples):
             with self.subTest(style=target_style, topic=fb["topic"]):
@@ -1241,10 +1511,8 @@ class TestPipelineAuditSuite(unittest.TestCase):
                 self.assertNotIn("clamp(t / 0.", main_js)
 
                 if has_node:
-                    kit_rel = "src/core/kit2d.js" if target_style == "2d-motion" else "src/core/kit.js"
-                    for rel in [kit_rel, "src/shots.js", "src/main.js"]:
-                        chk = subprocess.run(["node", "--check", str(pdir / rel)], capture_output=True, text=True)
-                        self.assertEqual(chk.returncode, 0, f"JS syntax error in {target_style} {rel}: {chk.stderr}")
+                    kit_rel = "src/core/kit2d.js" if target_style == "literal-diagram" else "src/core/kit.js"
+                    self._assert_js_syntax_batch([pdir / rel for rel in (kit_rel, "src/shots.js", "src/main.js")], context=target_style)
 
     def test_stick_story_variants_valid_js_syntax(self):
         """All stick-story stage variants (snow/avalanche, grain, water, indoor) emit valid JS syntax."""
@@ -1276,9 +1544,7 @@ class TestPipelineAuditSuite(unittest.TestCase):
                     requested_style="stick-story",
                 )
                 self.assertEqual(chosen, "stick-story")
-                for rel in ["src/core/kit.js", "src/shots.js", "src/main.js"]:
-                    chk = subprocess.run(["node", "--check", str(pdir / rel)], capture_output=True, text=True)
-                    self.assertEqual(chk.returncode, 0, f"JS syntax error in stick-story ({label}) {rel}: {chk.stderr}")
+                self._assert_js_syntax_batch([pdir / rel for rel in ("src/core/kit.js", "src/shots.js", "src/main.js")], context=f"stick-story:{label}")
                 if label == "snow":
                     shots_js = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
                     self.assertIn("ctx.fillStyle = '#DCE8F2';", shots_js)
@@ -1418,6 +1684,595 @@ class TestPipelineAuditSuite(unittest.TestCase):
             self.assertEqual(meta["duration_sec"], 35.42)
             self.assertEqual(meta["style"], "stick-story")
             self.assertEqual(meta["lufs"], -14.1)
+
+    # =========================================================================
+    # Tier 13: Phase 2 Script Validator, Pacing & Clean SEO Metadata Tests
+    # =========================================================================
+    def _valid_phase2_payload(self) -> dict:
+        return {
+            "topic": "Why cold water makes fingertips wrinkle",
+            "concept_key": "finger_wrinkles_grip",
+            "core_claim": "Autonomic nerves shrink fingertip blood vessels to form wet-grip rain treads.",
+            "style": "2d-motion",
+            "title": "Why Your Fingers Wrinkle Underwater",
+            "ending_type": "payoff_punchline",
+            "description": "Your skin does not swell like a sponge in water. Autonomic nerves pull vessels inward to improve wet grip. #humanbody #anatomy #sciencefacts",
+            "pinned_comment": "Be honest—did you grow up thinking bathwater soaked into your skin?",
+            "sources": ["Royal Society Biology Letters"],
+            "beats": [
+                {
+                    "narration": "Your fingers never wrinkle in the bath because skin absorbs water like a sponge.",
+                    "visual_action": "Cross section of dry fingertip shrinking",
+                    "pill_label": "SPONGE MYTH BUSTED",
+                    "scene_type": "HOOK_MECHANISM",
+                },
+                {
+                    "narration": "Instead, your nervous system commands tiny blood vessels beneath each pad to shrink inward.",
+                    "visual_action": "Nerves constricting capillaries under ridges",
+                    "pill_label": "NERVE VESSEL SHRINK",
+                    "scene_type": "HERO_MECHANISM",
+                },
+                {
+                    "narration": "People with severed finger nerves keep smooth skin no matter how long they soak.",
+                    "visual_action": "Smooth finger comparison chart",
+                    "pill_label": "SEVERED NERVE PROOF",
+                    "scene_type": "COMPARE_SPLIT",
+                },
+                {
+                    "narration": "Those folded ridges channel moisture sideways just like rubber tire treads gripping wet pavement.",
+                    "visual_action": "Water channels draining off finger grooves",
+                    "pill_label": "RAIN TIRE TREADS",
+                    "scene_type": "FACT_GAUGE",
+                },
+                {
+                    "narration": "So your hands shift into wet-grip mode before you ever drop a slippery cup.",
+                    "visual_action": "Hand catching wet glass cleanly",
+                    "pill_label": "AUTOMATIC WET GRIP",
+                    "scene_type": "LOOP_OUTRO",
+                },
+            ],
+        }
+
+    def test_phase2_dangling_ending_rejection(self):
+        """Phase 2 Validator: Rejects dangling endings, ellipsis cutoffs, and missing punctuation."""
+        from cloud.cloud_runner import validate_generated_script
+
+        for bad_ending in [
+            "Knowing this decides if you survive when",
+            "Which explains why your brain hides it before.",
+            "Wait until you see what happens next...",
+            "Your skin automatically adapts without warning",
+        ]:
+            payload = self._valid_phase2_payload()
+            payload["beats"][-1]["narration"] = bad_ending
+            with self.subTest(bad_ending=bad_ending):
+                ok, reason = validate_generated_script(payload, slot_info=self.slots_cfg["1"])
+                self.assertFalse(ok, f"Should reject dangling ending: {bad_ending}")
+                self.assertTrue(
+                    any(k in reason.lower() for k in ("dangling", "ellipsis", "punctuation", "word count")),
+                    reason,
+                )
+
+    def test_phase2_word_count_bounds_enforcement(self):
+        """Phase 2 Validator: Rejects scripts under 55 words or over 90 words; accepts 65-82 words."""
+        from cloud.cloud_runner import validate_generated_script
+
+        valid = self._valid_phase2_payload()
+        ok_valid, reason_valid = validate_generated_script(valid, slot_info=self.slots_cfg["1"])
+        self.assertTrue(ok_valid, reason_valid)
+
+        # Too short (<55 words)
+        short_payload = self._valid_phase2_payload()
+        for b in short_payload["beats"]:
+            b["narration"] = "Tiny short line here."
+        ok_short, reason_short = validate_generated_script(short_payload, slot_info=self.slots_cfg["1"])
+        self.assertFalse(ok_short)
+        self.assertIn("word count", reason_short.lower())
+
+        # Too long (>90 words)
+        long_payload = self._valid_phase2_payload()
+        long_payload["beats"][1]["narration"] = " ".join(["extra"] * 45) + " mechanism fires cleanly."
+        ok_long, reason_long = validate_generated_script(long_payload, slot_info=self.slots_cfg["1"])
+        self.assertFalse(ok_long)
+        self.assertIn("word count", reason_long.lower())
+
+    def test_phase2_pill_label_and_boilerplate_description_rejection(self):
+        """Phase 2 Validator: Rejects garbled/overlong pill_labels, #space off-slot tags, and boilerplate descriptions."""
+        from cloud.cloud_runner import validate_generated_script
+
+        for bad_pill in ["FREEZE FASTER COLD", "RISES HYDROGEN", "THIS PILL LABEL IS MUCH TOO LONG FOR SCREEN", "ONE"]:
+            p = self._valid_phase2_payload()
+            p["beats"][1]["pill_label"] = bad_pill
+            with self.subTest(bad_pill=bad_pill):
+                ok, _ = validate_generated_script(p, slot_info=self.slots_cfg["1"])
+                self.assertFalse(ok, f"Should reject garbled/overlong pill_label: {bad_pill}")
+
+        # Off-slot #space hashtag
+        p_space = self._valid_phase2_payload()
+        p_space["description"] = "Your skin shrinks vessels for grip. Nerves drive the folds. #humanbody #space #facts"
+        ok_space, reason_space = validate_generated_script(p_space, slot_info=self.slots_cfg["1"])
+        self.assertFalse(ok_space)
+        self.assertIn("#space", reason_space)
+
+        # Forbidden boilerplate string
+        p_bp = self._valid_phase2_payload()
+        p_bp["description"] = "Watch full explainer videos! Nerves shrink vessels for wet grip. #humanbody #anatomy #facts"
+        ok_bp, reason_bp = validate_generated_script(p_bp, slot_info=self.slots_cfg["1"])
+        self.assertFalse(ok_bp)
+        self.assertIn("Watch full explainer", reason_bp)
+
+    def test_phase2_directional_polarity_conflict_rejection(self):
+        """Phase 2 Validator: Rejects title vs core_claim antonym contradictions."""
+        from cloud.cloud_runner import validate_generated_script
+
+        p = self._valid_phase2_payload()
+        p["title"] = "Why Cold Water Pulls Metal Apart"
+        p["core_claim"] = "Cold water crushes metal molecules tightly together on contact."
+        ok, reason = validate_generated_script(p, slot_info=self.slots_cfg["3"])
+        self.assertFalse(ok)
+        self.assertIn("polarity conflict", reason.lower())
+
+    def test_phase2_pacing_defaults_and_clean_metadata(self):
+        """Phase 2 Pacing & SEO: Enforces am_michael @ 1.10x, tight dead-air timings, and clean release_metadata."""
+        from cloud.cloud_runner import normalize_script_payload, build_script_json_data, build_release_metadata
+
+        norm = normalize_script_payload(self._valid_phase2_payload())
+        script_json = build_script_json_data(norm, manifest={"music_config": {"mode": "bed", "bpm": 88, "root_hz": 220.0, "music_seed": 17}})
+
+        self.assertEqual(script_json["voice"], "am_michael")
+        self.assertAlmostEqual(script_json["speed"], 1.10)
+        self.assertAlmostEqual(script_json["lead"], 0.04)
+        self.assertAlmostEqual(script_json["gap"], 0.06)
+        self.assertAlmostEqual(script_json["outro"], 0.12)
+        self.assertEqual(script_json["ending_type"], "payoff_punchline")
+        self.assertEqual(len(script_json["lines"]), 5)
+
+        rel_meta = build_release_metadata(
+            title=norm["title"],
+            topic=norm["topic"],
+            lines=norm["lines"],
+            slot_info=self.slots_cfg["1"],
+            tags=self.slots_cfg["1"]["tags"],
+            sources=norm["sources"],
+            category_id=self.slots_cfg["1"]["category_id"],
+            theme_name="ATOMIC_PHYSICS",
+            style="2d-motion",
+            palette_id="quantum_matrix",
+            description=norm["description"],
+            pinned_comment=norm["pinned_comment"],
+            core_claim=norm["core_claim"],
+            ending_type=norm["ending_type"],
+        )
+        self.assertEqual(rel_meta["title"], "Why Your Fingers Wrinkle Underwater")
+        self.assertNotIn("#shorts", rel_meta["title"].lower())
+        self.assertNotIn("#space", rel_meta["description"].lower())
+        self.assertEqual(len(rel_meta["hashtags"]), 3)
+        self.assertTrue(rel_meta["pinned_comment"].endswith("?"))
+
+    # =========================================================================
+    # Tier 14: Phase 3 Visual Standardization, Safe Zones & Zero Template Leakage
+    # =========================================================================
+    def test_phase3_style_alternation_and_retirement(self):
+        """Phase 3: Only stick-story and literal-diagram are active; paper-atlas is retired."""
+        from cloud.style_router import SUPPORTED_2D_STYLES, select_visual_style
+        self.assertEqual(set(SUPPORTED_2D_STYLES), {"stick-story", "literal-diagram"})
+        self.assertNotIn("paper-atlas", SUPPORTED_2D_STYLES)
+
+        s1 = select_visual_style("Why your fingers wrinkle underwater", [], "ATOMIC_PHYSICS", recent_assets=[])
+        self.assertIn(s1, ("stick-story", "literal-diagram"))
+        s2 = select_visual_style("Why your fingers wrinkle underwater", [], "ATOMIC_PHYSICS", recent_assets=[{"style": s1}])
+        self.assertNotEqual(s1, s2)
+        self.assertIn(s2, ("stick-story", "literal-diagram"))
+
+        with self.assertRaises(ValueError):
+            select_visual_style("Topic", [], "HISTORIC_DOCUMENTARY", requested_style="paper-atlas")
+
+    def test_phase3_zero_hardcoded_template_leakage(self):
+        """Phase 3: Confirm zero leaked physics/survival placeholder copy in visual templates and generated code."""
+        forbidden_copy = [
+            "AMORPHOUS LIQUID", "CRYSTAL SOLID", "COMMON INSTINCT", "FIGHT RESISTANCE",
+            "SURVIVAL PROTOCOL", "90° DEGREE ANGLE", "OBSERVE THE DIFFERENCE", "AVOID THE INSTINCTIVE TRAP",
+        ]
+        for rel in ["cloud/visual_engine_2d.py", "cloud/style_router.py"]:
+            txt = (ROOT / rel).read_text(encoding="utf-8").upper()
+            for phrase in forbidden_copy:
+                self.assertNotIn(phrase, txt, f"Found hardcoded template leakage '{phrase}' in {rel}")
+
+    def test_phase3_unbound_label_throws_hard_error(self):
+        """Phase 3: Empty title/narration raises ValueError at scaffold time and requireText throws at runtime."""
+        from cloud.visual_engine_2d import scaffold_2d_project, generate_kit2d_js
+        with self.assertRaises(ValueError):
+            scaffold_2d_project(
+                proj_dir=self.test_dir / "bad_empty",
+                title="",
+                topic="Test",
+                lines=[{"text": "Only line"}],
+                recent_palette_ids=[],
+            )
+        # Verify kit2d.js runtime requireText throws when given empty string
+        if shutil.which("node"):
+            kit_path = self.test_dir / "kit2d_check.mjs"
+            lib_src = (ROOT / "faceless-shorts" / "styles" / "inside-out" / "example" / "src" / "core" / "lib.js")
+            (self.test_dir / "lib.js").write_text(lib_src.read_text(encoding="utf-8"), encoding="utf-8")
+            kit_path.write_text(generate_kit2d_js(THEMES["ATOMIC_PHYSICS"]["palettes"][0]), encoding="utf-8")
+            probe = subprocess.run(
+                ["node", "--input-type=module", "-e", f"import {{ requireText }} from {json.dumps(kit_path.as_uri())}; requireText('   ', 'pill');"],
+                capture_output=True, text=True,
+            )
+            self.assertNotEqual(probe.returncode, 0)
+            self.assertIn("Unbound template field", probe.stderr)
+
+    def test_phase3_render_settings_30fps_high_res(self):
+        """Phase 3: Workflow and capture scripts default to 30 FPS and >= 0.80 QS resolution scale."""
+        wf_doc = yaml.safe_load((ROOT / ".github" / "workflows" / "daily-shorts.yml").read_text(encoding="utf-8"))
+        env = wf_doc["jobs"]["make-and-publish-short"]["steps"][8]["env"]
+        self.assertEqual(str(env.get("FPS")), "30")
+        self.assertEqual(str(env.get("VOICE_SPEED")), "1.10")
+        qs = str(env.get("QS", ""))
+        m = re.search(r'res=([0-9.]+)', qs)
+        self.assertIsNotNone(m)
+        self.assertGreaterEqual(float(m.group(1)), 0.80)
+
+        for cap_rel in [
+            "faceless-shorts/styles/inside-out/example/tools/capture.mjs",
+            "faceless-shorts/styles/stick-story/example/tools/capture.mjs",
+        ]:
+            cap_txt = (ROOT / cap_rel).read_text(encoding="utf-8")
+            self.assertIn("process.env.FPS || 30", cap_txt)
+
+    # =========================================================================
+    # Tier 15: Phase 4 Pre-Render Fail-Fast QA & 5-Keyframe Telemetry Tests
+    # =========================================================================
+    def _write_test_wav(self, wav_path: Path, dur_s: float) -> Path:
+        import math, struct, wave
+        wav_path.parent.mkdir(parents=True, exist_ok=True)
+        sr = 8000
+        nframes = int(sr * dur_s)
+        one_cycle = struct.pack("<hh", int(3000 * math.sin(0.3)), int(3000 * math.sin(0.3)))
+        with wave.open(str(wav_path), "wb") as wf:
+            wf.setnchannels(2)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(one_cycle * nframes)
+        return wav_path
+
+    def _valid_telemetry(self) -> dict:
+        frames = []
+        for idx, t in enumerate([0.05, 6.5, 13.0, 19.5, 24.7]):
+            frames.append({
+                "index": idx,
+                "t": t,
+                "mean_luma": 42.0 + idx * 5.0,
+                "static_ratio": None if idx == 0 else 0.65,
+                "textBoxes": [
+                    {"role": "pill", "text": "NERVE VESSEL SHRINK", "x": 180.0, "y": 250.0, "w": 460.0, "h": 68.0, "clipped": False},
+                    {"role": "caption", "text": "Fingers *wrinkle", "x": 165.0, "y": 1260.0, "w": 600.0, "h": 120.0, "clipped": False},
+                ],
+                "captionBoxes": [
+                    {"role": "caption", "text": "Fingers *wrinkle", "x": 165.0, "y": 1260.0, "w": 600.0, "h": 120.0, "clipped": False},
+                ],
+                "cardBoxes": [
+                    {"role": "pill", "text": "NERVE VESSEL SHRINK", "x": 180.0, "y": 250.0, "w": 460.0, "h": 68.0, "clipped": False},
+                    {"role": "card", "text": "AUTOMATIC WET GRIP", "x": 85.0, "y": 890.0, "w": 760.0, "h": 210.0, "clipped": False},
+                ],
+            })
+        return {"duration_sec": 26.0, "probe_duration_sec": 26.0, "frames": frames}
+
+    def test_phase4_duration_bounds_rejection(self):
+        """Phase 4 QA: Rejects <20.0s and >36.0s audio mixes (including 48s overlong fixture) while accepting 27.5s."""
+        from cloud.preflight_qa import verify_duration_bounds
+
+        overlong_wav = self._write_test_wav(self.test_dir / "overlong_48s.wav", 48.0)
+        ok_48, msg_48, _ = verify_duration_bounds(mix_wav=overlong_wav)
+        self.assertFalse(ok_48)
+        self.assertIn("48.00s", msg_48)
+
+        ok_18, msg_18, _ = verify_duration_bounds(duration_sec=18.5)
+        self.assertFalse(ok_18)
+        self.assertIn("18.50s", msg_18)
+
+        ok_27, msg_27, _ = verify_duration_bounds(duration_sec=27.5)
+        self.assertTrue(ok_27, msg_27)
+
+    def test_phase4_script_integrity_rejection(self):
+        """Phase 4 QA: Rejects dangling endings, word-count outliers, generic beats, and unresolved placeholders."""
+        from cloud.preflight_qa import verify_script_integrity
+
+        valid = self._valid_phase2_payload()
+        ok_v, msg_v, _ = verify_script_integrity(valid)
+        self.assertTrue(ok_v, msg_v)
+
+        bad_end = self._valid_phase2_payload()
+        bad_end["beats"][-1]["narration"] = "And knowing this simple reflex decides whether you survive when"
+        ok_e, msg_e, _ = verify_script_integrity(bad_end)
+        self.assertFalse(ok_e)
+        self.assertIn("dangling", msg_e.lower())
+
+        bad_placeholder = self._valid_phase2_payload()
+        bad_placeholder["beats"][1]["narration"] = "Insert {{MECHANISM_PLACEHOLDER}} for muscles contracting under cold water immediately."
+        ok_p, msg_p, _ = verify_script_integrity(bad_placeholder)
+        self.assertFalse(ok_p)
+        self.assertIn("placeholder", msg_p.lower())
+
+        bad_generic = self._valid_phase2_payload()
+        bad_generic["beats"][2]["narration"] = "Visual scene"
+        ok_g, _, _ = verify_script_integrity(bad_generic)
+        self.assertFalse(ok_g)
+
+    def test_phase4_metadata_integrity_rejection(self):
+        """Phase 4 QA: Rejects #space on survival slots, boilerplate descriptions, empty pinned comments, and >60-char titles."""
+        from cloud.preflight_qa import verify_metadata_integrity
+
+        base_meta = {
+            "title": "Why Swimming Parallel Saves You From Rip Currents",
+            "clean_title": "Why Swimming Parallel Saves You From Rip Currents",
+            "description": "Swimming straight back burns energy fast against flowing ocean currents. Moving sideways exits the narrow channel cleanly. #survival #physics #safetyfacts",
+            "hashtags": ["#survival", "#physics", "#safetyfacts"],
+            "pinned_comment": "Have you ever felt a current pull your feet sideways at the beach?",
+            "core_claim": "Swimming parallel sideways escapes rip currents without fighting waves.",
+        }
+        ok_b, msg_b, _ = verify_metadata_integrity(base_meta, slot_info=self.slots_cfg["2"])
+        self.assertTrue(ok_b, msg_b)
+
+        bad_space = dict(base_meta, description=base_meta["description"] + " #space", hashtags=["#survival", "#space", "#physics"])
+        ok_sp, msg_sp, _ = verify_metadata_integrity(bad_space, slot_info=self.slots_cfg["2"])
+        self.assertFalse(ok_sp)
+        self.assertIn("#space", msg_sp)
+
+        bad_bp = dict(base_meta, description="Watch full explainer videos! Follow us for more daily science uploads right now. #survival")
+        ok_bp, msg_bp, _ = verify_metadata_integrity(bad_bp, slot_info=self.slots_cfg["2"])
+        self.assertFalse(ok_bp)
+        self.assertIn("Watch full explainer", msg_bp)
+
+        bad_pin = dict(base_meta, pinned_comment="   ")
+        ok_pin, _, _ = verify_metadata_integrity(bad_pin, slot_info=self.slots_cfg["2"])
+        self.assertFalse(ok_pin)
+
+        bad_title = dict(base_meta, title="X" * 65, clean_title="X" * 65)
+        ok_tl, _, _ = verify_metadata_integrity(bad_title, slot_info=self.slots_cfg["2"])
+        self.assertFalse(ok_tl)
+
+    def test_phase4_template_leakage_rejection(self):
+        """Phase 4 QA: Rejects AMORPHOUS LIQUID, CRYSTAL SOLID, TODO, UNDEFINED, and NULL in resolved strings."""
+        from cloud.preflight_qa import verify_template_leakage
+
+        clean_shots = "function checkWindow() { return typeof window !== 'undefined' && window.OP; }\nK.drawTopicPill('RAIN TIRE TREADS', 465, 294, 1);"
+        ok_c, msg_c, _ = verify_template_leakage(script_data=self._valid_phase2_payload(), shots_text=clean_shots)
+        self.assertTrue(ok_c, msg_c)
+
+        for leaked in ["AMORPHOUS LIQUID", "CRYSTAL SOLID", "SURVIVAL PROTOCOL", "FIGHT RESISTANCE", "TODO", "UNDEFINED"]:
+            with self.subTest(leaked=leaked):
+                bad_sc = self._valid_phase2_payload()
+                bad_sc["beats"][1]["pill_label"] = leaked
+                ok_l, msg_l, _ = verify_template_leakage(script_data=bad_sc)
+                self.assertFalse(ok_l, f"Should reject leaked string '{leaked}'")
+                self.assertIn("leakage", msg_l.lower())
+
+    def test_phase4_layout_telemetry_checks(self):
+        """Phase 4 QA: Rejects caption/card overlap, clipped headers, safe-zone overflow, dim luma, and frozen frames."""
+        from cloud.preflight_qa import validate_layout_telemetry
+
+        ok_t, msg_t, _ = validate_layout_telemetry(self._valid_telemetry())
+        self.assertTrue(ok_t, msg_t)
+
+        # Caption vs card overlap
+        ov_tel = self._valid_telemetry()
+        ov_tel["frames"][2]["cardBoxes"].append({"role": "card", "text": "OVERLAP CARD", "x": 150.0, "y": 1180.0, "w": 620.0, "h": 140.0, "clipped": False})
+        ok_ov, msg_ov, _ = validate_layout_telemetry(ov_tel)
+        self.assertFalse(ok_ov)
+        self.assertIn("overlap", msg_ov.lower())
+
+        # Clipped header text
+        cl_tel = self._valid_telemetry()
+        cl_tel["frames"][1]["textBoxes"][0]["clipped"] = True
+        ok_cl, msg_cl, _ = validate_layout_telemetry(cl_tel)
+        self.assertFalse(ok_cl)
+        self.assertIn("clipped", msg_cl.lower())
+
+        # Safe zone violation (x + w > 920)
+        sz_tel = self._valid_telemetry()
+        sz_tel["frames"][0]["textBoxes"][0].update({"x": 450.0, "w": 510.0})
+        ok_sz, msg_sz, _ = validate_layout_telemetry(sz_tel)
+        self.assertFalse(ok_sz)
+        self.assertIn("safe-zone", msg_sz.lower())
+
+        # Frozen static consecutive frame
+        st_tel = self._valid_telemetry()
+        st_tel["frames"][3]["static_ratio"] = 0.995
+        ok_st, msg_st, _ = validate_layout_telemetry(st_tel)
+        self.assertFalse(ok_st)
+        self.assertIn("frozen", msg_st.lower())
+
+    def test_phase4_gate3c_defect_injection_aborts_before_render(self):
+        """Phase 4 E2E Guard: Injected 45s duration or telemetry overlap aborts Gate 3C before Stage 4 runs."""
+        from unittest.mock import patch
+        from cloud.cloud_runner import run_pre_render_qa_gates, normalize_script_payload, build_script_json_data, build_release_metadata
+
+        pdir = self.test_dir / "gate3c_abort"
+        (pdir / "data").mkdir(parents=True)
+        norm = normalize_script_payload(self._valid_phase2_payload())
+        script_json = build_script_json_data(norm)
+        rel_meta = build_release_metadata(
+            title=norm["title"],
+            topic=norm["topic"],
+            lines=norm["lines"],
+            slot_info=self.slots_cfg["1"],
+            tags=self.slots_cfg["1"]["tags"],
+            sources=norm["sources"],
+            category_id=self.slots_cfg["1"]["category_id"],
+            theme_name="ATOMIC_PHYSICS",
+            style="literal-diagram",
+            palette_id="clean_lab",
+            description=norm["description"],
+            pinned_comment=norm["pinned_comment"],
+            core_claim=norm["core_claim"],
+        )
+
+        # Write 45.0s overlong WAV + valid-looking Whisper alignment
+        self._write_test_wav(pdir / "data" / "mix.wav", 45.0)
+        lines_json = []
+        words_json = []
+        t_cur = 0.1
+        for li, ln in enumerate(norm["lines"]):
+            toks = ln["text"].split()
+            lines_json.append({"i": li, "text": ln["text"], "start": t_cur, "end": t_cur + 8.5})
+            for wi, tok in enumerate(toks):
+                w_dur = 0.25 + (wi % 3) * 0.14
+                words_json.append({"w": tok, "line": li, "s": round(t_cur, 3), "e": round(t_cur + w_dur, 3)})
+                t_cur += w_dur + 0.08
+            t_cur += 0.3
+        (pdir / "data" / "lines.json").write_text(json.dumps({"duration": 45.0, "lines": lines_json}), encoding="utf-8")
+        (pdir / "data" / "words.json").write_text(json.dumps(words_json), encoding="utf-8")
+
+        with patch("cloud.preflight_qa.measure_lufs_ffmpeg", return_value=-14.0):
+            with self.assertRaises(RuntimeError) as ctx_err:
+                run_pre_render_qa_gates(
+                    proj_dir=pdir,
+                    script_data=script_json,
+                    metadata_candidate=rel_meta,
+                    slot_info=self.slots_cfg["1"],
+                    allow_fallback=True,
+                )
+            self.assertIn("Duration Bounds Rejected", str(ctx_err.exception))
+
+    # =========================================================================
+    # Tier 16: Phase 5 Direct YouTube Publishing, Zapier Fallback & Analytics Loop
+    # =========================================================================
+    def test_phase5_workflow_secrets_and_zapier_gate(self):
+        """Phase 5: daily-shorts.yml passes YouTube secrets, gates Zapier release, and formats delimited fields."""
+        from cloud.upload_youtube import format_zapier_release_notes
+
+        wf_doc = yaml.safe_load((ROOT / ".github" / "workflows" / "daily-shorts.yml").read_text(encoding="utf-8"))
+        steps = wf_doc["jobs"]["make-and-publish-short"]["steps"]
+        gen_step = steps[8]
+        self.assertEqual(gen_step.get("id"), "generate")
+        gen_env = gen_step.get("env", {})
+        for sec in ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN"):
+            self.assertEqual(gen_env.get(sec), f"${{{{ secrets.{sec} }}}}")
+
+        rel_step = next(s for s in steps if s.get("name") == "Create GitHub Release for Zapier YouTube Upload")
+        self.assertIn("RELEASE_READY_ZAPIER", rel_step.get("if", ""))
+
+        weekly_doc = yaml.safe_load((ROOT / ".github" / "workflows" / "weekly-analytics.yml").read_text(encoding="utf-8"))
+        self.assertIn("sync-youtube-analytics", weekly_doc["jobs"])
+
+        meta_file = self.test_dir / "release_metadata.json"
+        meta_file.write_text(json.dumps({
+            "title": "Why Your Fingers Wrinkle Underwater",
+            "description": "Your skin does not soak up water. Autonomic nerves shrink vessels to form wet grip treads. #humanbody #anatomy #sciencefacts",
+            "hashtags": ["#humanbody", "#anatomy", "#sciencefacts"],
+            "pinned_comment": "Did you think skin just absorbed bathwater?",
+        }), encoding="utf-8")
+        notes = format_zapier_release_notes(meta_file, "https://github.com/org/repo/releases/download/tag/vid.mp4")
+        for prefix in ("TITLE:", "DESCRIPTION:", "HASHTAGS:", "PINNED_COMMENT:", "VIDEO_URL:"):
+            self.assertIn(prefix, notes)
+        self.assertIn("Did you think skin just absorbed bathwater?", notes)
+
+    def test_phase5_upload_youtube_payload_pinned_comment_and_state(self):
+        """Phase 5: upload_youtube builds exact upload/comment payloads, dry-runs cleanly, and records published_videos.json."""
+        from unittest.mock import MagicMock, patch
+        from cloud import upload_youtube
+
+        vid_file = self.test_dir / "short_p5.mp4"
+        vid_file.write_bytes(b"MP4BYTES" * 100)
+        meta_file = self.test_dir / "release_metadata_p5.json"
+        meta_file.write_text(json.dumps({
+            "title": "Why Swimming Parallel Escapes Rip Currents",
+            "description": "Fighting a rip current exhausts your muscles quickly. Swimming parallel exits the narrow outward jet cleanly. #survival #physics #safetyfacts",
+            "tags": ["survival", "physics", "safetyfacts"],
+            "hashtags": ["#survival", "#physics", "#safetyfacts"],
+            "category_id": "27",
+            "pinned_comment": "Have you ever been caught in an ocean rip current?",
+            "style": "stick-story",
+            "topic": "escaping a rip current",
+        }), encoding="utf-8")
+
+        bundle = upload_youtube.prepare_upload_bundle(video_path=vid_file, metadata_path=meta_file)
+        self.assertEqual(bundle["upload_body"]["snippet"]["title"], "Why Swimming Parallel Escapes Rip Currents")
+        self.assertEqual(bundle["upload_body"]["snippet"]["categoryId"], "27")
+        self.assertEqual(bundle["comment_body"]["snippet"]["topLevelComment"]["snippet"]["textOriginal"], "Have you ever been caught in an ocean rip current?")
+
+        dry_id, _ = upload_youtube.upload_short(
+            video_path=vid_file,
+            title=bundle["upload_body"]["snippet"]["title"],
+            description=bundle["upload_body"]["snippet"]["description"],
+            tags=bundle["upload_body"]["snippet"]["tags"],
+            category_id="27",
+            pinned_comment=bundle["pinned_comment"],
+            dry_run=True,
+        )
+        self.assertEqual(dry_id, "DRY_RUN")
+
+        fake_yt = MagicMock()
+        fake_req = MagicMock()
+        fake_req.next_chunk.return_value = (None, {"id": "YT_LIVE_999"})
+        fake_yt.videos.return_value.insert.return_value = fake_req
+        fake_yt.commentThreads.return_value.insert.return_value.execute.return_value = {"id": "CMT_1"}
+
+        with patch("cloud.upload_youtube.get_state_manager", return_value=self.state_mgr), \
+             patch("cloud.upload_youtube.get_authenticated_service", return_value=fake_yt), \
+             patch("cloud.upload_youtube.MediaFileUpload", return_value=MagicMock()):
+            vid_id, short_url = upload_youtube.upload_short(
+                video_path=vid_file,
+                title=bundle["upload_body"]["snippet"]["title"],
+                description=bundle["upload_body"]["snippet"]["description"],
+                tags=bundle["upload_body"]["snippet"]["tags"],
+                category_id="27",
+                run_id="run-p5-1",
+                pinned_comment=bundle["pinned_comment"],
+                slot_id="2",
+                style="stick-story",
+                topic="escaping a rip current",
+            )
+        self.assertEqual(vid_id, "YT_LIVE_999")
+        self.assertEqual(short_url, "https://www.youtube.com/shorts/YT_LIVE_999")
+        fake_yt.commentThreads.return_value.insert.assert_called_once()
+        pub_videos = json.loads((self.state_mgr.state_dir / "published_videos.json").read_text(encoding="utf-8"))
+        self.assertTrue(any(v["youtube_video_id"] == "YT_LIVE_999" and v.get("published_at") for v in pub_videos["videos"]))
+
+    def test_phase5_analytics_sync_and_prompt_feedback(self):
+        """Phase 5: analytics_sync fetches stats, computes slot/style rates, saves summary, and feeds Gemini prompt."""
+        from unittest.mock import MagicMock, patch
+        from cloud.analytics_sync import sync_performance, format_performance_prompt_guidance
+
+        for i in range(10):
+            self.state_mgr.record_published_video(
+                youtube_video_id=f"VID_{i}",
+                published_at=f"2026-12-{10 + (i % 5):02d}T15:00:00+00:00",
+                title=f"Short Hook Number {i}",
+                topic=f"Topic {i}",
+                slot_id="1" if i % 2 == 0 else "2",
+                style="stick-story" if i % 2 == 0 else "literal-diagram",
+            )
+
+        items = [
+            {
+                "id": f"VID_{i}",
+                "statistics": {
+                    "viewCount": str((i + 1) * 1000),
+                    "likeCount": str((i + 1) * (40 if i % 2 == 0 else 10)),
+                    "commentCount": str((i + 1) * 5),
+                },
+                "contentDetails": {"duration": "PT28S"},
+            }
+            for i in range(10)
+        ]
+        fake_yt = MagicMock()
+        fake_yt.videos.return_value.list.return_value.execute.return_value = {"items": items}
+
+        summary = sync_performance(state_dir=self.state_mgr.state_dir, youtube_service=fake_yt)
+        self.assertEqual(summary["total_videos"], 10)
+        self.assertEqual(len(summary["top_performers"]), 5)
+        self.assertEqual(len(summary["bottom_performers"]), 5)
+        self.assertIn("stick-story", summary["by_style"])
+        self.assertIn("literal-diagram", summary["by_style"])
+        self.assertGreater(summary["by_style"]["stick-story"]["avg_like_rate"], summary["by_style"]["literal-diagram"]["avg_like_rate"])
+
+        guidance = format_performance_prompt_guidance(state_dir=self.state_mgr.state_dir)
+        self.assertIn("TOP WINNERS", guidance)
+        self.assertIn("Short Hook Number 9", guidance)
+        self.assertIn("LOW PERFORMERS", guidance)
+        self.assertIn("Short Hook Number 0", guidance)
 
 
 if __name__ == '__main__':

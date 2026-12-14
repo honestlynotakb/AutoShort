@@ -1,5 +1,5 @@
 // Stick Story: the COMPONENT ZOO. Black stick people with eyes that act, flat illustrated rooms, gold step cards.
-import { ctx, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line } from './lib.js';
+import { ctx, W, H, TAU, lerp, clamp, rnd, rr, circle, ell, line, recordLayout } from './lib.js';
 
 export const P = {
   wall: '#EFE6D6', wallShade: '#E2D5BE', floor: '#C99F7A', floorDark: '#B48A66', base: '#F7F1E6',
@@ -8,8 +8,34 @@ export const P = {
   // night versions
   nWall: '#2C3348', nWallShade: '#252B3D', nFloor: '#3B3446', nFloorDark: '#322C3C', nSky: '#16213A', lamp: '#FFD98A',
 };
-export const FLOOR = 1350;                         // where the wall meets the floor in every room
-export const GROUND = 1560;                        // where people stand
+export const FLOOR = 1110;                         // where the wall meets the floor in visual stage
+export const GROUND = 1140;                        // bottom limit of visual stage (strictly above 1180px captions)
+
+export function requireText(val, fieldName = 'label') {
+  const s = String(val ?? '').trim();
+  if (!s) throw new Error(`Unbound template field: ${fieldName}`);
+  return s;
+}
+
+export function fitAndWrapText(text, maxW, maxLines = 2, startSize = 52, minSize = 24, weight = 900) {
+  const words = requireText(text, 'fitAndWrapText').split(/\s+/);
+  for (let fs = startSize; fs >= minSize; fs -= 2) {
+    ctx.font = `${weight} ${fs}px Inter`;
+    const lines = [];
+    let cur = '';
+    let tooWide = false;
+    for (const w of words) {
+      if (ctx.measureText(w).width > maxW) { tooWide = true; break; }
+      const cand = cur ? cur + ' ' + w : w;
+      if (ctx.measureText(cand).width <= maxW) cur = cand;
+      else { lines.push(cur); cur = w; }
+    }
+    if (cur) lines.push(cur);
+    if (!tooWide && lines.length <= maxLines) return { fs, lines };
+  }
+  ctx.font = `${weight} ${minSize}px Inter`;
+  return { fs: minSize, lines: [words.join(' ')] };
+}
 
 // ═════════════════════════ STICK PERSON ═════════════════════════
 const rad = (d) => d * Math.PI / 180;
@@ -115,9 +141,9 @@ export function fridge(x, y) { rr(x - 140, y - 620, 280, 620, 24); ctx.fillStyle
 export function counter(x, y, w) { ctx.fillStyle = '#7E5A41'; ctx.fillRect(x, y - 300, w, 300); ctx.fillStyle = '#D9CDBA'; ctx.fillRect(x - 20, y - 330, w + 40, 34); for (let i = 0; i < Math.floor(w / 160); i++) { rr(x + 20 + i * 160, y - 270, 130, 230, 10); ctx.strokeStyle = '#6A4A34'; ctx.lineWidth = 8; ctx.stroke(); circle(x + 85 + i * 160, y - 150, 9, P.gold); } }
 
 /** living room. o = { night, lampOn } */
-export function livingRoom(o = {}) { const n = !!o.night; shell(n); windowPane(600, 360, 360, 420, n); frameArt(110, 420, 260, 190, n); lamp(140, FLOOR + 40, o.lampOn ?? true, n); couch(560, FLOOR + 120, 0.95, n); plant(960, FLOOR + 40); rr(170, FLOOR + 230, 760, 70, 35); ctx.fillStyle = n ? '#5B3F4A' : P.rug; ctx.fill(); }
-export function kitchen(o = {}) { const n = !!o.night; shell(n); windowPane(470, 380, 300, 320, n); fridge(170, FLOOR + 60); counter(330, FLOOR + 60, 700); }
-export function hallway(o = {}) { const n = !!o.night; shell(n); door(270, FLOOR + 40, o.a || '4A', o.openA || 0, n); door(810, FLOOR + 40, o.b || '4B', o.openB || 0, n); ell(540, 120, 120, 26, n ? '#3A3550' : '#D8CDB6'); }
+export function livingRoom(o = {}) { const n = !!o.night; shell(n); windowPane(560, 380, 320, 360, n); frameArt(110, 420, 240, 180, n); lamp(130, FLOOR + 20, o.lampOn ?? true, n); couch(500, FLOOR + 40, 0.85, n); plant(840, FLOOR + 20); rr(170, FLOOR + 20, 680, 40, 20); ctx.fillStyle = n ? '#5B3F4A' : P.rug; ctx.fill(); }
+export function kitchen(o = {}) { const n = !!o.night; shell(n); windowPane(440, 380, 280, 300, n); fridge(160, FLOOR + 30); counter(310, FLOOR + 30, 560); }
+export function hallway(o = {}) { const n = !!o.night; shell(n); door(250, FLOOR + 20, o.a || '1', o.openA || 0, n); door(700, FLOOR + 20, o.b || '2', o.openB || 0, n); }
 
 // ═════════════════════════ PROPS ═════════════════════════
 export function phone(x, y, s = 1, msg = null) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-60, -110, 120, 220, 22); ctx.fillStyle = P.ink; ctx.fill(); rr(-50, -96, 100, 180, 12); ctx.fillStyle = msg ? '#DDEBF7' : '#3B4A63'; ctx.fill(); if (msg) { rr(-42, -70, 84, 40, 12); ctx.fillStyle = P.white; ctx.fill(); rr(-30, -18, 72, 40, 12); ctx.fillStyle = '#4A90E2'; ctx.fill(); } ctx.restore(); }
@@ -131,19 +157,46 @@ export function flashlight(x, y, s = 1, on = true, ang = 0) {
 export function backpack(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); rr(-80, -180, 160, 190, 40); ctx.fillStyle = '#D9824A'; ctx.fill(); rr(-60, -80, 120, 70, 16); ctx.fillStyle = '#B9683A'; ctx.fill(); ctx.beginPath(); ctx.arc(0, -180, 40, Math.PI, TAU); ctx.lineWidth = 12; ctx.strokeStyle = '#B9683A'; ctx.stroke(); ctx.restore(); }
 
 // ═════════════════════════ GRAPHICS ═════════════════════════
-/** gold step card: number disc + label. sc = pop scale */
+/** gold step card: number disc + label. sc = pop scale (clamped left of x=880) */
 export function stepCard(n, label, x, y, sc = 1) {
-  if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
-  ctx.font = '900 64px Inter'; const tw = ctx.measureText(label).width, w = tw + 230;
-  rr(-w / 2 + 8, -82, w, 180, 34); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill();
-  rr(-w / 2, -90, w, 180, 34); ctx.fillStyle = P.gold; ctx.fill();
-  circle(-w / 2 + 95, 0, 62, P.navy); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 80px Inter'; ctx.fillText(String(n), -w / 2 + 95, 4);
-  ctx.fillStyle = P.navy; ctx.font = '900 64px Inter'; ctx.textAlign = 'left'; ctx.fillText(label, -w / 2 + 180, 4);
+  if (sc <= 0) return;
+  const txt = requireText(label, 'stepCard.label').toUpperCase();
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const maxCardW = 760;
+  const { fs, lines } = fitAndWrapText(txt, maxCardW - 210, 2, 54, 28, 900);
+  ctx.font = `900 ${fs}px Inter`;
+  const maxTw = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
+  const w = Math.min(maxCardW, Math.max(420, maxTw + 220));
+  const h = lines.length > 1 ? 186 : 156;
+  recordLayout('card', txt, -w / 2, -h / 2, w, h, maxTw > (maxCardW - 210) + 2);
+  rr(-w / 2 + 8, -h / 2 + 8, w, h, 30); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fill();
+  rr(-w / 2, -h / 2, w, h, 30); ctx.fillStyle = P.gold; ctx.fill();
+  circle(-w / 2 + 84, 0, 54, P.navy); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '900 68px Inter'; ctx.fillText(String(n), -w / 2 + 84, 3);
+  ctx.fillStyle = P.navy; ctx.font = `900 ${fs}px Inter`; ctx.textAlign = 'left';
+  const lh = fs * 1.12;
+  const y0 = -((lines.length - 1) * lh) / 2 + 2;
+  lines.forEach((ln, idx) => ctx.fillText(ln, -w / 2 + 160, y0 + idx * lh));
   ctx.restore();
 }
 export function check(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); circle(0, 0, 70, P.green); ctx.beginPath(); ctx.moveTo(-32, 2); ctx.lineTo(-8, 28); ctx.lineTo(36, -24); ctx.strokeStyle = P.white; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); }
 export function cross(x, y, s = 1) { ctx.save(); ctx.translate(x, y); ctx.scale(s, s); circle(0, 0, 70, P.red); ctx.beginPath(); ctx.moveTo(-28, -28); ctx.lineTo(28, 28); ctx.moveTo(28, -28); ctx.lineTo(-28, 28); ctx.strokeStyle = P.white; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); }
-export function counterPill(text, x, y, sc = 1) { if (sc <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.font = '900 54px Inter'; const w = ctx.measureText(text).width + 70; rr(-w / 2, -45, w, 90, 45); ctx.fillStyle = P.navy; ctx.fill(); ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 3); ctx.restore(); }
+export function counterPill(text, x, y, sc = 1) {
+  if (sc <= 0) return;
+  const txt = requireText(text, 'counterPill.text').toUpperCase();
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc);
+  const { fs, lines } = fitAndWrapText(txt, 690, 2, 46, 26, 900);
+  ctx.font = `900 ${fs}px Inter`;
+  const maxTw = Math.max(...lines.map((ln) => ctx.measureText(ln).width));
+  const w = Math.min(760, maxTw + 76);
+  const h = lines.length > 1 ? 104 : 84;
+  recordLayout('pill', txt, -w / 2, -h / 2, w, h, maxTw > 690 + 2);
+  rr(-w / 2, -h / 2, w, h, h / 2); ctx.fillStyle = P.navy; ctx.fill();
+  ctx.fillStyle = P.gold; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const lh = fs * 1.12;
+  const y0 = -((lines.length - 1) * lh) / 2 + 2;
+  lines.forEach((ln, idx) => ctx.fillText(ln, 0, y0 + idx * lh));
+  ctx.restore();
+}
 /** thought bubble at (x, y) with an icon drawn inside by inner(x, y) */
 export function thought(x, y, s, inner, tx, ty) {
   ctx.save(); circle(tx, ty, 14 * s, P.white); circle(lerp(tx, x, 0.45), lerp(ty, y, 0.45) + 20 * s, 22 * s, P.white);
@@ -153,14 +206,36 @@ export function thought(x, y, s, inner, tx, ty) {
 /** cinema bars for dramatic beats (a 0..1) */
 export function cinemaBars(a) { if (a <= 0) return; const h = 170 * a; ctx.fillStyle = P.ink; ctx.fillRect(-300, -300, W + 600, h + 300); ctx.fillRect(-300, H - h, W + 600, h + 300); }
 
-// ═════════════════════════ CAPTION LOOK (used by captions.js and the sheet) ═════════════════════════
-export const CAPLOOK = { font: '800 92px Inter', y: 1690, maxW: 920, fg: P.white, hi: P.gold, box: 'rgba(28,28,34,0.86)' };
+// ═════════════════════════ CAPTION LOOK (strictly inside y=1180..1460 & x<=880) ═════════════════════════
+export const CAPLOOK = { font: '800 84px Inter', x: 465, y: 1320, maxW: 760, maxH: 240, fg: P.white, hi: P.gold, box: 'rgba(28,28,34,0.88)' };
 /** draw one caption: words [{txt, hi}] centred at (x, y) on a dark rounded bar */
 export function captionBar(words, x, y, sc = 1, look = CAPLOOK) {
   ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.font = look.font; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-  const sp = 26, ws = words.map((w) => ctx.measureText(w.txt).width), tw = ws.reduce((a, b) => a + b, 0) + sp * (words.length - 1);
-  const fit = Math.min(1, (look.maxW || 960) / (tw + 80)); ctx.scale(fit, fit);
-  rr(-tw / 2 - 40, -72, tw + 80, 144, 30); ctx.fillStyle = look.box; ctx.fill();
-  let cx = -tw / 2; words.forEach((w, i) => { ctx.fillStyle = w.hi ? look.hi : look.fg; ctx.fillText(w.txt, cx, 4); cx += ws[i] + sp; });
+  const sp = 24, maxW = look.maxW || 760;
+  const lineW = (ws) => ws.reduce((a, w) => a + ctx.measureText(w.txt).width, 0) + sp * (ws.length - 1);
+  let lines = [words];
+  if (lineW(words) > maxW - 70 && words.length > 1) {
+    let best = null;
+    for (let i = 1; i < words.length; i++) {
+      const a = words.slice(0, i), b = words.slice(i), m = Math.max(lineW(a), lineW(b));
+      if (!best || m < best.m) best = { m, l: [a, b] };
+    }
+    lines = best.l;
+  }
+  const tw = Math.max(...lines.map(lineW));
+  const boxH = lines.length > 1 ? 210 : 132;
+  const fit = Math.min(1, maxW / (tw + 76), (look.maxH || 240) / boxH);
+  ctx.scale(fit, fit);
+  recordLayout('caption', words.map((w) => w.txt).join(' '), -tw / 2 - 38, -boxH / 2, tw + 76, boxH, (tw + 76) * fit > maxW + 2);
+  rr(-tw / 2 - 38, -boxH / 2, tw + 76, boxH, 28); ctx.fillStyle = look.box; ctx.fill();
+  const lh = 94, y0 = -((lines.length - 1) * lh) / 2;
+  lines.forEach((ln, li) => {
+    let cx = -lineW(ln) / 2; const ly = y0 + li * lh;
+    ln.forEach((w) => {
+      ctx.fillStyle = w.hi ? look.hi : look.fg;
+      ctx.fillText(w.txt, cx, ly + 3);
+      cx += ctx.measureText(w.txt).width + sp;
+    });
+  });
   ctx.restore();
 }

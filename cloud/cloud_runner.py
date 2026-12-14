@@ -38,14 +38,29 @@ except ImportError:
     HttpError = Exception
 
 from cloud.state_manager import StateManager, get_state_manager
-from cloud.topic_guard import TopicGuard, extract_content_tokens
+from cloud.topic_guard import TopicGuard, extract_content_tokens, load_concept_blacklist
 from cloud.script_guard import ScriptGuard
 from cloud.asset_guard import AssetGuard, compute_asset_seed
 from cloud.audio_master import normalize_to_lufs_ffmpeg
-from cloud.preflight_qa import verify_whisper_alignment, verify_audio_mix, run_chrome_smoke_check
+from cloud.preflight_qa import (
+    DANGLING_END_WORDS,
+    DIRECTIONAL_ANTONYM_PAIRS,
+    PILL_DANGLING_WORDS,
+    PILL_LEADING_VERBS,
+    OFF_SLOT_HASHTAGS,
+    check_title_claim_polarity,
+    verify_whisper_alignment,
+    verify_audio_mix,
+    verify_duration_bounds,
+    verify_script_integrity,
+    verify_metadata_integrity,
+    verify_template_leakage,
+    run_chrome_smoke_check,
+)
 from cloud.style_router import scaffold_styled_project
 from cloud.visual_engine_2d import scaffold_2d_project, evaluate_visual_uniqueness, build_music_config
 from cloud.duplicate_detector import VideoQualityAuditor, compute_file_sha256
+from cloud.analytics_sync import format_performance_prompt_guidance
 
 PUBLISHED_FILE = ROOT / '_published.md'
 SKILL_DIR = ROOT / 'faceless-shorts'
@@ -53,30 +68,47 @@ PROJECTS_DIR = ROOT / 'projects'
 SLOTS_FILE = ROOT / 'config' / 'slots.json'
 
 
-def load_slots_config():
+DAY_OF_WEEK_SLOT_MAP: Dict[int, str] = {
+    0: "1",  # Monday    -> Slot 1: Human Body Mechanics & Everyday Myths (~60%)
+    1: "2",  # Tuesday   -> Slot 2: Counterintuitive Survival Physics (~25%)
+    2: "1",  # Wednesday -> Slot 1: Human Body Mechanics & Everyday Myths
+    3: "2",  # Thursday  -> Slot 2: Counterintuitive Survival Physics
+    4: "1",  # Friday    -> Slot 1: Human Body Mechanics & Everyday Myths
+    5: "1",  # Saturday  -> Slot 1: Human Body Mechanics & Everyday Myths
+    6: "3",  # Sunday    -> Slot 3: Everyday Sensory & Physics Paradoxes (~15%)
+}
+
+WEEKDAY_ABBR = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def load_slots_payload() -> dict:
     if not SLOTS_FILE.exists():
         raise FileNotFoundError(f"Missing config file: {SLOTS_FILE}")
-    return json.loads(SLOTS_FILE.read_text(encoding='utf-8'))['slots']
+    return json.loads(SLOTS_FILE.read_text(encoding='utf-8'))
+
+
+def load_slots_config():
+    return load_slots_payload()['slots']
 
 
 def detect_current_slot(slots_cfg: dict, schedule_cron: Optional[str] = None) -> str:
-    """Detects the current slot from GitHub schedule cron or circular UTC hour distance (7, 13, 17)."""
-    cron = (schedule_cron if schedule_cron is not None else os.environ.get("GITHUB_SCHEDULE", "")).strip()
-    if cron:
-        for slot_id, info in slots_cfg.items():
-            if info.get("cron_utc", "").strip() == cron:
-                return slot_id
+    """Routes `--slot auto` by UTC day-of-week enforcing the 60 / 25 / 15 niche split.
 
-    utc_hour = datetime.now(timezone.utc).hour
-    best_slot = "1"
-    min_diff = 99
+    Mon, Wed, Fri, Sat (~60%) -> Slot 1 (Human Body Mechanics & Everyday Myths)
+    Tue, Thu           (~25%) -> Slot 2 (Counterintuitive Survival Physics)
+    Sun                (~15%) -> Slot 3 (Everyday Sensory & Physics Paradoxes)
+    """
+    _ = schedule_cron if schedule_cron is not None else os.environ.get("GITHUB_SCHEDULE", "")
+    weekday_idx = datetime.now(timezone.utc).weekday()
+    weekday_tag = WEEKDAY_ABBR[weekday_idx]
+
     for slot_id, info in slots_cfg.items():
-        raw_diff = abs(utc_hour - info.get('target_hour_utc', 0))
-        diff = min(raw_diff, 24 - raw_diff)
-        if diff < min_diff:
-            min_diff = diff
-            best_slot = slot_id
-    return best_slot
+        days = [str(d).strip().lower() for d in info.get("days_of_week", [])]
+        if weekday_tag in days:
+            return str(slot_id)
+
+    mapped = DAY_OF_WEEK_SLOT_MAP.get(weekday_idx, "1")
+    return mapped if mapped in slots_cfg else next(iter(slots_cfg.keys()), "1")
 
 
 def get_published_topics(
@@ -106,26 +138,371 @@ def get_published_topics(
     return topics
 
 
-def _recent_published_list(published_topics: set, state_mgr: Optional[StateManager] = None, limit: int = 45) -> List[str]:
-    """Returns up to `limit` most recently published/reserved topics ordered newest-first."""
+def _recent_published_list(
+    published_topics: set,
+    state_mgr: Optional[StateManager] = None,
+    limit: Optional[int] = None,
+) -> List[str]:
+    """Returns published/reserved topics ordered newest-first (entire history by default)."""
     ordered: List[str] = []
     seen = set()
     if state_mgr is not None:
         records = sorted(
-            state_mgr.get_all_published_and_reserved_topics(),
+            state_mgr.get_all_historical_concept_records(),
             key=lambda r: str(r.get("published_at") or r.get("reserved_at") or r.get("updated_at") or ""),
             reverse=True,
         )
         for r in records:
             t = str(r.get("topic", "")).strip()
+            ck = str(r.get("concept_key", "")).strip()
+            label = f"{t} [{ck}]" if ck else t
             if t and t.lower() not in seen:
                 seen.add(t.lower())
-                ordered.append(t)
+                ordered.append(label)
     for t in sorted(published_topics):
         if t and t.lower() not in seen:
             seen.add(t.lower())
             ordered.append(t)
-    return ordered[:limit]
+    return ordered[:limit] if limit is not None else ordered
+
+
+def run_pre_render_qa_gates(
+    proj_dir: Path,
+    script_data: Dict[str, Any],
+    metadata_candidate: Dict[str, Any],
+    slot_info: Dict[str, Any],
+    cover_out: Optional[Path] = None,
+    allow_fallback: bool = True,
+    min_hook_luma: float = 18.0,
+    core_claim: str = "",
+) -> Dict[str, Any]:
+    """Runs all Gate 3C fail-fast checks before Stage 4 Chrome video rendering begins."""
+    ok_al, al_msg, al_meta = verify_whisper_alignment(proj_dir, allow_fallback=allow_fallback)
+    if not ok_al:
+        raise RuntimeError(f"Gate 3C Whisper Alignment Rejected: {al_msg}")
+
+    mix_wav = Path(proj_dir) / 'data' / 'mix.wav'
+    ok_au, au_msg, au_meta = verify_audio_mix(mix_wav, expected_duration=al_meta.get('duration_sec'))
+    if not ok_au:
+        raise RuntimeError(f"Gate 3C Audio Mix Rejected: {au_msg}")
+
+    ok_dur, dur_msg, dur_meta = verify_duration_bounds(mix_wav=mix_wav, duration_sec=au_meta.get('duration_sec'))
+    if not ok_dur:
+        raise RuntimeError(f"Gate 3C Duration Bounds Rejected: {dur_msg}")
+
+    ok_sc, sc_msg, sc_meta = verify_script_integrity(script_data, slot_info=slot_info)
+    if not ok_sc:
+        raise RuntimeError(f"Gate 3C Script Integrity Rejected: {sc_msg}")
+
+    ok_md, md_msg, md_meta = verify_metadata_integrity(
+        metadata=metadata_candidate,
+        slot_info=slot_info,
+        core_claim=core_claim,
+    )
+    if not ok_md:
+        raise RuntimeError(f"Gate 3C Metadata Integrity Rejected: {md_msg}")
+
+    ok_lk, lk_msg, lk_meta = verify_template_leakage(proj_dir=proj_dir, script_data=script_data)
+    if not ok_lk:
+        raise RuntimeError(f"Gate 3C Template Leakage Rejected: {lk_msg}")
+
+    ok_ch, ch_msg, ch_meta = run_chrome_smoke_check(
+        proj_dir,
+        cover_out=cover_out,
+        min_hook_luma=min_hook_luma,
+        audio_duration=au_meta.get('duration_sec'),
+    )
+    if not ok_ch:
+        raise RuntimeError(f"Gate 3C Chrome 5-Keyframe Smoke Check Rejected: {ch_msg}")
+
+    print(f"[Gate 3C PASSED] {al_msg} | {au_msg} | {dur_msg} | {sc_msg} | {md_msg} | {lk_msg} | {ch_msg}")
+    return {
+        "alignment": al_meta,
+        "audio": au_meta,
+        "duration": dur_meta,
+        "script": sc_meta,
+        "metadata": md_meta,
+        "leakage": lk_meta,
+        "chrome": ch_meta,
+    }
+
+
+def _generate_caps_chunks(text: str, focus_word: str = "") -> str:
+    """Splits a narration sentence into 1-3 word caption chunks with one *focus word."""
+    words = [w for w in str(text or "").strip().split() if w]
+    if not words:
+        return ""
+    focus_idx = -1
+    if focus_word:
+        fw_low = re.sub(r'[^\w]', '', focus_word.lower())
+        for idx, w in enumerate(words):
+            if fw_low and fw_low in re.sub(r'[^\w]', '', w.lower()):
+                focus_idx = idx
+                break
+    if focus_idx < 0:
+        # Pick longest informative word
+        best_len = -1
+        for idx, w in enumerate(words):
+            clean_w = re.sub(r'[^\w]', '', w)
+            if len(clean_w) > best_len:
+                best_len = len(clean_w)
+                focus_idx = idx
+
+    chunks = []
+    for start in range(0, len(words), 3):
+        grp = []
+        for offset, w in enumerate(words[start:start + 3]):
+            abs_i = start + offset
+            if abs_i == focus_idx and not w.startswith("*"):
+                grp.append(f"*{w}")
+            else:
+                grp.append(w)
+        chunks.append(" ".join(grp))
+    return " | ".join(chunks)
+
+
+def normalize_script_payload(candidate: Dict[str, Any]) -> Dict[str, Any]:
+    """Normalizes beat-based Gemini output or legacy fallback dicts into unified lines + metadata."""
+    out = dict(candidate)
+    core_claim = str(out.get("core_claim") or out.get("core_phenomenon") or "").strip()
+    if core_claim:
+        out["core_claim"] = core_claim
+        out["core_phenomenon"] = core_claim
+
+    if isinstance(out.get("beats"), list) and out["beats"]:
+        lines: List[Dict[str, Any]] = []
+        for idx, beat in enumerate(out["beats"]):
+            if not isinstance(beat, dict):
+                continue
+            narration = sanitize_text_for_tts(str(beat.get("narration") or beat.get("text") or "").strip())
+            pill_label = str(beat.get("pill_label") or beat.get("pill") or "").strip()
+            visual_action = str(beat.get("visual_action") or "").strip()
+            scene_type = str(beat.get("scene_type") or "").strip()
+            focus_word = str(beat.get("focus_word") or "").strip()
+            if not focus_word and narration:
+                content_toks = [re.sub(r'[^\w]', '', w) for w in narration.split() if len(re.sub(r'[^\w]', '', w)) >= 4]
+                focus_word = content_toks[-1] if content_toks else ""
+            caps = str(beat.get("caps") or "").strip() or _generate_caps_chunks(narration, focus_word)
+            vis_obj: Dict[str, Any] = {"pill": pill_label, "focus_word": focus_word}
+            if visual_action:
+                vis_obj["visual_action"] = visual_action
+            if scene_type:
+                vis_obj["scene_type"] = scene_type
+            if isinstance(beat.get("card_data"), dict):
+                vis_obj["card_data"] = dict(beat["card_data"])
+            elif idx == len(out["beats"]) - 1 and core_claim:
+                summary_words = " ".join(core_claim.split()[:4]).upper().rstrip(".,!?")
+                vis_obj["card_data"] = {"takeaway": summary_words}
+
+            line_entry: Dict[str, Any] = {
+                "text": narration,
+                "caps": caps,
+                "visual": vis_obj,
+            }
+            if "gap" in beat:
+                line_entry["gap"] = beat["gap"]
+            lines.append(line_entry)
+        out["lines"] = lines
+    elif isinstance(out.get("lines"), list):
+        norm_lines = []
+        for ln in out["lines"]:
+            if not isinstance(ln, dict):
+                continue
+            ln_copy = dict(ln)
+            ln_copy["text"] = sanitize_text_for_tts(str(ln_copy.get("text", "")))
+            if not ln_copy.get("caps"):
+                fw = ln_copy.get("visual", {}).get("focus_word", "") if isinstance(ln_copy.get("visual"), dict) else ""
+                ln_copy["caps"] = _generate_caps_chunks(ln_copy["text"], fw)
+            norm_lines.append(ln_copy)
+        out["lines"] = norm_lines
+
+    out.setdefault("ending_type", "payoff_punchline")
+    return out
+
+
+def validate_pill_label(label: str) -> Tuple[bool, str]:
+    """Validates that a pill_label is 2-4 natural English words (<= 24 chars), never garbled fragments."""
+    raw = str(label or "").strip()
+    if not raw:
+        return False, "Empty pill_label."
+    if len(raw) > 24:
+        return False, f"pill_label '{raw}' exceeds 24 chars ({len(raw)})."
+    if re.search(r'[{}[\]<>|_=\\]', raw):
+        return False, f"pill_label '{raw}' contains invalid markup symbols."
+
+    words = [w for w in raw.split() if w]
+    if len(words) < 2 or len(words) > 4:
+        return False, f"pill_label '{raw}' must be 2-4 words (got {len(words)})."
+
+    cleaned = [re.sub(r'[^a-z0-9]', '', w.lower()) for w in words]
+    if any(not cw for cw in cleaned):
+        return False, f"pill_label '{raw}' contains non-alphanumeric fragment."
+    if cleaned[0] in PILL_DANGLING_WORDS or cleaned[-1] in PILL_DANGLING_WORDS:
+        return False, f"pill_label '{raw}' has dangling connector word."
+    if cleaned[0] in PILL_LEADING_VERBS:
+        return False, f"pill_label '{raw}' is a garbled verb-first fragment."
+    for idx in range(len(cleaned) - 1):
+        if cleaned[idx] == cleaned[idx + 1]:
+            return False, f"pill_label '{raw}' repeats consecutive word '{cleaned[idx]}'."
+
+    # Catch stacked conflicting/redundant thermal fragments (e.g. "FREEZE FASTER COLD")
+    stacked_mods = {"freeze", "frozen", "cold", "icy", "hot", "warm", "boil", "faster", "slower", "quicker"}
+    if len(cleaned) >= 3 and all(w in stacked_mods for w in cleaned):
+        return False, f"pill_label '{raw}' is a garbled modifier stack without a noun."
+    if {"freeze", "cold"}.issubset(set(cleaned)) and len(cleaned) <= 3 and "faster" in cleaned:
+        return False, f"pill_label '{raw}' is a garbled keyword fragment."
+
+    return True, "OK"
+
+
+def validate_generated_script(
+    candidate: Dict[str, Any],
+    slot_info: Optional[Dict[str, Any]] = None,
+    strict_beat_schema: bool = True,
+) -> Tuple[bool, str]:
+    """Programmatic post-generation QA gate for title, word count, endings, polarity, pills, and SEO."""
+    if not isinstance(candidate, dict):
+        return False, "Candidate payload is not a JSON object."
+
+    norm = normalize_script_payload(candidate)
+    title = str(norm.get("title") or "").strip()
+    clean_title = re.sub(r'#shorts', '', title, flags=re.IGNORECASE).strip()
+    if not title or not clean_title:
+        return False, "Missing video title."
+    if "#shorts" in title.lower():
+        return False, f"Title '{title}' must not stuff '#shorts' into the title."
+    if len(title) > 52:
+        return False, f"Title '{title}' exceeds 52 chars ({len(title)})."
+
+    core_claim = str(norm.get("core_claim") or "").strip()
+    if len(core_claim) < 10:
+        return False, "Missing or too-short core_claim."
+
+    ending_type = str(norm.get("ending_type") or "").strip()
+    if ending_type not in ("payoff_punchline", "verified_loop"):
+        return False, f"Invalid ending_type '{ending_type}'; must be 'payoff_punchline' or 'verified_loop'."
+
+    # Directional / polarity consistency check between title and core_claim
+    pol_ok, pol_reason = check_title_claim_polarity(title, core_claim)
+    if not pol_ok:
+        return False, pol_reason
+
+    beats = norm.get("beats") if isinstance(norm.get("beats"), list) else None
+    lines = norm.get("lines") if isinstance(norm.get("lines"), list) else []
+    if strict_beat_schema:
+        if not beats or not (4 <= len(beats) <= 6):
+            cnt = len(beats) if beats else 0
+            return False, f"Expected 4-6 beats in Gemini schema (got {cnt})."
+    elif not (4 <= len(lines) <= 7):
+        return False, f"Expected 4-7 lines (got {len(lines)})."
+
+    # Word count check (60..88 words)
+    all_texts = [str(ln.get("text") or "").strip() for ln in lines if str(ln.get("text") or "").strip()]
+    if not all_texts:
+        return False, "Script contains no spoken narration lines."
+    words = " ".join(all_texts).split()
+    word_count = len(words)
+    if word_count < 60 or word_count > 88:
+        return False, f"Narration word count {word_count} out of 60-88 word target range."
+
+    # Final line completeness & anti-dangling check
+    last_line = all_texts[-1].rstrip('"\') ')
+    if last_line.endswith("..") or "..." in last_line:
+        return False, f"Dangling ellipsis cutoff in final line: '{all_texts[-1]}'."
+    if not re.search(r'[.!?]$', last_line):
+        return False, f"Final line missing terminal punctuation (. ! ?): '{all_texts[-1]}'."
+    final_word = re.sub(r'[^a-zA-Z]', '', last_line.split()[-1]).lower()
+    if final_word in DANGLING_END_WORDS:
+        return False, f"Final line ends on dangling connector '{final_word}': '{all_texts[-1]}'."
+
+    # Validate every pill_label
+    if beats:
+        for idx, b in enumerate(beats):
+            pill = str(b.get("pill_label") or b.get("pill") or "").strip()
+            p_ok, p_reason = validate_pill_label(pill)
+            if not p_ok:
+                return False, f"Beat {idx + 1} invalid pill_label: {p_reason}"
+    else:
+        for idx, ln in enumerate(lines):
+            vis = ln.get("visual") if isinstance(ln.get("visual"), dict) else {}
+            pill = str(vis.get("pill") or "").strip()
+            if pill:
+                p_ok, p_reason = validate_pill_label(pill)
+                if not p_ok:
+                    return False, f"Line {idx + 1} invalid visual.pill: {p_reason}"
+
+    # Description & pinned comment validation
+    desc = str(norm.get("description") or "").strip()
+    if strict_beat_schema or desc:
+        if not desc:
+            return False, "Missing description."
+        if "watch full explainer" in desc.lower():
+            return False, "Description contains forbidden boilerplate 'Watch full explainer videos!'."
+        found_tags = [ht.lower() for ht in re.findall(r'#[A-Za-z0-9_]+', desc)]
+        slot_name_l = str((slot_info or {}).get("name", "")).lower()
+        if "space" not in slot_name_l and "cosmic" not in slot_name_l:
+            bad_tags = [ht for ht in found_tags if ht in OFF_SLOT_HASHTAGS]
+            if bad_tags:
+                return False, f"Description contains off-slot space hashtags: {bad_tags}."
+        if len(found_tags) < 3 or len(found_tags) > 4:
+            return False, f"Description must contain 3-4 topic-accurate hashtags (got {len(found_tags)})."
+        prose_only = re.sub(r'#[A-Za-z0-9_]+', '', desc).strip()
+        if len(prose_only) < 20:
+            return False, "Description prose is too short."
+
+    pinned = str(norm.get("pinned_comment") or "").strip()
+    if strict_beat_schema or pinned:
+        if len(pinned) < 10 or not pinned.endswith("?"):
+            return False, f"pinned_comment must be a specific engagement question ending in '?' (got '{pinned}')."
+
+    return True, f"Script validated ({word_count} words, {len(lines)} beats, ending={ending_type})."
+
+
+def build_script_json_data(
+    item: Dict[str, Any],
+    manifest: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
+    """Builds high-energy script.json payload (am_michael, 1.10x, tight dead-air pacing)."""
+    final_music_cfg = (manifest or {}).get("music_config", {"mode": "bed", "bpm": 88, "root_hz": 220.0, "music_seed": 17})
+    loop_lines = [dict(l) for l in item.get("lines", [])]
+    if loop_lines:
+        loop_lines[-1]["gap"] = min(float(loop_lines[-1].get("gap", 0.0)), 0.06)
+
+    return {
+        "title": item.get("title", ""),
+        "voice": "am_michael",
+        "speed": float(os.environ.get("VOICE_SPEED", "1.10")),
+        "lead": float(os.environ.get("SCRIPT_LEAD", "0.04")),
+        "outro": float(os.environ.get("SCRIPT_OUTRO", "0.12")),
+        "gap": float(os.environ.get("SCRIPT_GAP", "0.06")),
+        "ending_type": item.get("ending_type", "payoff_punchline"),
+        "music": final_music_cfg.get("mode", "bed"),
+        "music_config": final_music_cfg,
+        "sources": item.get("sources", ["Peer-Reviewed Physiology & Physics Literature"]),
+        "lines": loop_lines,
+    }
+
+
+def _slot_default_hashtags(slot_info: dict, topic: str) -> List[str]:
+    """Selects 3-4 strictly slot-accurate hashtags (never off-slot #space on body/survival/sensory)."""
+    slot_id = str(slot_info.get("slot_id", ""))
+    slot_name_l = str(slot_info.get("name", "")).lower()
+    if slot_id == "1" or "body" in slot_name_l:
+        base = ["#humanbody", "#anatomy", "#sciencefacts"]
+    elif slot_id == "2" or "survival" in slot_name_l:
+        base = ["#survival", "#physics", "#safetyfacts"]
+    elif slot_id == "3" or "paradox" in slot_name_l or "sensory" in slot_name_l:
+        base = ["#physics", "#scienceexperiment", "#everydayscience"]
+    else:
+        base = ["#science", "#facts", "#shorts"]
+
+    topic_tokens = [tok.lower() for tok in sorted(extract_content_tokens(topic)) if len(tok) >= 4]
+    for tok in topic_tokens:
+        ht = f"#{tok}"
+        if ht not in base and ht not in OFF_SLOT_HASHTAGS:
+            base.append(ht)
+            break
+    return base[:4]
 
 
 def build_release_metadata(
@@ -144,41 +521,64 @@ def build_release_metadata(
     pinned_comment: str = "",
     mirror_url: str = "",
     cover_file: str = "cover.jpg",
+    description: str = "",
+    core_claim: str = "",
+    ending_type: str = "payoff_punchline",
 ) -> Dict[str, Any]:
     """Builds rich SEO metadata payload for direct YouTube upload and Zapier GitHub Releases."""
     clean_title = re.sub(r'#shorts', '', title, flags=re.IGNORECASE).strip()
     hook_line = str(lines[0].get("text", topic)).strip() if lines else topic
-    key_beat = str(lines[min(2, len(lines) - 1)].get("text", "")).strip() if lines else ""
-    genre_tag = re.sub(r'[^A-Za-z0-9]+', '', slot_info.get('name', 'Science'))
-    topic_tokens = [tok.capitalize() for tok in sorted(extract_content_tokens(topic))[:4]]
-    hashtags = ["#shorts", f"#{genre_tag}" if genre_tag else "#science", "#didyouknow", "#facts"]
-    for tok in topic_tokens:
-        ht = f"#{tok.lower()}"
-        if ht not in hashtags:
-            hashtags.append(ht)
+    key_beat = str(core_claim or (lines[min(2, len(lines) - 1)].get("text", "") if lines else "")).strip()
+    topic_tokens = [tok.lower() for tok in sorted(extract_content_tokens(topic))[:4]]
+    slot_hashtags = _slot_default_hashtags(slot_info, topic)
 
-    desc_parts = [hook_line]
-    if key_beat and key_beat != hook_line:
-        desc_parts.append(key_beat)
-    if sources:
-        desc_parts.append("Sources: " + " | ".join(str(s) for s in sources[:3]))
-    desc_parts.append(" ".join(hashtags[:8]))
-    description = "\n\n".join(desc_parts)
+    raw_desc = str(description or "").strip()
+    if raw_desc:
+        # Sanitize any accidental off-slot tags or boilerplate
+        cleaned_desc = re.sub(r'watch full explainer videos!?', '', raw_desc, flags=re.IGNORECASE).strip()
+        slot_name_l = str(slot_info.get("name", "")).lower()
+        if "space" not in slot_name_l and "cosmic" not in slot_name_l:
+            for bad_ht in OFF_SLOT_HASHTAGS:
+                cleaned_desc = re.sub(re.escape(bad_ht) + r'\b', '', cleaned_desc, flags=re.IGNORECASE)
+        cleaned_desc = re.sub(r'\s{2,}', ' ', cleaned_desc).strip()
+        found_hashtags = re.findall(r'#[A-Za-z0-9_]+', cleaned_desc)
+        if len(found_hashtags) < 3:
+            needed = [ht for ht in slot_hashtags if ht.lower() not in [f.lower() for f in found_hashtags]]
+            cleaned_desc = f"{cleaned_desc} {' '.join(needed[:max(0, 3 - len(found_hashtags))])}".strip()
+        elif len(found_hashtags) > 4:
+            # Keep first 4 hashtags
+            prose = re.sub(r'#[A-Za-z0-9_]+', '', cleaned_desc).strip()
+            cleaned_desc = f"{prose} {' '.join(found_hashtags[:4])}".strip()
+        hashtags = re.findall(r'#[A-Za-z0-9_]+', cleaned_desc)[:4]
+        final_description = cleaned_desc
+    else:
+        hashtags = slot_hashtags[:4]
+        desc_parts = [hook_line]
+        if key_beat and key_beat != hook_line:
+            desc_parts.append(key_beat)
+        if sources:
+            desc_parts.append("Sources: " + " | ".join(str(s) for s in sources[:3]))
+        if "#shorts" not in [h.lower() for h in hashtags]:
+            hashtags = (["#shorts"] + hashtags)[:4]
+        desc_parts.append(" ".join(hashtags))
+        final_description = "\n\n".join(desc_parts)
 
     merged_tags = list(dict.fromkeys(
         [str(t).strip().lstrip("#") for t in (tags or []) if str(t).strip()]
-        + ["shorts", "facts", "explainer", theme_name.lower()]
-        + [tok.lower() for tok in topic_tokens]
+        + [h.lstrip("#").lower() for h in hashtags]
+        + [tok for tok in topic_tokens]
     ))[:12]
 
-    default_comment = pinned_comment.strip() or f"Did you already know how {clean_title.lower().rstrip('?.!')} works? Drop your take below!"
+    default_comment = pinned_comment.strip() or f"Did you already believe the myth about {clean_title.lower().rstrip('?.!')}?"
 
     return {
-        "title": title,
+        "title": clean_title,
         "clean_title": clean_title,
-        "description": description,
+        "core_claim": core_claim,
+        "ending_type": ending_type,
+        "description": final_description,
         "tags": merged_tags,
-        "hashtags": hashtags[:8],
+        "hashtags": hashtags,
         "category_id": str(category_id),
         "pinned_comment": default_comment,
         "sources": list(sources or []),
@@ -217,55 +617,60 @@ def generate_with_gemini(
     genre_name = slot_info['name']
     style = slot_info.get('style', '2d-motion')
 
-    # Chronological most recent sample prevents stale topic collisions as history grows
-    sample_published = _recent_published_list(published_topics, state_mgr=state_mgr, limit=45)
+    # Full historical topic + concept registry + 90-day blacklist + real channel performance feedback
+    all_published = _recent_published_list(published_topics, state_mgr=state_mgr, limit=None)
+    concept_blacklist = load_concept_blacklist()
+    perf_guidance = format_performance_prompt_guidance(
+        state_dir=state_mgr.state_dir if state_mgr is not None else None
+    )
 
-    prompt = f"""You are an expert producer of high-retention YouTube Shorts (30-38s calm viral explainers).
-Your channel publishes calm, authoritative, high-curiosity educational explainers with fast visual storytelling.
+    prompt = f"""You are an expert producer of high-retention YouTube Shorts targeting >72% Viewed vs Swiped Away and >90% Average Percentage Viewed (24-32 seconds total).
 
 Current Specialized Genre: {genre_name}
 Genre Focus & Constraints: {prompt_theme}
 Visual Engine Mode: {style}
-Previously published topics to NEVER repeat or reword: {sample_published}
-{negative_constraints}
+90-Day Concept Blacklist (ABSOLUTELY FORBIDDEN): {concept_blacklist}
+Previously published topics to NEVER repeat or reword: {all_published}
+{perf_guidance}{negative_constraints}
 
-Pick a completely fresh, unrepeated, viral curiosity topic strictly within this genre.
-Write an original script (72-88 words total, 6-8 punchy spoken lines, calm explanation pace ~0.91x).
-Structure for maximum retention and seamless replay:
-1. Immediate scroll-stopping hook question in Line 1 (max 12 words).
-2. Rapid visual escalation & concrete numbers/mechanics in Lines 2-5.
-3. Surprising twist or counter-intuitive physical/historical truth in Line 6.
-4. Final line that loops directly back into the opening question without an outro sign-off.
+Pick a completely fresh, unrepeated topic strictly within this genre that passes ALL THREE filters:
+(a) Direct human/body stakes ("you")
+(b) Counterintuitive myth-break or paradox
+(c) Instantly visualizable without technical jargon
 
-Format strictly as JSON with this schema:
+STRICT SCRIPT RULES:
+- Total word count across all beats MUST be 65 to 82 words (yields 24-32s at 1.10x narration speed).
+- Provide 4 to 6 short visual-narration beats.
+- Beat 1 (0-2.5s): Immediate pattern-interrupt myth-break addressing "you" directly. ZERO intros, ZERO "Have you ever wondered", ZERO academic framing.
+- Beats 2-4: Escalate the concrete physical or biological mechanism using everyday analogies (zero unexplained jargon).
+- Final Beat: Complete, grammatically finished sentence with a memorable twist or takeaway. NEVER end mid-sentence or on dangling fragments like "...which explains why", "...if you survive when", or "...before you experience".
+- Both `title` and narration MUST strictly agree on `core_claim` with zero directional contradiction.
+- Every `pill_label` MUST be 2-4 natural English words (<= 24 chars), never garbled keyword fragments like "FREEZE FASTER COLD" or "RISES HYDROGEN".
+- `description`: 2 concise, keyword-rich sentences summarizing the exact question answered + 3-4 topic-accurate hashtags matching {genre_name}. NEVER include `#space` on non-space topics and NEVER include "Watch full explainer videos!".
+
+Format strictly as JSON with this exact schema:
 {{
   "topic": "Short topic description",
+  "concept_key": "two_three_roots",
+  "core_claim": "One factual sentence that BOTH the title and narration agree on.",
   "style": "{style}",
-  "title": "Curiosity Title Under 48 Chars Ending In #shorts",
-  "pinned_comment": "Short engaging question for viewers in comments",
+  "title": "Clean Myth-Break Title <= 52 Chars (NO #shorts)",
+  "ending_type": "payoff_punchline",
+  "description": "Two concise sentences summarizing the exact answer. #tag1 #tag2 #tag3",
+  "pinned_comment": "One short specific engagement question tied to the myth?",
   "music_mood": "bed or tension or ambient",
   "sources": ["Source 1", "Source 2"],
-  "lines": [
+  "beats": [
     {{
-      "text": "Hook question first line?",
-      "caps": "Hook *question | first *line?",
-      "visual": {{ "pill": "SHORT 2-3 WORD TOPIC LABEL", "focus_word": "question" }}
-    }},
-    {{
-      "text": "Escalation line with concrete numbers or mechanism...",
-      "caps": "Escalation *line",
-      "visual": {{ "pill": "FACT LABEL FROM THIS LINE", "focus_word": "mechanism", "card_data": {{ "value": "900 LBS", "label": "GRAIN FRICTION" }} }}
-    }},
-    ...
-    {{
-      "text": "Last line looping directly back to start...",
-      "caps": "Looping back | to *start",
-      "gap": 0.15,
-      "visual": {{ "pill": "TOPIC CALLBACK LABEL", "focus_word": "start", "card_data": {{ "takeaway": "SHORT TOPIC SUMMARY" }} }}
+      "narration": "Beat 1 direct myth-break hook addressing you...",
+      "caps": "Direct *myth-break | hook *line",
+      "visual_action": "Concrete visual motion on screen",
+      "pill_label": "TWO TO FOUR WORDS",
+      "scene_type": "HERO_MECHANISM"
     }}
   ]
 }}
-CRITICAL: Every visual.pill and card_data label MUST be 100% specific to that exact line and topic. NEVER use generic filler cards like "Curious Reality", "Did You Know This?", "Remember To Look Closer", or "Observe The Difference".
+CRITICAL: `ending_type` must be `"payoff_punchline"` (default) or `"verified_loop"`.
 Only return valid JSON."""
 
     env_models = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()]
@@ -296,9 +701,29 @@ Only return valid JSON."""
                         match = re.search(r'\{.*\}', raw_text, re.DOTALL)
                         if match:
                             res = json.loads(match.group(0))
-                            if isinstance(res, dict) and res.get("topic") and res.get("title") and isinstance(res.get("lines"), list) and res["lines"]:
+                            has_beats_or_lines = (
+                                (isinstance(res.get("beats"), list) and len(res["beats"]) > 0)
+                                or (isinstance(res.get("lines"), list) and len(res["lines"]) > 0)
+                            )
+                            if (
+                                isinstance(res, dict)
+                                and res.get("topic")
+                                and res.get("title")
+                                and res.get("concept_key")
+                                and (res.get("core_claim") or res.get("core_phenomenon"))
+                                and has_beats_or_lines
+                            ):
+                                norm_res = normalize_script_payload(res)
+                                val_ok, val_reason = validate_generated_script(
+                                    norm_res,
+                                    slot_info=slot_info,
+                                    strict_beat_schema=isinstance(res.get("beats"), list),
+                                )
+                                if not val_ok:
+                                    errors.append(f"{model} ({ver}): script validator rejected output ({val_reason})")
+                                    break
                                 print(f"Successfully generated {genre_name} script using {model} ({ver})!")
-                                return res
+                                return norm_res
                             errors.append(f"{model} ({ver}): incomplete JSON schema")
                         else:
                             errors.append(f"{model} ({ver}): no JSON object in response")
@@ -338,22 +763,37 @@ def _select_available_fallback(
     for item in fallbacks:
         if item['topic'].lower() in published_topics or item['title'].lower() in published_topics:
             continue
-        is_u, _, _ = topic_guard.evaluate_topic_uniqueness(item['topic'], item['title'])
+        item_norm = normalize_script_payload(item)
+        concept_key = item_norm.get('concept_key', '')
+        core_phenomenon = item_norm.get('core_claim', item_norm.get('core_phenomenon', ''))
+        val_ok, _ = validate_generated_script(item_norm, slot_info=source_slot_info, strict_beat_schema=False)
+        if not val_ok:
+            continue
+        is_u, _, _ = topic_guard.evaluate_topic_uniqueness(
+            item_norm['topic'],
+            item_norm['title'],
+            concept_key=concept_key,
+            core_phenomenon=core_phenomenon,
+            require_concept_metadata=True,
+        )
         if not is_u:
             continue
-        script_u, _, script_meta = script_guard.evaluate_script_uniqueness(item['lines'], item['topic'], item['title'])
+        script_u, _, script_meta = script_guard.evaluate_script_uniqueness(item_norm['lines'], item_norm['topic'], item_norm['title'])
         if not script_u:
             continue
 
         reserved, _ = topic_guard.reserve_if_unique(
-            candidate_topic=item['topic'],
-            candidate_title=item['title'],
+            candidate_topic=item_norm['topic'],
+            candidate_title=item_norm['title'],
             slot_id=target_slot_id,
-            run_id=run_id
+            run_id=run_id,
+            concept_key=concept_key,
+            core_phenomenon=core_phenomenon,
+            require_concept_metadata=True,
         )
         if reserved:
-            selected = dict(item)
-            selected['lines'] = [dict(line) for line in item.get('lines', [])]
+            selected = dict(item_norm)
+            selected['lines'] = [dict(line) for line in item_norm.get('lines', [])]
             selected['_script_meta'] = script_meta
             if source_slot_id is not None:
                 selected['_source_slot_id'] = source_slot_id
@@ -389,11 +829,22 @@ def pick_topic_for_slot(
             try:
                 neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
                 candidate = generate_with_gemini(api_key, published_topics, slot_info, neg_constraint, state_mgr=state_mgr)
+                candidate = normalize_script_payload(candidate)
 
-                # Gate 1: Check topic uniqueness
+                # Post-generation script QA validator
+                val_ok, val_reason = validate_generated_script(candidate, slot_info=slot_info, strict_beat_schema=isinstance(candidate.get("beats"), list))
+                if not val_ok:
+                    print(f"[Script Validator Rejection] [Attempt {attempt}/3] {val_reason}")
+                    rejected_candidates.append((candidate.get("topic", ""), val_reason))
+                    continue
+
+                # Gate 1: Check concept & topic uniqueness
                 is_unique, reason, _ = topic_guard.evaluate_topic_uniqueness(
                     candidate_topic=candidate.get("topic", ""),
-                    candidate_title=candidate.get("title", "")
+                    candidate_title=candidate.get("title", ""),
+                    concept_key=candidate.get("concept_key", ""),
+                    core_phenomenon=candidate.get("core_claim", candidate.get("core_phenomenon", "")),
+                    require_concept_metadata=True,
                 )
                 if not is_unique:
                     print(f"[Gate 1 Rejection] [Attempt {attempt}/3] {reason}")
@@ -416,7 +867,10 @@ def pick_topic_for_slot(
                     candidate_topic=candidate["topic"],
                     candidate_title=candidate["title"],
                     slot_id=slot_id,
-                    run_id=run_id
+                    run_id=run_id,
+                    concept_key=candidate.get("concept_key", ""),
+                    core_phenomenon=candidate.get("core_phenomenon", ""),
+                    require_concept_metadata=True,
                 )
                 if reserved:
                     print(f"[Gate 1 & 2 Approved] Candidate verified & reserved: '{candidate['topic']}'")
@@ -630,14 +1084,33 @@ def main():
     parser = argparse.ArgumentParser(description="Autonomous Cloud Runner for YouTube Shorts")
     parser.add_argument('--slot', default=None, help="Slot ID (1-3 or auto)")
     parser.add_argument('--dry-run', action='store_true', help="Resolve slot and script without rendering/uploading")
+    parser.add_argument('--force', action='store_true', help="Bypass 20-hour publication cooldown guard")
     parser.add_argument('--state-dir', default=None, help="Override state directory (useful for isolated tests)")
     parser.add_argument('--published-file', default=None, help="Override _published.md path")
     parser.add_argument('--keep-reservation', action='store_true', help="Keep dry-run topic reservation active across sequential checks")
     args = parser.parse_args()
 
     print("=" * 60, flush=True)
-    print(" 3-TIMES-DAILY AUTONOMOUS SHORTS PIPELINE", flush=True)
+    print(" 1x-DAILY AUTONOMOUS SHORTS PIPELINE (60/25/15 NICHE SPLIT)", flush=True)
     print("=" * 60, flush=True)
+
+    state_mgr = get_state_manager(
+        state_dir=Path(args.state_dir) if args.state_dir else None,
+        published_file=Path(args.published_file) if args.published_file else None
+    )
+
+    if not args.dry_run and not args.force:
+        cooldown_ok, cooldown_msg, _ = state_mgr.check_publication_cooldown(cooldown_hours=20.0)
+        if not cooldown_ok:
+            print(f"[Cooldown Guard] {cooldown_msg}", flush=True)
+            summary_path = os.environ.get('GITHUB_STEP_SUMMARY')
+            if summary_path:
+                try:
+                    with open(summary_path, 'a', encoding='utf-8') as sf:
+                        sf.write(f"## ⏳ Publication Cooldown Active\n\n{cooldown_msg}\n")
+                except Exception:
+                    pass
+            return
 
     slots_cfg = load_slots_config()
     slot_arg = args.slot if args.slot is not None else os.environ.get('INPUT_SLOT', 'auto')
@@ -645,16 +1118,12 @@ def main():
     print(f"Selected/Detected Slot ID: {slot_id}", flush=True)
 
     slot_info = slots_cfg.get(slot_id, slots_cfg["1"])
-    print(f"Slot {slot_id}: {slot_info['name']} (Scheduled: {slot_info['time_pkt']} PKT)")
+    print(f"Slot {slot_id}: {slot_info['name']} (Scheduled: {slot_info['time_pkt']} PKT)", flush=True)
 
     # Generate unique execution run ID for application-level idempotency
     run_id = f"slot{slot_id}-{datetime.now(timezone.utc).strftime('%Y%m%d%H%M%S')}-{os.getpid()}"
     print(f"Execution Run ID: {run_id}", flush=True)
 
-    state_mgr = get_state_manager(
-        state_dir=Path(args.state_dir) if args.state_dir else None,
-        published_file=Path(args.published_file) if args.published_file else None
-    )
     published = get_published_topics(state_mgr=state_mgr)
     print(f"Found {len(published)} previously registered topics.", flush=True)
     runway = compute_curriculum_runway(slots_cfg, published)
@@ -730,9 +1199,9 @@ def main():
             shutil.rmtree(proj_dir)
 
         asset_seed = compute_asset_seed(run_id, topic, variant=variant)
-        prelim_theme = item.get("theme") or ""
+        prelim_theme = item.get("theme") or ("SURVIVAL_TACTICAL" if effective_slot_id == "2" else "ATOMIC_PHYSICS")
         music_cfg = build_music_config(
-            prelim_theme or ("HISTORIC_DOCUMENTARY" if effective_slot_id == "3" else "COSMIC_SPACE"),
+            prelim_theme,
             asset_seed,
             recent_assets=recent_assets,
             requested_mood=item.get("music_mood", "")
@@ -777,35 +1246,16 @@ def main():
         state_mgr.release_topic(topic)
         raise ValueError(f"Gate 3 Asset/Visual Uniqueness Rejected after 5 attempts: {last_gate3_reason}")
 
-    # Choose calm voice & per-video music configuration
-    voice_id = "bm_george" if (theme_name == "HISTORIC_DOCUMENTARY" or chosen_style == "paper-atlas") else "am_michael"
-    final_music_cfg = manifest.get("music_config", {"mode": "bed", "bpm": 82, "root_hz": 220.0, "music_seed": 17})
-
-    # Tighten opening lead and inter-sentence gap calmly while keeping 0.91x collected narrator tone
-    loop_lines = [dict(l) for l in item['lines']]
-    if loop_lines:
-        loop_lines[-1]["gap"] = min(float(loop_lines[-1].get("gap", 0.20)), 0.18)
-
-    script_data = {
-        "title": title,
-        "voice": voice_id,
-        "speed": float(os.environ.get("VOICE_SPEED", "0.91")),
-        "lead": float(os.environ.get("SCRIPT_LEAD", "0.10")),
-        "outro": float(os.environ.get("SCRIPT_OUTRO", "0.20")),
-        "gap": float(os.environ.get("SCRIPT_GAP", "0.22")),
-        "music": final_music_cfg.get("mode", "bed"),
-        "music_config": final_music_cfg,
-        "sources": item.get('sources', ["Scientific Literature & Historical Records"]),
-        "lines": loop_lines
-    }
+    # Build crisp high-energy script.json (am_michael @ 1.10x, tightened dead air)
+    script_data = build_script_json_data(item, manifest=manifest)
     (proj_dir / 'script.json').write_text(json.dumps(script_data, indent=2), encoding='utf-8')
 
     py = sys.executable
     env = os.environ.copy()
     env['SOFTWARE_GL'] = '1'
     env['PYTHONPATH'] = str(ROOT)
-    env.setdefault('FPS', '24')
-    env.setdefault('QS', '&res=0.55&aa=1&shadow=512')
+    env.setdefault('FPS', '30')
+    env.setdefault('QS', '&res=0.85&aa=1&shadow=1024')
     env.setdefault('PYTHONUNBUFFERED', '1')
     t_pipeline_start = time.time()
     stage_metrics = {}
@@ -840,26 +1290,48 @@ def main():
     print(f"[Audio Mastering] applied={master_res.get('applied')} | lufs={measured_lufs} | peak={master_res.get('after_metrics', {}).get('peak_dbfs')} dBFS")
     stage_metrics['Audio Cues & Mastering'] = round(time.time() - t0, 2)
 
-    # 3.5. Gate 3C: Pre-Render Fail-Fast Alignment, Audio & Bright Hook Verification
+    # 3.5. Gate 3C: Pre-Render Fail-Fast Alignment, Audio, Duration, Script, Metadata, Leakage & 5-Keyframe Visual QA
     renders_dir = proj_dir / 'renders'
     renders_dir.mkdir(exist_ok=True)
     cover_out = renders_dir / 'cover.jpg'
-    print("\n--- [Stage 3.5/5] Gate 3C: Pre-Render Alignment, Audio & Hook Frame QA ---")
+    print("\n--- [Stage 3.5/5] Gate 3C: Pre-Render Fail-Fast QA & 5-Keyframe Visual Telemetry ---")
     t0 = time.time()
     allow_est = os.environ.get("REQUIRE_WHISPER", "0") != "1"
-    ok_al, al_msg, al_meta = verify_whisper_alignment(proj_dir, allow_fallback=allow_est)
-    if not ok_al:
+    rel_meta_pre = build_release_metadata(
+        title=title,
+        topic=topic,
+        lines=item['lines'],
+        slot_info=effective_slot_info,
+        tags=tags,
+        sources=item.get('sources', ["Peer-Reviewed Physiology & Physics Literature"]),
+        category_id=category_id,
+        theme_name=theme_name,
+        style=chosen_style,
+        palette_id=palette_id,
+        duration_sec=None,
+        lufs=measured_lufs,
+        pinned_comment=item.get("pinned_comment", ""),
+        mirror_url="",
+        cover_file=cover_out.name,
+        description=item.get("description", ""),
+        core_claim=item.get("core_claim", item.get("core_phenomenon", "")),
+        ending_type=item.get("ending_type", "payoff_punchline"),
+    )
+    try:
+        qa_summary = run_pre_render_qa_gates(
+            proj_dir=proj_dir,
+            script_data=script_data,
+            metadata_candidate=rel_meta_pre,
+            slot_info=effective_slot_info,
+            cover_out=cover_out,
+            allow_fallback=allow_est,
+            min_hook_luma=18.0,
+            core_claim=item.get("core_claim", item.get("core_phenomenon", "")),
+        )
+    except Exception:
         state_mgr.release_topic(topic)
-        raise RuntimeError(f"Gate 3C Whisper Alignment Rejected: {al_msg}")
-    ok_au, au_msg, au_meta = verify_audio_mix(proj_dir / 'data' / 'mix.wav', expected_duration=al_meta.get('duration_sec'))
-    if not ok_au:
-        state_mgr.release_topic(topic)
-        raise RuntimeError(f"Gate 3C Audio Mix Rejected: {au_msg}")
-    ok_ch, ch_msg, ch_meta = run_chrome_smoke_check(proj_dir, cover_out=cover_out, min_hook_luma=18.0)
-    if not ok_ch:
-        state_mgr.release_topic(topic)
-        raise RuntimeError(f"Gate 3C Chrome Smoke/Hook Check Rejected: {ch_msg}")
-    print(f"[Gate 3C PASSED] {al_msg} | {au_msg} | {ch_msg}")
+        raise
+    al_meta = qa_summary["alignment"]
     stage_metrics['Gate 3C Pre-Render QA'] = round(time.time() - t0, 2)
 
     # 4. Render Video
@@ -921,7 +1393,7 @@ def main():
         lines=item['lines'],
         slot_info=effective_slot_info,
         tags=tags,
-        sources=item.get('sources', ["Scientific Literature & Historical Records"]),
+        sources=item.get('sources', ["Peer-Reviewed Physiology & Physics Literature"]),
         category_id=category_id,
         theme_name=theme_name,
         style=chosen_style,
@@ -931,6 +1403,9 @@ def main():
         pinned_comment=item.get("pinned_comment", ""),
         mirror_url=mirror_url,
         cover_file=cover_out.name if cover_out.exists() else "",
+        description=item.get("description", ""),
+        core_claim=item.get("core_claim", item.get("core_phenomenon", "")),
+        ending_type=item.get("ending_type", "payoff_punchline"),
     )
     (renders_dir / "release_metadata.json").write_text(
         json.dumps(rel_meta, indent=2, ensure_ascii=False),
@@ -948,7 +1423,11 @@ def main():
                 tags=rel_meta["tags"],
                 category_id=rel_meta["category_id"],
                 privacy_status="public",
-                run_id=run_id
+                run_id=run_id,
+                pinned_comment=rel_meta.get("pinned_comment", ""),
+                slot_id=effective_slot_id,
+                style=chosen_style,
+                topic=topic,
             )
             pub_status = "PUBLISHED"
         except HttpError as he:
@@ -971,6 +1450,25 @@ def main():
         pub_status = "RELEASE_READY_ZAPIER"
         print(f"[Stage 5] Generated SEO package renders/release_metadata.json -> {short_url}")
 
+    rel_meta["publish_status"] = pub_status
+    if vid_id:
+        rel_meta["youtube_video_id"] = vid_id
+    (renders_dir / "release_metadata.json").write_text(
+        json.dumps(rel_meta, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    gh_output = os.environ.get("GITHUB_OUTPUT")
+    if gh_output:
+        try:
+            with open(gh_output, "a", encoding="utf-8") as gh_f:
+                gh_f.write(f"publish_status={pub_status}\n")
+                if vid_id:
+                    gh_f.write(f"youtube_video_id={vid_id}\n")
+        except Exception as oe:
+            print(f"[GitHub Output Notice] Could not write GITHUB_OUTPUT: {oe}")
+
     stage_metrics['YouTube / Release Handoff'] = round(time.time() - t0, 2)
 
     # 6. Record Publication in Persistent State and _published.md
@@ -982,7 +1480,10 @@ def main():
         youtube_id=vid_id or ("zapier-release" if pub_status == "RELEASE_READY_ZAPIER" else "pending"),
         short_url=short_url,
         slot_id=effective_slot_id,
-        status=pub_status
+        status=pub_status,
+        concept_key=item.get("concept_key", ""),
+        core_phenomenon=item.get("core_phenomenon", ""),
+        style=chosen_style,
     )
 
     today = datetime.now().strftime("%Y-%m-%d")

@@ -119,12 +119,14 @@ class StateManager:
         self.script_reg_file = self.state_dir / "script_registry.json"
         self.video_hist_file = self.state_dir / "video_history.json"
         self.pub_hist_file = self.state_dir / "publication_history.json"
+        self.published_videos_file = self.state_dir / "published_videos.json"
         self.asset_reg_file = self.state_dir / "asset_registry.json"
 
         self.topics: Dict[str, Any] = self._init_topics()
         self.scripts: Dict[str, Any] = self._init_scripts()
         self.video_history: List[Dict[str, Any]] = self._init_video_history()
         self.publications: Dict[str, Any] = self._init_publications()
+        self.published_videos: Dict[str, Any] = self._init_published_videos()
         self.assets: Dict[str, Any] = self._init_assets()
 
         # Seed from published log if present for this state instance
@@ -159,6 +161,30 @@ class StateManager:
         data = load_json_safe(self.pub_hist_file, None)
         if not data or not isinstance(data, dict) or "records" not in data:
             data = {"version": STATE_SCHEMA_VERSION, "records": {}, "by_video_hash": {}}
+        return data
+
+    def _init_published_videos(self) -> Dict[str, Any]:
+        data = load_json_safe(self.published_videos_file, None)
+        if not data or not isinstance(data, dict) or not isinstance(data.get("videos"), list):
+            migrated: List[Dict[str, Any]] = []
+            seen: Set[str] = set()
+            for rec in self.publications.get("records", {}).values():
+                if not isinstance(rec, dict):
+                    continue
+                vid = str(rec.get("youtube_video_id") or rec.get("youtube_id") or "").strip()
+                if vid and vid.lower() not in {"pending", "zapier-release", "dry_run"} and vid not in seen:
+                    seen.add(vid)
+                    migrated.append({
+                        "youtube_video_id": vid,
+                        "published_at": str(rec.get("published_at") or _now_iso()),
+                        "run_id": str(rec.get("run_id") or ""),
+                        "title": str(rec.get("title") or ""),
+                        "topic": str(rec.get("topic") or ""),
+                        "slot_id": str(rec.get("slot_id") or ""),
+                        "style": str(rec.get("style") or ""),
+                        "short_url": str(rec.get("short_url") or f"https://www.youtube.com/shorts/{vid}"),
+                    })
+            data = {"version": STATE_SCHEMA_VERSION, "videos": migrated}
         return data
 
     def _init_assets(self) -> Dict[str, Any]:
@@ -258,7 +284,16 @@ class StateManager:
 
         return False
 
-    def reserve_topic(self, topic: str, title: str, slot_id: str, run_id: str, ttl_hours: float = 2.0) -> bool:
+    def reserve_topic(
+        self,
+        topic: str,
+        title: str,
+        slot_id: str,
+        run_id: str,
+        ttl_hours: float = 2.0,
+        concept_key: str = "",
+        core_phenomenon: str = "",
+    ) -> bool:
         """Reserves a topic for a specific execution run to prevent race conditions."""
         self.cleanup_expired_reservations()
         norm = self.normalize_topic_key(topic)
@@ -268,6 +303,8 @@ class StateManager:
         self.topics["topics"][norm] = {
             "topic": topic,
             "title": title,
+            "concept_key": str(concept_key or ""),
+            "core_phenomenon": str(core_phenomenon or ""),
             "slot_id": str(slot_id),
             "run_id": str(run_id),
             "status": "reserved",
@@ -286,12 +323,26 @@ class StateManager:
                 del self.topics["topics"][norm]
                 self.save_topics()
 
-    def confirm_topic_published(self, topic: str, title: str, youtube_url: str, slot_id: str, run_id: str):
+    def confirm_topic_published(
+        self,
+        topic: str,
+        title: str,
+        youtube_url: str,
+        slot_id: str,
+        run_id: str,
+        concept_key: str = "",
+        core_phenomenon: str = "",
+    ):
         """Marks a topic as permanently published."""
         norm = self.normalize_topic_key(topic)
+        existing = self.topics["topics"].get(norm, {})
+        resolved_ck = str(concept_key or existing.get("concept_key", "") or "")
+        resolved_cp = str(core_phenomenon or existing.get("core_phenomenon", "") or "")
         self.topics["topics"][norm] = {
             "topic": topic,
             "title": title,
+            "concept_key": resolved_ck,
+            "core_phenomenon": resolved_cp,
             "slot_id": str(slot_id),
             "run_id": str(run_id),
             "status": "published",
@@ -319,6 +370,49 @@ class StateManager:
         """Returns all currently protected topic objects."""
         self.cleanup_expired_reservations()
         return list(self.topics["topics"].values())
+
+    def get_all_historical_concept_records(self) -> List[Dict[str, Any]]:
+        """Returns unified records across topic_registry, publication_history, and video_history."""
+        records: List[Dict[str, Any]] = []
+        seen_pairs: Set[Tuple[str, str, str]] = set()
+
+        def _append_rec(rec: Dict[str, Any]):
+            topic = str(rec.get("topic", "") or "").strip()
+            title = str(rec.get("title", "") or "").strip()
+            ck = str(rec.get("concept_key", "") or "").strip()
+            cp = str(rec.get("core_phenomenon", "") or "").strip()
+            if not (topic or title or ck):
+                return
+            sig = (topic.lower(), title.lower(), ck.lower())
+            if sig in seen_pairs:
+                # Merge richer concept metadata if a subsequent store has it
+                if ck or cp:
+                    for existing in records:
+                        if (
+                            existing.get("topic", "").strip().lower(),
+                            existing.get("title", "").strip().lower(),
+                            existing.get("concept_key", "").strip().lower(),
+                        ) == sig:
+                            if ck and not existing.get("concept_key"):
+                                existing["concept_key"] = ck
+                            if cp and not existing.get("core_phenomenon"):
+                                existing["core_phenomenon"] = cp
+                return
+            seen_pairs.add(sig)
+            enriched = dict(rec)
+            enriched.setdefault("concept_key", ck)
+            enriched.setdefault("core_phenomenon", cp)
+            records.append(enriched)
+
+        for rec in self.get_all_published_and_reserved_topics():
+            _append_rec(rec)
+        for rec in self.publications.get("records", {}).values():
+            if isinstance(rec, dict):
+                _append_rec(rec)
+        for rec in self.video_history:
+            if isinstance(rec, dict):
+                _append_rec(rec)
+        return records
 
     def save_topics(self):
         atomic_save(self.topic_reg_file, self.topics)
@@ -378,6 +472,100 @@ class StateManager:
         """Checks if a video SHA-256 hash was previously uploaded."""
         return self.publications.get("by_video_hash", {}).get(video_hash)
 
+    def check_publication_cooldown(
+        self,
+        cooldown_hours: float = 20.0,
+        now_utc: Optional[datetime] = None,
+    ) -> Tuple[bool, str, Optional[Dict[str, Any]]]:
+        """Enforces a minimum cooldown window since the most recent publication."""
+        now_dt = now_utc or datetime.now(timezone.utc)
+        if now_dt.tzinfo is None:
+            now_dt = now_dt.replace(tzinfo=timezone.utc)
+
+        latest_dt: Optional[datetime] = None
+        latest_rec: Optional[Dict[str, Any]] = None
+
+        for rec in self.publications.get("records", {}).values():
+            if not isinstance(rec, dict):
+                continue
+            raw_ts = str(rec.get("published_at", "") or "").strip()
+            if not raw_ts:
+                continue
+            try:
+                parsed = datetime.fromisoformat(raw_ts.replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if latest_dt is None or parsed > latest_dt:
+                latest_dt = parsed
+                latest_rec = rec
+
+        if latest_dt is None or latest_rec is None:
+            return True, "No prior publication timestamps recorded; cooldown clear.", None
+
+        elapsed_hours = (now_dt - latest_dt).total_seconds() / 3600.0
+        if elapsed_hours < cooldown_hours:
+            remaining = cooldown_hours - elapsed_hours
+            label = latest_rec.get("title") or latest_rec.get("topic") or latest_rec.get("run_id", "unknown")
+            return (
+                False,
+                f"Publication cooldown active ({elapsed_hours:.2f}h elapsed < {cooldown_hours:.1f}h limit; "
+                f"{remaining:.2f}h remaining after '{label}'). Use --force to override.",
+                latest_rec,
+            )
+
+        return True, f"Cooldown clear ({elapsed_hours:.2f}h elapsed >= {cooldown_hours:.1f}h).", latest_rec
+
+    def record_published_video(
+        self,
+        youtube_video_id: str,
+        published_at: Optional[str] = None,
+        title: str = "",
+        topic: str = "",
+        slot_id: str = "",
+        style: str = "",
+        short_url: str = "",
+        run_id: str = "",
+    ) -> Optional[Dict[str, Any]]:
+        """Persists a confirmed YouTube upload ID and timestamp into published_videos.json."""
+        vid = str(youtube_video_id or "").strip()
+        if not vid or vid.lower() in {"pending", "zapier-release", "dry_run"}:
+            return None
+
+        ts = str(published_at or _now_iso())
+        entry = {
+            "youtube_video_id": vid,
+            "published_at": ts,
+            "run_id": str(run_id or ""),
+            "title": str(title or ""),
+            "topic": str(topic or ""),
+            "slot_id": str(slot_id or ""),
+            "style": str(style or ""),
+            "short_url": str(short_url or f"https://www.youtube.com/shorts/{vid}"),
+        }
+        videos = self.published_videos.setdefault("videos", [])
+        for idx, existing in enumerate(videos):
+            if str(existing.get("youtube_video_id", "")).strip() == vid:
+                merged = dict(existing)
+                for k, v in entry.items():
+                    if v or not merged.get(k):
+                        merged[k] = v
+                videos[idx] = merged
+                self.save_published_videos()
+                return merged
+
+        videos.append(entry)
+        self.save_published_videos()
+        return entry
+
+    def get_published_videos(self) -> List[Dict[str, Any]]:
+        """Returns all confirmed published YouTube video entries."""
+        return list(self.published_videos.get("videos", []))
+
+    def save_published_videos(self):
+        atomic_save(self.published_videos_file, self.published_videos)
+
     def record_publication(
         self,
         run_id: str,
@@ -387,23 +575,43 @@ class StateManager:
         youtube_id: str,
         short_url: str,
         slot_id: str,
-        status: str = "PUBLISHED"
+        status: str = "PUBLISHED",
+        concept_key: str = "",
+        core_phenomenon: str = "",
+        style: str = "",
     ):
         """Records an approved, published video with idempotency keys."""
+        pub_ts = _now_iso()
         record = {
             "run_id": str(run_id),
             "topic": topic,
             "title": title,
+            "concept_key": str(concept_key or ""),
+            "core_phenomenon": str(core_phenomenon or ""),
             "video_hash": video_hash,
             "youtube_id": str(youtube_id),
+            "youtube_video_id": str(youtube_id),
             "short_url": str(short_url),
             "slot_id": str(slot_id),
+            "style": str(style or ""),
             "status": status,
-            "published_at": _now_iso()
+            "published_at": pub_ts,
         }
         self.publications["records"][str(run_id)] = record
         self.publications["by_video_hash"][video_hash] = record
         self.save_publications()
+
+        if str(youtube_id or "").strip().lower() not in {"", "pending", "zapier-release", "dry_run"}:
+            self.record_published_video(
+                youtube_video_id=str(youtube_id),
+                published_at=pub_ts,
+                title=title,
+                topic=topic,
+                slot_id=slot_id,
+                style=style,
+                short_url=short_url,
+                run_id=run_id,
+            )
 
         # Update topic registry status to permanently published
         self.confirm_topic_published(
@@ -411,7 +619,9 @@ class StateManager:
             title=title,
             youtube_url=short_url,
             slot_id=slot_id,
-            run_id=run_id
+            run_id=run_id,
+            concept_key=concept_key,
+            core_phenomenon=core_phenomenon,
         )
 
     def save_publications(self):

@@ -43,7 +43,7 @@ from cloud.visual_engine_2d import (
     _select_sfx_cue,
 )
 
-SUPPORTED_2D_STYLES = ("2d-motion", "paper-atlas", "stick-story")
+SUPPORTED_2D_STYLES = ("stick-story", "literal-diagram")
 
 
 def select_visual_style(
@@ -54,26 +54,29 @@ def select_visual_style(
     requested_style: str = "",
     variant_offset: int = 0,
 ) -> str:
-    """Chooses the best fast-2D visual style while avoiding consecutive same-style stagnation."""
+    """Chooses exclusively between stick-story and literal-diagram, alternating cleanly."""
     recent_assets = recent_assets or []
     last_style = recent_assets[-1].get("style", "") if recent_assets else ""
+    req = str(requested_style or "").strip()
 
-    if requested_style in SUPPORTED_2D_STYLES:
-        if requested_style == last_style and variant_offset > 0:
-            return "2d-motion" if requested_style != "2d-motion" else "stick-story"
-        return requested_style
+    if req == "paper-atlas":
+        raise ValueError("Style 'paper-atlas' is retired; active styles are 'stick-story' and 'literal-diagram'.")
 
-    if theme_name == "HISTORIC_DOCUMENTARY":
-        if last_style == "paper-atlas" or (variant_offset % 2 == 1):
-            return "2d-motion"
-        return "paper-atlas"
+    if req in SUPPORTED_2D_STYLES:
+        if req == last_style and variant_offset > 0:
+            return "literal-diagram" if req == "stick-story" else "stick-story"
+        return req
 
-    if theme_name == "SURVIVAL_TACTICAL":
-        if last_style == "stick-story" or (variant_offset % 2 == 1):
-            return "2d-motion"
-        return "stick-story"
-
-    return "2d-motion"
+    # Map legacy '2d-motion' or automatic selection into alternating stick-story / literal-diagram
+    action_text = (topic + " " + " ".join(str(l.get("text", "")) for l in lines)).lower()
+    prefers_stick = (
+        theme_name == "SURVIVAL_TACTICAL"
+        or any(k in action_text for k in ("survive", "escape", "run", "crawl", "shuffle", "crowd", "avalanche", "silo", "tornado", "window", "bite", "hiker", "elevator"))
+    )
+    preferred = "stick-story" if prefers_stick else "literal-diagram"
+    if variant_offset % 2 == 1 or preferred == last_style:
+        return "literal-diagram" if preferred == "stick-story" else "stick-story"
+    return preferred
 
 
 def _copy_shared_tools_and_core(proj_dir: Path, style_dir: Path, music_cfg: Dict[str, Any]) -> Tuple[str, str]:
@@ -124,14 +127,15 @@ setCtx(cv.getContext('2d'));
 const OP = (window.OP = {{ ready: false }});
 
 function draw(t) {{
+  if (globalThis.__OP_COLLECT_TELEMETRY) globalThis.__OP_TELEMETRY = {{ textBoxes: [], captionBoxes: [], cardBoxes: [] }};
   t = clamp(t, 0, T.dur - 1e-4);
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.letterSpacing = '0px';
   ctx.fillStyle = '{initial_bg}'; ctx.fillRect(0, 0, W, H);
   const S = OP._shots; let i = S.length - 1; while (i > 0 && S[i].at > t) i--;
   const sh = S[i], end = i < S.length - 1 ? S[i + 1].at : T.dur, d = Math.max(0.05, end - sh.at), lt = t - sh.at;
-  const punch = 1 + 0.055 * (1 - eo(clamp(lt / 0.22)));
-  const drift = 1 + (sh.zoom ?? 0.06) * eio(clamp(lt / d));
-  const [cx, cy] = sh.cam || [540, 860];
+  const punch = 1 + 0.05 * (1 - eo(clamp(lt / 0.20)));
+  const drift = 1 + (sh.zoom ?? 0.05) * eio(clamp(lt / d));
+  const [cx, cy] = sh.cam || [465, 720];
   ctx.save(); ctx.translate(cx, cy); ctx.scale(punch * drift, punch * drift); ctx.translate(-cx, -cy);
   sh.draw(lt, d, t);
   ctx.restore();
@@ -145,10 +149,11 @@ function draw(t) {{
     {font_loads}
     const script = await (await fetch('script.json', {{ cache: 'no-store' }})).json();
     await loadTiming();
+    OP.script = script;
     buildCaptions(script);
     const {{ shots, cues }} = buildShots();
     shots.sort((a, b) => a.at - b.at);
-    OP._shots = shots; OP.script = script;
+    OP._shots = shots;
     OP.duration = () => T.dur;
     OP.draw = draw;
     OP.frame = (t, q = 0.92) => {{ draw(t); return cv.toDataURL('image/jpeg', q); }};
@@ -385,17 +390,19 @@ def _scaffold_stick_story(
     music_cfg: Dict[str, Any],
     run_id: str,
 ) -> Tuple[str, str, List[str]]:
-    """Builds a dynamic acting Stick Story short (outdoor + indoor day/night sets + gold step cards)."""
+    """Builds a dynamic acting Stick Story short strictly inside 1080x1920 Shorts safe zones."""
     style_dir = SKILL_DIR / "styles" / "stick-story" / "example"
     mix_code, kit_code = _copy_shared_tools_and_core(proj_dir, style_dir, music_cfg)
 
     clean_title = re.sub(r'#shorts', '', title, flags=re.IGNORECASE).strip()
-    topic_anchor = _clean_short_phrase(clean_title or topic, 16)
+    if not clean_title:
+        raise ValueError("Cannot scaffold stick-story with an empty title.")
+    topic_anchor = _clean_short_phrase(clean_title or topic, 22)
     full_text = f"{topic} {clean_title} " + " ".join(l.get("text", "") for l in lines).lower()
-    is_outdoor = any(k in full_text for k in ("avalanche", "snow", "silo", "grain", "water", "ocean", "rip", "lightning", "flood", "canyon", "desert", "car", "crowd"))
-    is_grain_or_sand = any(k in full_text for k in ("grain", "silo", "corn", "kernels", "quicksand", "sand", "snow", "avalanche"))
-    is_snow = any(k in full_text for k in ("snow", "avalanche"))
-    is_water = (not is_grain_or_sand) and any(k in full_text for k in ("water", "ocean", "rip", "car", "flood", "canyon", "wave", "lake", "river"))
+    is_outdoor = any(k in full_text for k in ("avalanche", "snow", "silo", "grain", "water", "ocean", "canyon", "flood", "desert", "tornado", "overpass", "power", "sand"))
+    is_grain_or_sand = any(k in full_text for k in ("grain", "silo", "corn", "kernels", "sand", "snow", "avalanche"))
+    is_snow = any(k in full_text for k in ("snow", "avalanche", "frostbite", "subzero", "ice"))
+    is_water = (not is_grain_or_sand) and any(k in full_text for k in ("water", "ocean", "flood", "canyon", "wave", "lake", "river", "seawater"))
 
     seed_int = int(hashlib.sha256((seed or topic).encode("utf-8")).hexdigest()[:8], 16)
     used_pills: set = set()
@@ -410,26 +417,30 @@ def _scaffold_stick_story(
         "tear", "crush", "crushing", "drown", "panic", "locking", "tightens", "buried",
         "burial", "deadly", "snap", "collapse", "suffocat", "hazard", "risk", "burst"
     )
-    safe_words = ("create", "pocket", "swim", "parallel", "float", "relax", "wait", "survive", "escape", "rescue", "safe", "breathe slowly")
+    safe_words = ("create", "pocket", "swim", "shuffle", "crawl", "float", "relax", "wait", "survive", "escape", "rescue", "safe", "warm", "keep windows", "shut tight", "interior")
 
     for i, ln in enumerate(lines):
-        lt_txt = str(ln.get("text", ""))
+        lt_txt = str(ln.get("text", "")).strip()
+        if not lt_txt:
+            raise ValueError(f"Line {i} has empty narration text in stick-story.")
         custom_vis = ln.get("visual") if isinstance(ln.get("visual"), dict) else None
         focus_word = (custom_vis.get("focus_word") if custom_vis else None) or _extract_focus_word(ln)
 
         pill = ""
         if custom_vis and custom_vis.get("pill"):
-            cand = _clean_short_phrase(custom_vis["pill"], 14)
+            cand = _clean_short_phrase(custom_vis["pill"], 24)
             ok, _ = check_boilerplate_cards([cand], topic=topic, title=clean_title, script_text=lt_txt)
             if ok and normalize_card_text(cand) not in used_pills:
                 pill = cand
                 used_pills.add(normalize_card_text(cand))
         if not pill:
-            pill = _clean_short_phrase(_extract_line_pill(ln, used_pills, topic_anchor), 14)
+            pill = _clean_short_phrase(_extract_line_pill(ln, used_pills, topic_anchor), 24)
+        if not pill:
+            raise ValueError(f"Line {i} failed to bind a pill label in stick-story.")
 
         val_str, lbl_str = _extract_stat_from_line(lt_txt, topic_anchor)
-        step_lbl = _clean_short_phrase(pill, 13)
-        stat_pill = _clean_short_phrase(val_str if any(c.isdigit() for c in val_str) else lbl_str, 18)
+        step_lbl = _clean_short_phrase(pill, 22)
+        stat_pill = _clean_short_phrase(val_str if any(c.isdigit() for c in val_str) else pill, 22)
         sfx = _select_sfx_cue(lt_txt, "STICK_STORY", i == 0, i == len(lines) - 1)
         do_subcut = (0 < i < len(lines) - 1) and _needs_subcut(ln)
 
@@ -444,59 +455,64 @@ def _scaffold_stick_story(
             mode = stages[(stages.index(mode) + 1) % len(stages)]
         scene_sequence.append(mode)
 
-        step_js = json.dumps(step_lbl)
-        stat_js = json.dumps(stat_pill)
         focus_js = json.dumps(focus_word)
         sfx_js = json.dumps(sfx)
         is_night_js = "true" if is_night else "false"
+        stat_fallback_js = json.dumps(stat_pill)
 
+        # Safe-zone coordinates:
+        #   Header Pill: x=465, y=294 (inside y=240..340, right <= 845 < 880)
+        #   Step Card:   x=465, y=450 (inside y=360..1140)
+        #   Person:      x=430, y=1120, h=560 (head+body y=540..1120, clear of y=1180..1460 captions!)
         def _render_stage(m_name: str, cur_step: int) -> str:
+            pill_expr = f"K.requireText(beatPill({i}), 'lines[{i}].visual.pill')"
+            stat_expr = f"K.requireText(beatStat({i}) || {stat_fallback_js}, 'lines[{i}].stat')"
             if m_name == "STICK_OUTDOOR":
                 bg_fn = "drawGrainStage" if is_grain_or_sand else ("drawWaterStage" if is_water else "drawFieldStage")
-                pill_sc = "0.88 + 0.12 * eob(seg(lt, 0, 0.25))" if i == 0 else "eob(seg(lt, 0.05, 0.35))"
+                pill_sc = "0.94 + 0.06 * eob(seg(lt, 0, 0.22))" if i == 0 else "eob(seg(lt, 0.04, 0.28))"
                 return (
                     f"{bg_fn}(t, {is_night_js}); "
-                    f"K.person({{ x: 520, y: 1500, h: 760, dir: 1, walk: lt * 2.0, mood: '{mood}', glow: {is_night_js} }}); "
-                    f"K.counterPill({stat_js}, 540, 220, {pill_sc});"
+                    f"K.person({{ x: 435, y: 1120, h: 560, dir: 1, walk: (lt + 0.35) * 2.4, mood: '{mood}', glow: {is_night_js} }}); "
+                    f"K.counterPill({pill_expr}, 465, 294, {pill_sc});"
                 )
             elif m_name == "STICK_ROOM":
                 room = "kitchen" if (seed_int + i) % 3 == 1 else ("hallway" if (seed_int + i) % 3 == 2 else "livingRoom")
-                pill_sc = "0.88 + 0.12 * eob(seg(lt, 0, 0.25))" if i == 0 else "eob(seg(lt, 0.05, 0.35))"
+                pill_sc = "0.94 + 0.06 * eob(seg(lt, 0, 0.22))" if i == 0 else "eob(seg(lt, 0.04, 0.28))"
                 return (
                     f"K.{room}({{ night: {is_night_js} }}); "
-                    f"K.person({{ x: 540, y: 1520, h: 780, dir: -1, mood: '{mood}', glow: {is_night_js}, arms: {{ L: [-25, 20], R: [45, -35] }} }}); "
-                    f"K.counterPill({stat_js}, 540, 220, {pill_sc});"
+                    f"K.person({{ x: 445, y: 1120, h: 560, dir: -1, mood: '{mood}', glow: {is_night_js}, arms: {{ L: [-25, 20], R: [45, -35] }} }}); "
+                    f"K.counterPill({pill_expr}, 465, 294, {pill_sc});"
                 )
             elif m_name == "STICK_CLOSEUP":
                 return (
                     f"K.livingRoom({{ night: {is_night_js} }}); "
-                    f"K.bigHead(540, 880, 290, {{ mood: '{mood}', look: [Math.sin(lt * 2) * 0.4, 0] }}); "
-                    f"K.counterPill({step_js}, 540, 240, eob(seg(lt, 0.05, 0.32)));"
+                    f"K.bigHead(465, 760, 235, {{ mood: '{mood}', look: [Math.sin(lt * 2 + 0.4) * 0.4, 0] }}); "
+                    f"K.counterPill({pill_expr}, 465, 294, eob(seg(lt, 0.04, 0.28)));"
                 )
             elif m_name == "STICK_STEP":
                 bg_stmt = f"drawFieldStage(t, {is_night_js});" if is_outdoor else f"K.hallway({{ night: {is_night_js} }});"
                 return (
                     f"{bg_stmt} "
-                    f"K.person({{ x: 460, y: 1510, h: 740, dir: 1, mood: 'determined', glow: {is_night_js}, arms: {{ L: [-15, 20], R: [70, -25] }} }}); "
-                    f"K.stepCard({cur_step}, {step_js}, 540, 290, eob(seg(lt, 0.08, 0.38)));"
+                    f"K.person({{ x: 425, y: 1120, h: 520, dir: 1, mood: 'determined', glow: {is_night_js}, arms: {{ L: [-15, 20], R: [70, -25] }} }}); "
+                    f"K.stepCard({cur_step}, {pill_expr}, 465, 455, 0.85 + 0.15 * eob(seg(lt, 0, 0.24)));"
                 )
             elif m_name == "STICK_HAZARD":
-                mark = "K.cross(760, 720, eob(seg(lt, 0.12, 0.38)) * 1.4);" if is_danger else ("K.check(760, 720, eob(seg(lt, 0.12, 0.38)) * 1.4);" if is_safe else f"K.counterPill({stat_js}, 750, 720, eob(seg(lt, 0.12, 0.38)));")
+                mark = "K.cross(730, 660, (0.85 + 0.15 * eob(seg(lt, 0, 0.24))) * 1.25);" if is_danger else ("K.check(730, 660, (0.85 + 0.15 * eob(seg(lt, 0, 0.24))) * 1.25);" if is_safe else f"K.counterPill({stat_expr}, 465, 455, 0.85 + 0.15 * eob(seg(lt, 0, 0.24)));")
                 bg_stmt = f"drawGrainStage(t, {is_night_js});" if is_grain_or_sand else (f"drawWaterStage(t, {is_night_js});" if is_water else (f"drawFieldStage(t, {is_night_js});" if is_outdoor else f"K.livingRoom({{ night: {is_night_js} }});"))
                 return (
                     f"{bg_stmt} "
-                    f"K.person({{ x: 380, y: 1510, h: 750, dir: 1, mood: '{mood}', glow: {is_night_js}, lean: -8 }}); "
-                    f"{mark} K.counterPill({step_js}, 540, 230, eob(seg(lt, 0.05, 0.35)));"
+                    f"K.person({{ x: 345, y: 1120, h: 550, dir: 1, mood: '{mood}', glow: {is_night_js}, lean: -8 }}); "
+                    f"{mark} K.counterPill({pill_expr}, 465, 294, 0.88 + 0.12 * eob(seg(lt, 0, 0.22)));"
                 )
             else:
                 bg_stmt = "drawGrainStage(t, false);" if is_grain_or_sand else ("drawWaterStage(t, false);" if is_water else ("drawFieldStage(t, false);" if is_outdoor else "K.livingRoom({ night: false });"))
-                badge = "K.check(820, 760, eob(seg(lt, 0.15, 0.4))); " if is_safe else "K.cross(820, 760, eob(seg(lt, 0.15, 0.4))); "
+                badge = "K.check(730, 660, (0.85 + 0.15 * eob(seg(lt, 0, 0.24))) * 1.25); " if is_safe else "K.cross(730, 660, (0.85 + 0.15 * eob(seg(lt, 0, 0.24))) * 1.25); "
                 end_mood = "happy" if is_safe else "worried"
                 return (
                     f"{bg_stmt} "
-                    f"K.person({{ x: 520, y: 1510, h: 770, dir: 1, mood: '{end_mood}', glow: false, arms: {{ L: [-40, -20], R: [85, -35] }} }}); "
+                    f"K.person({{ x: 410, y: 1120, h: 560, dir: 1, mood: '{end_mood}', glow: false, arms: {{ L: [-40, -20], R: [85, -35] }} }}); "
                     f"{badge}"
-                    f"K.counterPill({stat_js}, 540, 230, eob(seg(lt, 0.05, 0.35)));"
+                    f"K.counterPill({pill_expr}, 465, 294, 0.88 + 0.12 * eob(seg(lt, 0, 0.22)));"
                 )
 
         cur_step_val = step_num
@@ -516,8 +532,8 @@ def _scaffold_stick_story(
     const rawSplit = fw ? Wd(fw, {i}) - 0.08 : st + 2.0;
     const nextSt = ({i} + 1 < T.lines.length) ? cut({i} + 1) : T.dur;
     const splitAt = (rawSplit > st + 1.4 && rawSplit < nextSt - 1.0) ? rawSplit : (st + (nextSt - st) * 0.52);
-    add({{ id: 'S{i+1:02d}a', at: st, cam: [540, 860], zoom: 0.06, note: 'Stick Story beat A', draw(lt, d, t) {{ {draw_a} }} }});
-    add({{ id: 'S{i+1:02d}b', at: splitAt, cam: [540, 780], zoom: 0.07, note: 'Stick Story beat B (sub-cut)', draw(lt, d, t) {{ {draw_b} }} }});
+    add({{ id: 'S{i+1:02d}a', at: st, cam: [465, 720], zoom: 0.05, note: 'Stick Story beat A', draw(lt, d, t) {{ {draw_a} }} }});
+    add({{ id: 'S{i+1:02d}b', at: splitAt, cam: [465, 700], zoom: 0.06, note: 'Stick Story beat B (sub-cut)', draw(lt, d, t) {{ {draw_b} }} }});
     cue(st, 'whoosh', {{ gain: 0.45 }}); cue(splitAt, 'pop', {{ gain: 0.55 }}); cue(splitAt + 0.12, {sfx_js}, {{ gain: 0.55 }}); }}"""
         else:
             draw_single = _render_stage(mode, cur_step_val)
@@ -525,37 +541,50 @@ def _scaffold_stick_story(
   {{ const st = cut({i});
     const fw = {focus_js};
     const hit = fw ? Math.max(0.15, Wd(fw, {i}) - st) : 0.3;
-    add({{ id: 'S{i+1:02d}', at: st, cam: [540, 860], zoom: 0.06, note: 'Stick Story stage', draw(lt, d, t) {{ {draw_single} }} }});
+    add({{ id: 'S{i+1:02d}', at: st, cam: [465, 720], zoom: 0.05, note: 'Stick Story stage', draw(lt, d, t) {{ {draw_single} }} }});
     {"cue(st + hit, " + sfx_js + ", { gain: 0.55 });" if i == 0 else "cue(st, 'whoosh', { gain: 0.45 }); cue(st + hit, " + sfx_js + ", { gain: 0.55 });"} }}"""
         shot_blocks.append(block)
 
     shots_body = "\n".join(shot_blocks)
-    shots_code = f"""// Auto-generated Stick Story Shots (Day/Night & Outdoor Hazard Stage + Wd() Sub-Cuts)
+    shots_code = f"""// Auto-generated Stick Story Shots (Strict script.json Binding + Shorts Safe Zones)
 import {{ ctx, W, H, clamp, lerp, seg, eo, eio, eob, rnd, rr, circle }} from './core/lib.js';
 import {{ L, Le, Wd, T }} from './core/timing.js';
 import * as K from './core/kit.js';
 
+function scriptLines() {{
+  return (typeof window !== 'undefined' && window.OP && window.OP.script && Array.isArray(window.OP.script.lines))
+    ? window.OP.script.lines : [];
+}}
+function beatPill(idx) {{
+  const ln = scriptLines()[idx];
+  return ln && ln.visual && ln.visual.pill ? ln.visual.pill : '';
+}}
+function beatStat(idx) {{
+  const ln = scriptLines()[idx];
+  return (ln && ln.visual && ln.visual.card_data && ln.visual.card_data.value) ? ln.visual.card_data.value : '';
+}}
+
 function drawFieldStage(t, night) {{
-  ctx.fillStyle = night ? K.P.nSky : K.P.sky; ctx.fillRect(-300, -300, W + 600, 1400);
-  circle(840, 420, 68, night ? '#F4EBC8' : '#FFE082');
-  ctx.fillStyle = night ? K.P.nFloor : K.P.floor; ctx.fillRect(-300, 1180, W + 600, H - 1180 + 300);
-  ctx.fillStyle = night ? K.P.nFloorDark : K.P.floorDark; ctx.fillRect(-300, 1180, W + 600, 32);
+  ctx.fillStyle = night ? K.P.nSky : K.P.sky; ctx.fillRect(-300, -300, W + 600, K.FLOOR + 300);
+  circle(760, 440, 62, night ? '#F4EBC8' : '#FFE082');
+  ctx.fillStyle = night ? K.P.nFloor : K.P.floor; ctx.fillRect(-300, K.FLOOR, W + 600, H - K.FLOOR + 300);
+  ctx.fillStyle = night ? K.P.nFloorDark : K.P.floorDark; ctx.fillRect(-300, K.FLOOR, W + 600, 28);
 }}
 
 function drawWaterStage(t, night) {{
   drawFieldStage(t, night);
   ctx.fillStyle = night ? '#1E3F5A' : '#4C9ED9';
-  ctx.beginPath(); ctx.moveTo(-300, 1920);
-  for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, 1260 + Math.sin(x * 0.015 + t * 3.5) * 26);
-  ctx.lineTo(W + 300, 1920); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-300, K.FLOOR + 40);
+  for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, K.FLOOR - 140 + Math.sin(x * 0.015 + t * 3.5) * 22);
+  ctx.lineTo(W + 300, K.FLOOR + 40); ctx.closePath(); ctx.fill();
 }}
 
 function drawGrainStage(t, night) {{
   drawFieldStage(t, night);
   ctx.fillStyle = {"'#DCE8F2'" if is_snow else ("night ? '#8F6A28' : '#E2AD42'")};
-  ctx.beginPath(); ctx.moveTo(-300, 1920);
-  for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, 1230 + Math.abs(x - 540) * -0.14 + Math.sin(x * 0.02 + t * 2.2) * 14);
-  ctx.lineTo(W + 300, 1920); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-300, K.FLOOR + 40);
+  for (let x = -300; x <= W + 300; x += 60) ctx.lineTo(x, K.FLOOR - 150 + Math.abs(x - 465) * -0.12 + Math.sin(x * 0.02 + t * 2.2) * 12);
+  ctx.lineTo(W + 300, K.FLOOR + 40); ctx.closePath(); ctx.fill();
 }}
 
 export function buildShots() {{
@@ -650,13 +679,6 @@ def scaffold_styled_project(
         variant_offset=variant_offset,
     )
 
-    if chosen_style == "paper-atlas":
-        theme, pid, seq = _scaffold_paper_atlas(
-            proj_dir=proj_dir, title=title, topic=topic, lines=lines,
-            theme_name=theme_name, seed=seed, music_cfg=m_cfg, run_id=run_id,
-        )
-        return theme, pid, seq, "paper-atlas"
-
     if chosen_style == "stick-story":
         theme, pid, seq = _scaffold_stick_story(
             proj_dir=proj_dir, title=title, topic=topic, lines=lines,
@@ -670,4 +692,4 @@ def scaffold_styled_project(
         asset_seed=seed, recent_assets=recent_assets,
         music_config=m_cfg, visual_plan=visual_plan, variant_offset=variant_offset,
     )
-    return theme, pid, seq, "2d-motion"
+    return theme, pid, seq, "literal-diagram"

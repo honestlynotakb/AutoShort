@@ -2,10 +2,10 @@
 // Each script line has "caps": "WHAT IF *YOU | SWALLOW *GUM?"  ("|" = next caption, "*" = the yellow word).
 // Without "caps", the line is chunked automatically (2-3 words, the longest word goes yellow).
 // A chunk appears 0.05 s before its first word and stays until the next chunk (or shortly after the line ends).
-import { ctx, C, clamp, lerp, seg, eob } from './lib.js';
+import { ctx, C, clamp, lerp, seg, eob, recordLayout } from './lib.js';
 import { T, lineWords } from './timing.js';
 
-export const CAP = { y: 1400, size: 150, maxW: 900 };
+export const CAP = { x: 465, y: 1320, size: 112, maxW: 760, maxH: 240 };
 let caps = [];
 
 function autoChunks(text) {
@@ -52,11 +52,16 @@ export function drawCaption(t) {
     for (let i = 1; i < c.words.length; i++) { const a = c.words.slice(0, i), b = c.words.slice(i), m = Math.max(width(a), width(b)); if (!best || m < best.m) best = { m, l: [a, b] }; }
     lines = best.l;
   }
-  const fit = Math.min(1, CAP.maxW / Math.max(...lines.map(width)));
-  const sc = (lt < 0.2 ? lerp(0.65, 1, eob(seg(lt, 0, 0.2))) : 1) * fit;
-  ctx.save(); ctx.translate(540, CAP.y); ctx.scale(sc, sc);
+  const maxLineW = Math.max(...lines.map(width));
+  const fitW = Math.min(1, CAP.maxW / Math.max(1, maxLineW));
+  const th = Math.max(1, lines.length * size * 1.12);
+  const fitH = Math.min(1, CAP.maxH / th);
+  const fit = Math.min(fitW, fitH);
+  const sc = (lt < 0.2 ? lerp(0.75, 1, eob(seg(lt, 0, 0.2))) : 1) * fit;
+  ctx.save(); ctx.translate(CAP.x, CAP.y); ctx.scale(sc, sc);
+  recordLayout('caption', c.words.map((w) => w.txt).join(' '), -maxLineW / 2 - 16, -th / 2, maxLineW + 32, th, maxLineW * fit > CAP.maxW + 2);
   ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
-  const lh = size, y0 = -(lines.length - 1) * lh / 2;
+  const lh = size * 1.08, y0 = -(lines.length - 1) * lh / 2;
   lines.forEach((ln, li) => {
     let x = -width(ln) / 2; const y = y0 + li * lh;
     for (const w of ln) {

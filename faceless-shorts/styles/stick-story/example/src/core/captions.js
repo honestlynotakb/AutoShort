@@ -43,5 +43,5 @@ export const captionList = () => caps;
 export function drawCaption(t) {
   const c = caps.find((c) => t >= c.s && t < c.e); if (!c) return;
   const lt = t - c.s, sc = lt < 0.18 ? lerp(0.7, 1, eob(seg(lt, 0, 0.18))) : 1;
-  captionBar(c.words, 540, CAPLOOK.y, sc);
+  captionBar(c.words, CAPLOOK.x || 465, CAPLOOK.y, sc);
 }

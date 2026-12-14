@@ -42,3 +42,22 @@ export function bigText(text, x, y, size, fill = C.white, rot = 0, sc = 1) {
   ctx.lineWidth = size * 0.2; ctx.strokeStyle = C.ink; ctx.strokeText(text, 0, 0); ctx.fillStyle = fill; ctx.fillText(text, 0, 0);
   ctx.restore();
 }
+
+export function recordLayout(role, text, lx, ly, lw, lh, clipped = false) {
+  const tel = typeof globalThis !== 'undefined' ? globalThis.__OP_TELEMETRY : null;
+  if (!tel || !ctx || typeof ctx.getTransform !== 'function') return;
+  const m = ctx.getTransform();
+  const pts = [
+    m.transformPoint(new DOMPoint(lx, ly)),
+    m.transformPoint(new DOMPoint(lx + lw, ly)),
+    m.transformPoint(new DOMPoint(lx, ly + lh)),
+    m.transformPoint(new DOMPoint(lx + lw, ly + lh)),
+  ];
+  const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+  const x = +Math.min(...xs).toFixed(1), y = +Math.min(...ys).toFixed(1);
+  const w = +(Math.max(...xs) - x).toFixed(1), h = +(Math.max(...ys) - y).toFixed(1);
+  const box = { role, text: String(text || ''), x, y, w, h, clipped: !!clipped };
+  tel.textBoxes.push(box);
+  if (role === 'caption') tel.captionBoxes.push(box);
+  else if (role === 'card' || role === 'pill') tel.cardBoxes.push(box);
+}
