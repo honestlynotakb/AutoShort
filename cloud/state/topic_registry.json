@@ -1402,6 +1402,25 @@
       "status": "published",
       "published_at": "2026-12-13T22:51:11.021344+00:00",
       "youtube_url": "[Zapier Release] when-a-starquake-hit-earth.mp4"
+    },
+    "when a starquake hit earth": {
+      "topic": "When A Starquake Hit Earth #shorts",
+      "title": "When A Starquake Hit Earth #shorts",
+      "style": "2d-motion",
+      "status": "published",
+      "published_at": "2026-12-13",
+      "youtube_url": "[Zapier Release] when-a-starquake-hit-earth.mp4",
+      "slot_id": "unknown",
+      "run_id": "legacy-when a starq"
+    },
+    "sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light": {
+      "topic": "Sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light",
+      "title": "Can Sound Turn Into Pure Light? #shorts",
+      "slot_id": "2",
+      "run_id": "slot2-20261214042356-3673",
+      "status": "published",
+      "published_at": "2026-12-14T04:27:58.565260+00:00",
+      "youtube_url": "[Zapier Release] can-sound-turn-into-pure-light.mp4"
     }
   }
 }

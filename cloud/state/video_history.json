@@ -2137,5 +2137,37 @@
       "4f280f0b174d4d00"
     ],
     "similarity_score": 0.775
+  },
+  {
+    "title": "Can Sound Turn Into Pure Light? #shorts",
+    "topic": "Sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light",
+    "theme": "COSMIC_SPACE",
+    "style": "2d-motion",
+    "palette": "nebula_violet",
+    "duration_sec": 39.62,
+    "lufs": -14.2,
+    "scene_sequence": [
+      "HOOK_PLANETARY_ORBIT",
+      "METRIC_TELEMETRY",
+      "BIG_STAT_METRIC",
+      "HAZARD_TWIST",
+      "VECTOR_CALLOUT_PLANETARY_ORBIT",
+      "METRIC_COMPARISON",
+      "LOOP_OUTRO"
+    ],
+    "file_hash": "180cb89e42af82bcc5bc72a6c3ec38a651e6e67b4f80b3673125d8bafc396f36",
+    "frame_hashes": [
+      "061c0a2a002b2300",
+      "06004a0a00531300",
+      "4e140c2a001f1600",
+      "1e004d0d002b2300",
+      "1e040c0400171900",
+      "1e082c1800370f00",
+      "0c000e0400652700",
+      "0c064a4686173700",
+      "4e0c0a0860257b00",
+      "170c0c2b0f570b00"
+    ],
+    "similarity_score": 0.791
   }
 ]

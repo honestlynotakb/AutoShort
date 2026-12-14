@@ -3174,6 +3174,70 @@
         "index.html": "1a13bb54a350fe11660bad3d3acb3ab6d4a806c41e38e13a99df601c7ef647a1"
       },
       "recorded_at": "2026-12-13T22:51:11.009967+00:00"
+    },
+    {
+      "run_id": "slot2-20261214042356-3673",
+      "asset_seed": "b133274ed9bb7c39",
+      "project_dir_name": "slot2-20261214042356-3673_can-sound-turn-into-pure-light",
+      "title": "Can Sound Turn Into Pure Light? #shorts",
+      "topic": "Sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light",
+      "theme": "COSMIC_SPACE",
+      "style": "2d-motion",
+      "palette_id": "nebula_violet",
+      "focal_vector": "PLANETARY_ORBIT",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "HOOK_PLANETARY_ORBIT",
+        "METRIC_TELEMETRY",
+        "BIG_STAT_METRIC",
+        "HAZARD_TWIST",
+        "VECTOR_CALLOUT_PLANETARY_ORBIT",
+        "METRIC_COMPARISON",
+        "LOOP_OUTRO"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "RADAR",
+        "BLUEPRINT",
+        "WAVEMESH",
+        "STARFIELD",
+        "HEX",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "ACOUSTIC CAVITATION",
+        "CAN SOUND TURN INTO PURE LIGHT",
+        "CAN SOUND TURN",
+        "ULTRASONIC TRAPPING",
+        "BLAST",
+        "FOCUSED ACOUSTIC WAVES",
+        "BUBBLE OSCILLATION",
+        "SOUND",
+        "WAVES ALTERNATE ACOUSTIC",
+        "NANOSECOND COLLAPSE",
+        "THERMAL CORE",
+        "TRAPPED",
+        "STAR IN A JAR",
+        "TRAPPED GAS",
+        "RELEASING INTENSE",
+        "SONOLUMINESCENCE LOOP",
+        "SOUND CONVERTS TO LIGHT"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 82,
+        "music_seed": 42678
+      },
+      "shots_sha256": "7d9bdc7b3af56edc786a045eea610aa6f45285a8aa7c7a296524d3f3d7100f26",
+      "file_hashes": {
+        "src/core/kit2d.js": "00fd161f68794fa21b41a5ddbad73ddbd4ba1a45059e28b074857efbf5d0492e",
+        "src/shots.js": "7d9bdc7b3af56edc786a045eea610aa6f45285a8aa7c7a296524d3f3d7100f26",
+        "src/main.js": "30507d4c4bc97a33bdd5e9d31c3d936c4021706f6d3c96709d656e5e2537ac23",
+        "tools/mix.py": "83c64db6560438817a5ccb71509dbf0539adbb1b29f906c0ac25aa0418639e49",
+        "index.html": "acc542742029c5c4f8ed85e977762296f08c977975b2e3bb76413a1f6bb94f29"
+      },
+      "recorded_at": "2026-12-14T04:27:58.550340+00:00"
     }
   ]
 }
