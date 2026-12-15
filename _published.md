@@ -89,3 +89,4 @@
 | 2026-12-14 | Sonoluminescence where acoustic waves collapse a microscopic bubble to produce extreme temperatures and emit light | 2d-motion | Can Sound Turn Into Pure Light? #shorts | [Zapier Release] can-sound-turn-into-pure-light.mp4 |
 | 2026-12-14 | How quicksand density and shear-thinning fluid mechanics make sinking completely impossible | stick-story | Why Quicksand Cannot Drown You #shorts | [Zapier Release] why-quicksand-cannot-drown-you.mp4 |
 | 2026-12-14 | Why clenching your fist stops a gag reflex instantly | literal-diagram | Stop Your Gag Reflex With One Fist | https://www.youtube.com/shorts/O5mvwmsr5SQ |
+| 2026-12-15 | The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it | stick-story | Why Brain Freeze Is A Complete Illusion | https://www.youtube.com/shorts/LbvzYb5G5Ss |

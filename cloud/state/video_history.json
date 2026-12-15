@@ -2235,5 +2235,38 @@
       "0f0f1e1f1f2d9c60"
     ],
     "similarity_score": 0.695
+  },
+  {
+    "title": "Why Brain Freeze Is A Complete Illusion",
+    "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "stick-story",
+    "palette": "stick_story_daynight",
+    "duration_sec": 28.23,
+    "lufs": -14.13,
+    "scene_sequence": [
+      "STICK_ROOM",
+      "STICK_CLOSEUP",
+      "STICK_HAZARD",
+      "STICK_STEP",
+      "STICK_HAZARD",
+      "STICK_ROOM",
+      "STICK_HAZARD",
+      "STICK_SAFE_OUTRO"
+    ],
+    "file_hash": "a91496bbcdee34b3e448bf8a662de48cbf411ada133ec24bf531b178acf650ef",
+    "frame_hashes": [
+      "72d1888c8ca9f002",
+      "843a4a4d23353200",
+      "8c3b72f3a9b45002",
+      "042b72f309350400",
+      "0281c888c8d1c004",
+      "c0d8c848e8d8c004",
+      "a898c84ac8e24104",
+      "260c163337ac0400",
+      "043bf2f3099d2600",
+      "f2d0ece0e8d8e104"
+    ],
+    "similarity_score": 0.628
   }
 ]

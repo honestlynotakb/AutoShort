@@ -786,6 +786,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-14T20:58:04.317020+00:00"
+    },
+    "slot1-20261215224448-3813": {
+      "run_id": "slot1-20261215224448-3813",
+      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "concept_key": "brain_freeze_nerve",
+      "core_phenomenon": "Brain freeze pain originates from blood vessels in the palate triggering facial nerves, not the brain itself.",
+      "video_hash": "a91496bbcdee34b3e448bf8a662de48cbf411ada133ec24bf531b178acf650ef",
+      "youtube_id": "LbvzYb5G5Ss",
+      "youtube_video_id": "LbvzYb5G5Ss",
+      "short_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss",
+      "slot_id": "1",
+      "style": "stick-story",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-15T22:58:37.801225+00:00"
     }
   },
   "by_video_hash": {
@@ -1574,6 +1590,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-14T20:58:04.317020+00:00"
+    },
+    "a91496bbcdee34b3e448bf8a662de48cbf411ada133ec24bf531b178acf650ef": {
+      "run_id": "slot1-20261215224448-3813",
+      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "concept_key": "brain_freeze_nerve",
+      "core_phenomenon": "Brain freeze pain originates from blood vessels in the palate triggering facial nerves, not the brain itself.",
+      "video_hash": "a91496bbcdee34b3e448bf8a662de48cbf411ada133ec24bf531b178acf650ef",
+      "youtube_id": "LbvzYb5G5Ss",
+      "youtube_video_id": "LbvzYb5G5Ss",
+      "short_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss",
+      "slot_id": "1",
+      "style": "stick-story",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-15T22:58:37.801225+00:00"
     }
   }
 }

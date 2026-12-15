@@ -1461,6 +1461,27 @@
       "status": "published",
       "published_at": "2026-12-14T20:58:04.319966+00:00",
       "youtube_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ"
+    },
+    "stop your gag reflex with one fist": {
+      "topic": "Stop Your Gag Reflex With One Fist",
+      "title": "Stop Your Gag Reflex With One Fist",
+      "style": "literal-diagram",
+      "status": "published",
+      "published_at": "2026-12-14",
+      "youtube_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ",
+      "slot_id": "unknown",
+      "run_id": "legacy-stop your ga"
+    },
+    "the physiological mechanism of sphenopalatine ganglioneuralgia brain freeze and how pressing the tongue to the roof of the mouth halts it": {
+      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "concept_key": "brain_freeze_nerve",
+      "core_phenomenon": "Brain freeze pain originates from blood vessels in the palate triggering facial nerves, not the brain itself.",
+      "slot_id": "1",
+      "run_id": "slot1-20261215224448-3813",
+      "status": "published",
+      "published_at": "2026-12-15T22:58:37.804269+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss"
     }
   }
 }

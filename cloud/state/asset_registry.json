@@ -3362,6 +3362,60 @@
         "index.html": "0ff91a87ffe9365190746962679ef1d2b2c06b9e430be1aa9422501518dfe882"
       },
       "recorded_at": "2026-12-14T20:58:02.037182+00:00"
+    },
+    {
+      "run_id": "slot1-20261215224448-3813",
+      "asset_seed": "24f2579b68431a6d",
+      "project_dir_name": "slot1-20261215224448-3813_why-brain-freeze-is-a-complete-illu",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "stick-story",
+      "palette_id": "stick_story_daynight",
+      "focal_vector": "STICK_STORY",
+      "has_subcuts": true,
+      "scene_sequence": [
+        "STICK_ROOM",
+        "STICK_CLOSEUP",
+        "STICK_HAZARD",
+        "STICK_STEP",
+        "STICK_HAZARD",
+        "STICK_ROOM",
+        "STICK_HAZARD",
+        "STICK_SAFE_OUTRO"
+      ],
+      "background_sequence": [
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT",
+        "ROOM_DAYNIGHT"
+      ],
+      "card_texts": [
+        "NO BRAIN PAIN",
+        "RAPID BLOOD FLOW",
+        "CROSSED NERVE SIGNALS",
+        "TONGUE PALATE RESET",
+        "INSTANT RELIEF"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 82,
+        "music_seed": 69341
+      },
+      "shots_sha256": "0fb21f3f4a692730ca6937a1e75cbb9b768ce53aeadb6bf7a2f8c8d3c67a5e98",
+      "file_hashes": {
+        "src/core/kit.js": "935b9e8573c017831b20fb5d63ee50b1840b3deee062f91a32faf4be67afbe27",
+        "src/shots.js": "0fb21f3f4a692730ca6937a1e75cbb9b768ce53aeadb6bf7a2f8c8d3c67a5e98",
+        "src/main.js": "97d6287ae738694d34e2b002cae5c33a7f2471cba4b25bef55b0fba820542d67",
+        "tools/mix.py": "bbc4ecd1e63654f44a10d547ee9227659e6e3bf86c297159afa0f1d4b86b15b3",
+        "index.html": "a5372958e88d135bec554238191ea5849a668439b22b2e2285c6a0649a0217b0"
+      },
+      "recorded_at": "2026-12-15T22:58:35.857046+00:00"
     }
   ]
 }

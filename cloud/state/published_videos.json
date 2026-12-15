@@ -11,6 +11,17 @@
       "style": "literal-diagram",
       "publish_window": "15_utc",
       "short_url": "https://www.youtube.com/shorts/O5mvwmsr5SQ"
+    },
+    {
+      "youtube_video_id": "LbvzYb5G5Ss",
+      "published_at": "2026-12-15T22:58:37.801225+00:00",
+      "run_id": "slot1-20261215224448-3813",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
+      "slot_id": "1",
+      "style": "stick-story",
+      "publish_window": "03_utc",
+      "short_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss"
     }
   ]
 }
