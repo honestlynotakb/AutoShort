@@ -802,6 +802,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-15T22:58:37.801225+00:00"
+    },
+    "slot1-20261216190636-3773": {
+      "run_id": "slot1-20261216190636-3773",
+      "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+      "title": "Why Your Knuckles Crack Loudly",
+      "concept_key": "knuckle_cavitation_bubble",
+      "core_phenomenon": "Knuckle cracking creates a nitrogen gas bubble collapsing inside the joint fluid rather than bones grinding together.",
+      "video_hash": "42dcf39217aafa30b0594461cde2445169f71d1f5d306a29cd2ff3958e641096",
+      "youtube_id": "yjUC-lnnXqI",
+      "youtube_video_id": "yjUC-lnnXqI",
+      "short_url": "https://www.youtube.com/shorts/yjUC-lnnXqI",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-16T19:12:58.694687+00:00"
     }
   },
   "by_video_hash": {
@@ -1606,6 +1622,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-15T22:58:37.801225+00:00"
+    },
+    "42dcf39217aafa30b0594461cde2445169f71d1f5d306a29cd2ff3958e641096": {
+      "run_id": "slot1-20261216190636-3773",
+      "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+      "title": "Why Your Knuckles Crack Loudly",
+      "concept_key": "knuckle_cavitation_bubble",
+      "core_phenomenon": "Knuckle cracking creates a nitrogen gas bubble collapsing inside the joint fluid rather than bones grinding together.",
+      "video_hash": "42dcf39217aafa30b0594461cde2445169f71d1f5d306a29cd2ff3958e641096",
+      "youtube_id": "yjUC-lnnXqI",
+      "youtube_video_id": "yjUC-lnnXqI",
+      "short_url": "https://www.youtube.com/shorts/yjUC-lnnXqI",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-16T19:12:58.694687+00:00"
     }
   }
 }

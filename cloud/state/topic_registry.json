@@ -1482,6 +1482,27 @@
       "status": "published",
       "published_at": "2026-12-15T22:58:37.804269+00:00",
       "youtube_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss"
+    },
+    "why brain freeze is a complete illusion": {
+      "topic": "Why Brain Freeze Is A Complete Illusion",
+      "title": "Why Brain Freeze Is A Complete Illusion",
+      "style": "stick-story",
+      "status": "published",
+      "published_at": "2026-12-15",
+      "youtube_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss",
+      "slot_id": "unknown",
+      "run_id": "legacy-why brain fr"
+    },
+    "why your knuckles crack and the gas bubble cavitation myth": {
+      "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+      "title": "Why Your Knuckles Crack Loudly",
+      "concept_key": "knuckle_cavitation_bubble",
+      "core_phenomenon": "Knuckle cracking creates a nitrogen gas bubble collapsing inside the joint fluid rather than bones grinding together.",
+      "slot_id": "1",
+      "run_id": "slot1-20261216190636-3773",
+      "status": "published",
+      "published_at": "2026-12-16T19:12:58.696619+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/yjUC-lnnXqI"
     }
   }
 }

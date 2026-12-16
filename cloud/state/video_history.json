@@ -2268,5 +2268,38 @@
       "f2d0ece0e8d8e104"
     ],
     "similarity_score": 0.628
+  },
+  {
+    "title": "Why Your Knuckles Crack Loudly",
+    "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_parchment",
+    "duration_sec": 24.63,
+    "lufs": -14.1,
+    "scene_sequence": [
+      "ED_SB-KNUCKLE-01_UNI-007",
+      "ED_P1-005_UNI-002",
+      "ED_ZOOM_UNI-017",
+      "ED_SB-KNUCKLE-02_UNI-005",
+      "ED_ZOOM_UNI-021",
+      "ED_SB-KNUCKLE-03_UNI-012",
+      "ED_ZOOM_UNI-018",
+      "ED_SB-KNUCKLE-04_UNI-012"
+    ],
+    "file_hash": "42dcf39217aafa30b0594461cde2445169f71d1f5d306a29cd2ff3958e641096",
+    "frame_hashes": [
+      "23f09c8cd1c18907",
+      "23b09c8cd1c18907",
+      "236389808ce0630f",
+      "0666f1928ce0630f",
+      "63a49cbc81f1630f",
+      "23249c3c80f85307",
+      "63c09c94a5e1d30f",
+      "23d49cb481f0630f",
+      "221e1e3a84f0630f",
+      "2388a4a489f1631f"
+    ],
+    "similarity_score": 0.569
   }
 ]

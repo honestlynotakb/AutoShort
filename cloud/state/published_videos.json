@@ -22,6 +22,17 @@
       "style": "stick-story",
       "publish_window": "03_utc",
       "short_url": "https://www.youtube.com/shorts/LbvzYb5G5Ss"
+    },
+    {
+      "youtube_video_id": "yjUC-lnnXqI",
+      "published_at": "2026-12-16T19:12:58.694687+00:00",
+      "run_id": "slot1-20261216190636-3773",
+      "title": "Why Your Knuckles Crack Loudly",
+      "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/yjUC-lnnXqI"
     }
   ]
 }
