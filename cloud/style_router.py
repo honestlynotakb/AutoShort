@@ -28,6 +28,7 @@ from cloud.asset_guard import (
     compute_text_sha256,
     normalize_card_text,
 )
+from cloud.editorial_engine import scaffold_editorial_project
 from cloud.visual_engine_2d import (
     SKILL_DIR,
     detect_topic_theme,
@@ -43,7 +44,7 @@ from cloud.visual_engine_2d import (
     _select_sfx_cue,
 )
 
-SUPPORTED_2D_STYLES = ("stick-story", "literal-diagram")
+SUPPORTED_2D_STYLES = ("editorial-kit",)
 
 
 def select_visual_style(
@@ -54,29 +55,14 @@ def select_visual_style(
     requested_style: str = "",
     variant_offset: int = 0,
 ) -> str:
-    """Chooses exclusively between stick-story and literal-diagram, alternating cleanly."""
-    recent_assets = recent_assets or []
-    last_style = recent_assets[-1].get("style", "") if recent_assets else ""
+    """Routes active requests to the unified TED-Ed x Life Noggin 'editorial-kit' engine."""
     req = str(requested_style or "").strip()
 
     if req == "paper-atlas":
-        raise ValueError("Style 'paper-atlas' is retired; active styles are 'stick-story' and 'literal-diagram'.")
+        raise ValueError("Style 'paper-atlas' is retired; active style is 'editorial-kit'.")
 
-    if req in SUPPORTED_2D_STYLES:
-        if req == last_style and variant_offset > 0:
-            return "literal-diagram" if req == "stick-story" else "stick-story"
-        return req
-
-    # Map legacy '2d-motion' or automatic selection into alternating stick-story / literal-diagram
-    action_text = (topic + " " + " ".join(str(l.get("text", "")) for l in lines)).lower()
-    prefers_stick = (
-        theme_name == "SURVIVAL_TACTICAL"
-        or any(k in action_text for k in ("survive", "escape", "run", "crawl", "shuffle", "crowd", "avalanche", "silo", "tornado", "window", "bite", "hiker", "elevator"))
-    )
-    preferred = "stick-story" if prefers_stick else "literal-diagram"
-    if variant_offset % 2 == 1 or preferred == last_style:
-        return "literal-diagram" if preferred == "stick-story" else "stick-story"
-    return preferred
+    # Map both new and legacy style aliases cleanly onto the unified editorial-kit engine
+    return "editorial-kit"
 
 
 def _copy_shared_tools_and_core(proj_dir: Path, style_dir: Path, music_cfg: Dict[str, Any]) -> Tuple[str, str]:
@@ -678,6 +664,15 @@ def scaffold_styled_project(
         requested_style=requested_style,
         variant_offset=variant_offset,
     )
+
+    if chosen_style == "editorial-kit":
+        theme, pid, seq = scaffold_editorial_project(
+            proj_dir=proj_dir, title=title, topic=topic, lines=lines,
+            recent_palette_ids=recent_palette_ids,
+            run_id=run_id, asset_seed=seed, recent_assets=recent_assets,
+            music_config=m_cfg, visual_plan=visual_plan, variant_offset=variant_offset,
+        )
+        return theme, pid, seq, "editorial-kit"
 
     if chosen_style == "stick-story":
         theme, pid, seq = _scaffold_stick_story(

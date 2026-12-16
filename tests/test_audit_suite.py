@@ -1469,7 +1469,7 @@ class TestPipelineAuditSuite(unittest.TestCase):
         self.assertGreaterEqual(total, 45)
 
     def test_multistyle_scaffold_compatibility(self):
-        """Phase 3: Only literal-diagram and stick-story are active (paper-atlas retired), with valid JS and manifests."""
+        """Phase 4: Unified editorial-kit engine handles active & legacy styles (paper-atlas retired) with valid JS, PNG sprites, and manifests."""
         from cloud.asset_guard import AssetGuard
         from cloud.style_router import scaffold_styled_project
 
@@ -1489,38 +1489,51 @@ class TestPipelineAuditSuite(unittest.TestCase):
             )
 
         samples = [
-            ("literal-diagram", self.slots_cfg["1"]["fallbacks"][0]),
+            ("editorial-kit", self.slots_cfg["1"]["fallbacks"][0]),
+            ("literal-diagram", self.slots_cfg["1"]["fallbacks"][2]),
             ("stick-story", self.slots_cfg["2"]["fallbacks"][5]),
         ]
+        recent_pids = []
+        recent_assets = []
         for idx, (target_style, fb) in enumerate(samples):
-            with self.subTest(style=target_style, topic=fb["topic"]):
+            with self.subTest(requested_style=target_style, topic=fb["topic"]):
                 pdir = self.test_dir / f"ms_{idx}"
                 theme, pid, seq, chosen = scaffold_styled_project(
                     proj_dir=pdir,
                     title=fb["title"],
                     topic=fb["topic"],
                     lines=fb["lines"],
-                    recent_palette_ids=[],
+                    recent_palette_ids=recent_pids,
                     run_id=f"ms-run-{idx}",
+                    recent_assets=recent_assets,
                     requested_style=target_style,
                 )
-                self.assertEqual(chosen, target_style)
+                self.assertEqual(chosen, "editorial-kit")
                 manifest = json.loads((pdir / "asset_manifest.json").read_text(encoding="utf-8"))
-                self.assertEqual(manifest.get("style"), target_style)
+                self.assertEqual(manifest.get("style"), "editorial-kit")
+                sprites = list((pdir / "assets" / "sprites").glob("*.png"))
+                self.assertGreater(len(sprites), 0, "Expected PNG sprites copied into assets/sprites/")
                 fresh_ok, fresh_msg = ag.verify_project_freshness(pdir, f"ms-run-{idx}")
                 self.assertTrue(fresh_ok, fresh_msg)
                 ok_asset, msg_asset = ag.evaluate_asset_uniqueness(manifest, topic=fb["topic"], title=fb["title"])
                 self.assertTrue(ok_asset, msg_asset)
+                ag.record_approved_assets(manifest)
+                recent_pids.append(pid)
+                recent_assets = self.state_mgr.get_asset_history()
 
                 main_js = (pdir / "src" / "main.js").read_text(encoding="utf-8")
                 self.assertNotIn("clamp(t / 0.", main_js)
+                self.assertIn("loadEditorialSprites", main_js)
 
                 if has_node:
-                    kit_rel = "src/core/kit2d.js" if target_style == "literal-diagram" else "src/core/kit.js"
-                    self._assert_js_syntax_batch([pdir / rel for rel in (kit_rel, "src/shots.js", "src/main.js")], context=target_style)
+                    self._assert_js_syntax_batch(
+                        [pdir / rel for rel in ("src/core/kit_editorial.js", "src/core/anidoodle_fx.js", "src/shots.js", "src/main.js", "tools/render_cuts.mjs")],
+                        context=f"editorial-kit:{target_style}",
+                    )
 
     def test_stick_story_variants_valid_js_syntax(self):
-        """All stick-story stage variants (snow/avalanche, grain, water, indoor) emit valid JS syntax."""
+        """Survival & storyboard editorial-kit variants emit valid JS, sprite preloads, and upgraded mix.py."""
+        import ast
         from cloud.style_router import scaffold_styled_project
 
         has_node = shutil.which("node") is not None
@@ -1530,14 +1543,16 @@ class TestPipelineAuditSuite(unittest.TestCase):
             ("grain", "Why Grain Silos Swallow You Whole #shorts", "grain silo corn entrapment"),
             ("water", "How to Escape a Rip Current #shorts", "escaping an ocean rip current"),
             ("indoor", "What to Do During a House Fire #shorts", "escaping a nighttime house fire"),
+            ("knuckle", "Why Cracking Your Knuckles Pops #shorts", "why do knuckles pop cavitation bubbles"),
+            ("metal", "Why You Never Put Metal in a Microwave #shorts", "why sparks fly from metal fork in microwave"),
         ]
         for idx, (label, title, topic) in enumerate(variants):
             with self.subTest(variant=label):
-                pdir = self.test_dir / f"stick_{label}"
+                pdir = self.test_dir / f"ed_{label}"
                 lines = [
-                    {"text": f"Here is what happens during {topic}.", "caps": "Here is *what"},
-                    {"text": "Panic makes your body sink deeper into the hazard every second.", "caps": "Panic *makes"},
-                    {"text": "Stay calm, create an air pocket, and wait for rescue.", "caps": "Stay *calm", "gap": 0.2},
+                    {"text": f"Here is what actually happens during {topic}.", "caps": "What *actually happens"},
+                    {"text": "Sudden pressure spikes trigger a rapid physical reaction inside seconds.", "caps": "Rapid *physical reaction"},
+                    {"text": "Stay calm and use science to protect your body immediately.", "caps": "Protect *your body", "gap": 0.2},
                 ]
                 _, _, _, chosen = scaffold_styled_project(
                     proj_dir=pdir,
@@ -1545,14 +1560,95 @@ class TestPipelineAuditSuite(unittest.TestCase):
                     topic=topic,
                     lines=lines,
                     recent_palette_ids=[],
-                    run_id=f"stick-var-{idx}",
-                    requested_style="stick-story",
+                    run_id=f"ed-var-{idx}",
+                    requested_style="editorial-kit",
                 )
-                self.assertEqual(chosen, "stick-story")
-                self._assert_js_syntax_batch([pdir / rel for rel in ("src/core/kit.js", "src/shots.js", "src/main.js")], context=f"stick-story:{label}")
-                if label == "snow":
-                    shots_js = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
-                    self.assertIn("ctx.fillStyle = '#DCE8F2';", shots_js)
+                self.assertEqual(chosen, "editorial-kit")
+                self._assert_js_syntax_batch(
+                    [pdir / rel for rel in ("src/core/kit_editorial.js", "src/core/anidoodle_fx.js", "src/shots.js", "src/main.js", "tools/render_cuts.mjs")],
+                    context=f"editorial-kit:{label}",
+                )
+                shots_js = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
+                self.assertIn("K.drawSpriteBox", shots_js)
+                mix_py = (pdir / "tools" / "mix.py").read_text(encoding="utf-8")
+                ast.parse(mix_py)
+                self.assertIn("paper_swoosh", mix_py)
+                self.assertIn("polish_voice", mix_py)
+
+    def test_kit_catalog_and_all_curriculum_topics_editorial_kit(self):
+        """All 368 sliced kit PNGs & animated GIF loops verify cleanly and all 45 curriculum topics scaffold under editorial-kit."""
+        from tools.slice_kit_assets import verify_catalog
+        from cloud.kit_library import get_kit_assets, resolve_beat_assets
+        from cloud.style_router import scaffold_styled_project
+
+        self.assertTrue(verify_catalog(), "Kit sprites in assets/kit/catalog.json failed SHA-256 verification")
+        assets = get_kit_assets()
+        self.assertGreaterEqual(len(assets), 368)
+        for req_id in ("UNI-113", "UNI-144", "UNI-160", "P1-038", "P1-072", "P2-035", "P2-076", "P3-035", "P3-072", "P1-013_anim"):
+            self.assertIn(req_id, assets, f"Missing newly integrated asset {req_id}")
+
+        anim_bundle = resolve_beat_assets(
+            "coffee adenosine sleep",
+            "Why Coffee Wakes You Up #shorts",
+            "Caffeine blocks tiredness receptors in your brain.",
+            0,
+            4,
+        )
+        self.assertTrue(anim_bundle.get("anim_id", "").endswith("_anim"), f"Expected animated strip match: {anim_bundle}")
+
+        js_to_check = []
+        recent_pids = []
+        for slot_id in sorted(self.slots_cfg.keys()):
+            for idx, fb in enumerate(self.slots_cfg[slot_id]["fallbacks"]):
+                pdir = self.test_dir / f"cur_s{slot_id}_{idx}"
+                _, pid, seq, chosen = scaffold_styled_project(
+                    proj_dir=pdir,
+                    title=fb["title"],
+                    topic=fb["topic"],
+                    lines=fb["lines"],
+                    recent_palette_ids=recent_pids,
+                    run_id=f"cur-s{slot_id}-{idx}",
+                    requested_style="editorial-kit",
+                )
+                self.assertEqual(chosen, "editorial-kit")
+                self.assertGreaterEqual(len(seq), len(fb["lines"]))
+                recent_pids.append(pid)
+                js_to_check.extend([
+                    pdir / "src" / "core" / "kit_editorial.js",
+                    pdir / "src" / "core" / "anidoodle_fx.js",
+                    pdir / "src" / "shots.js",
+                    pdir / "src" / "main.js",
+                ])
+        if shutil.which("node") is not None:
+            self._assert_js_syntax_batch(js_to_check, context="all-45-editorial-kit")
+
+    def test_anidoodle_skill_and_composer_integration(self):
+        """Anidoodle skill guides, 3-plane parallax canvas helpers, and MoviePy NLE timeline math are integrated."""
+        from cloud.video_composer import plan_nle_timeline
+        skill_dir = Path(__file__).resolve().parent.parent / ".agent" / "skills" / "anidoodle"
+        for req in ("SKILL.md", "NOTICE", "README_AUTOSHORT.md", "references/camera.md", "references/motion-grammar.md", "references/craft-bar.md"):
+            self.assertTrue((skill_dir / req).exists(), f"Missing anidoodle skill file: {req}")
+
+        fb = self.slots_cfg["1"]["fallbacks"][4]
+        pdir = self.test_dir / "ani_check"
+        from cloud.style_router import scaffold_styled_project
+        scaffold_styled_project(pdir, fb["title"], fb["topic"], fb["lines"], [], run_id="ani-1", requested_style="editorial-kit")
+        shots_js = (pdir / "src" / "shots.js").read_text(encoding="utf-8")
+        main_js = (pdir / "src" / "main.js").read_text(encoding="utf-8")
+        self.assertIn("drawFar(", shots_js)
+        self.assertIn("drawHero(", shots_js)
+        self.assertIn("drawNear(", shots_js)
+        self.assertIn("drawHud(", shots_js)
+        self.assertIn("A.drawProceduralTextureLayer(", shots_js)
+        self.assertIn("withDepthPlane(", main_js)
+        self.assertIn("OP.cutPlan", main_js)
+
+        cuts = [
+            {"index": 0, "id": "S01", "start": 0.0, "end": 3.0, "cut_type": "hook_open", "direction": "left", "actual_render_start": 0.0, "actual_render_end": 3.2},
+            {"index": 1, "id": "S02", "start": 3.0, "end": 6.0, "cut_type": "whip_slide", "direction": "right", "actual_render_start": 2.84, "actual_render_end": 6.0},
+        ]
+        tl = plan_nle_timeline(cuts, total_dur=6.0, fps=30)
+        self.assertAlmostEqual(sum(s["duration"] for s in tl["segments"]), 6.0, places=3)
 
     def test_loop_pacing_and_subcut_cadence(self):
         """Longer lines generate Wd() mid-line sub-cuts without duplicating scene_sequence neighbors."""
@@ -1858,16 +1954,23 @@ class TestPipelineAuditSuite(unittest.TestCase):
     # Tier 14: Phase 3 Visual Standardization, Safe Zones & Zero Template Leakage
     # =========================================================================
     def test_phase3_style_alternation_and_retirement(self):
-        """Phase 3: Only stick-story and literal-diagram are active; paper-atlas is retired."""
+        """Phase 4: editorial-kit is the unified active 2D engine with palette alternation; paper-atlas is retired."""
         from cloud.style_router import SUPPORTED_2D_STYLES, select_visual_style
-        self.assertEqual(set(SUPPORTED_2D_STYLES), {"stick-story", "literal-diagram"})
+        from cloud.editorial_engine import pick_editorial_palette
+        self.assertEqual(set(SUPPORTED_2D_STYLES), {"editorial-kit"})
         self.assertNotIn("paper-atlas", SUPPORTED_2D_STYLES)
 
         s1 = select_visual_style("Why your fingers wrinkle underwater", [], "ATOMIC_PHYSICS", recent_assets=[])
-        self.assertIn(s1, ("stick-story", "literal-diagram"))
-        s2 = select_visual_style("Why your fingers wrinkle underwater", [], "ATOMIC_PHYSICS", recent_assets=[{"style": s1}])
-        self.assertNotEqual(s1, s2)
-        self.assertIn(s2, ("stick-story", "literal-diagram"))
+        self.assertEqual(s1, "editorial-kit")
+        for legacy in ("stick-story", "literal-diagram", "2d-motion"):
+            self.assertEqual(
+                select_visual_style("Topic", [], "SURVIVAL_TACTICAL", requested_style=legacy),
+                "editorial-kit",
+            )
+
+        p1 = pick_editorial_palette("ATOMIC_PHYSICS", [])
+        p2 = pick_editorial_palette("ATOMIC_PHYSICS", [p1["id"]])
+        self.assertNotEqual(p1["id"], p2["id"])
 
         with self.assertRaises(ValueError):
             select_visual_style("Topic", [], "HISTORIC_DOCUMENTARY", requested_style="paper-atlas")

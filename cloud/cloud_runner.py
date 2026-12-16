@@ -59,6 +59,8 @@ from cloud.preflight_qa import (
 )
 from cloud.style_router import scaffold_styled_project
 from cloud.visual_engine_2d import scaffold_2d_project, evaluate_visual_uniqueness, build_music_config
+from cloud.kit_library import format_gemini_kit_prompt
+from cloud.video_composer import compose_short_with_moviepy
 from cloud.duplicate_detector import VideoQualityAuditor, compute_file_sha256
 from cloud.analytics_sync import format_performance_prompt_guidance
 
@@ -320,6 +322,15 @@ def normalize_script_payload(candidate: Dict[str, Any]) -> Dict[str, Any]:
                 vis_obj["visual_action"] = visual_action
             if scene_type:
                 vis_obj["scene_type"] = scene_type
+            raw_asset_ids = beat.get("asset_ids")
+            if isinstance(raw_asset_ids, list) and raw_asset_ids:
+                vis_obj["asset_ids"] = [str(aid).strip() for aid in raw_asset_ids if str(aid).strip()]
+            if beat.get("host_pose"):
+                vis_obj["host_pose"] = str(beat["host_pose"]).strip()
+            if beat.get("expression"):
+                vis_obj["expression"] = str(beat["expression"]).strip()
+            if beat.get("sfx_cue"):
+                vis_obj["sfx_cue"] = str(beat["sfx_cue"]).strip()
             if isinstance(beat.get("card_data"), dict):
                 vis_obj["card_data"] = dict(beat["card_data"])
             elif idx == len(out["beats"]) - 1 and core_claim:
@@ -650,6 +661,15 @@ def generate_with_gemini(
     prompt_theme = slot_info['prompt_theme']
     genre_name = slot_info['name']
     style = slot_info.get('style', '2d-motion')
+    slot_id = str(slot_info.get('slot_id') or '')
+    if not slot_id:
+        g_low = genre_name.lower()
+        if any(k in g_low for k in ('body', 'health', 'bio', 'human', 'brain', 'habit')):
+            slot_id = '1'
+        elif any(k in g_low for k in ('surviv', 'danger', 'tactic', 'emerg', 'shock', 'space')):
+            slot_id = '3'
+        else:
+            slot_id = '2'
 
     # Full historical topic + concept registry + 90-day blacklist + real channel performance feedback
     all_published = _recent_published_list(published_topics, state_mgr=state_mgr, limit=None)
@@ -657,27 +677,28 @@ def generate_with_gemini(
     perf_guidance = format_performance_prompt_guidance(
         state_dir=state_mgr.state_dir if state_mgr is not None else None
     )
+    kit_catalog_prompt = format_gemini_kit_prompt(slot_id)
 
-    prompt = f"""You are an expert producer of high-retention YouTube Shorts targeting >72% Viewed vs Swiped Away and >90% Average Percentage Viewed (24-32 seconds total).
+    prompt = f"""You are an expert producer of high-retention YouTube Shorts targeting >72% Viewed vs Swiped Away and >90% Average Percentage Viewed (24-32 seconds total, fast 1.5-2.2s visual cut pacing).
 
 Current Specialized Genre: {genre_name}
 Genre Focus & Constraints: {prompt_theme}
-Visual Engine Mode: {style}
+Visual Engine Mode: editorial-kit (TED-Ed x Life Noggin 2D Sprite & Vector Motion; config style={style})
 90-Day Concept Blacklist (ABSOLUTELY FORBIDDEN): {concept_blacklist}
 Previously published topics to NEVER repeat or reword: {all_published}
-{perf_guidance}{negative_constraints}
+{perf_guidance}{kit_catalog_prompt}{negative_constraints}
 
 Pick a completely fresh, unrepeated topic strictly within this genre that passes ALL THREE filters:
 (a) Direct human/body stakes ("you")
 (b) Counterintuitive myth-break or paradox
-(c) Instantly visualizable without technical jargon
+(c) Instantly visualizable using the TED-Ed x Life Noggin asset library + vector motion without technical jargon
 
 STRICT SCRIPT RULES:
 - Total word count across all beats MUST be 65 to 82 words (yields 24-32s at 1.10x narration speed).
-- Provide 4 to 6 short visual-narration beats.
-- Beat 1 (0-2.5s): Immediate pattern-interrupt myth-break addressing "you" directly. ZERO intros, ZERO "Have you ever wondered", ZERO academic framing.
-- Beats 2-4: Escalate the concrete physical or biological mechanism using everyday analogies (zero unexplained jargon).
-- Final Beat: Complete, grammatically finished sentence with a memorable twist or takeaway. NEVER end mid-sentence or on dangling fragments like "...which explains why", "...if you survive when", or "...before you experience".
+- Provide 4 to 6 short visual-narration beats (~10-16 words each so visuals cut cleanly every 1.5-2.2s).
+- Beat 1 (0-2.2s): Immediate pattern-interrupt myth-break addressing "you" directly with a bright visual hook on Frame 0. ZERO intros, ZERO "Have you ever wondered", ZERO academic framing.
+- Beats 2-4: Escalate the concrete physical or biological mechanism using everyday analogies and matching `asset_ids` / `host_pose` / `expression` cues from the catalog above.
+- Final Beat: Complete, grammatically finished sentence with a memorable twist or takeaway (or clean loop lead-back if `ending_type` is `"verified_loop"`). NEVER end mid-sentence or on dangling fragments like "...which explains why", "...if you survive when", or "...before you experience".
 - Both `title` and narration MUST strictly agree on `core_claim` with zero directional contradiction.
 - Every `pill_label` MUST be 2-4 natural English words (<= 24 chars), never garbled keyword fragments like "FREEZE FASTER COLD" or "RISES HYDROGEN".
 - `description`: 2 concise, keyword-rich sentences summarizing the exact question answered + 3-4 topic-accurate hashtags matching {genre_name}. NEVER include `#space` on non-space topics and NEVER include "Watch full explainer videos!".
@@ -700,7 +721,11 @@ Format strictly as JSON with this exact schema:
       "caps": "Direct *myth-break | hook *line",
       "visual_action": "Concrete visual motion on screen",
       "pill_label": "TWO TO FOUR WORDS",
-      "scene_type": "HERO_MECHANISM"
+      "scene_type": "HERO_MECHANISM",
+      "asset_ids": ["P1-001", "UNI-033"],
+      "host_pose": "UNI-002",
+      "expression": "UNI-018",
+      "sfx_cue": "paper_swoosh"
     }}
   ]
 }}
@@ -1384,12 +1409,28 @@ def main():
     al_meta = qa_summary["alignment"]
     stage_metrics['Gate 3C Pre-Render QA'] = round(time.time() - t0, 2)
 
-    # 4. Render Video
+    # 4. Render Video (Chrome Overlapping Cut Clips + MoviePy NLE Transitions)
     video_out = renders_dir / f"{slug}.mp4"
-    print("\n--- [Stage 4/5] Rendering 1080x1920 MP4 Video (Headless Chrome) ---")
-    t0 = time.time()
-    run_cmd(f'node tools/capture.mjs video "renders/{slug}.mp4"', cwd=proj_dir, env=env)
-    stage_metrics['Chrome Headless Render'] = round(time.time() - t0, 2)
+    use_moviepy_cuts = (
+        chosen_style == "editorial-kit"
+        and os.environ.get("ENABLE_MOVIEPY_CUTS", "1") != "0"
+        and (proj_dir / "tools" / "render_cuts.mjs").exists()
+    )
+    if use_moviepy_cuts:
+        print("\n--- [Stage 4/5] Rendering Overlapping Anidoodle Cuts (Chrome) + MoviePy NLE Master ---")
+        t0 = time.time()
+        run_cmd("node tools/render_cuts.mjs", cwd=proj_dir, env=env)
+        stage_metrics['Chrome Cut Clips'] = round(time.time() - t0, 2)
+
+        t1 = time.time()
+        comp_stats = compose_short_with_moviepy(proj_dir=proj_dir, out_mp4=video_out)
+        stage_metrics['MoviePy NLE Compose'] = round(time.time() - t1, 2)
+        print(f"[MoviePy Composer] {comp_stats['clips_composed']} clips | dur={comp_stats['duration_sec']}s | transitions={comp_stats['transitions']}")
+    else:
+        print("\n--- [Stage 4/5] Rendering 1080x1920 MP4 Video (Headless Chrome) ---")
+        t0 = time.time()
+        run_cmd(f'node tools/capture.mjs video "renders/{slug}.mp4"', cwd=proj_dir, env=env)
+        stage_metrics['Chrome Headless Render'] = round(time.time() - t0, 2)
 
     if not video_out.exists():
         state_mgr.release_topic(topic)

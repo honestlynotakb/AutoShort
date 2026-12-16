@@ -820,29 +820,33 @@ def _select_sfx_cue(line_text: str, card_kind: str, is_first: bool, is_last: boo
     """Matches sound effect cue type to the physical action in the line."""
     t = line_text.lower()
     if is_first:
-        return "pop"
+        return "woodblock"
     if is_last:
-        return "slam"
-    if any(k in t for k in ["bubble", "boil", "liquid", "water", "flood", "molasses", "ocean", "sea"]):
+        return "chime" if any(k in t for k in ("safe", "true", "save", "clean", "prefer", "real")) else "sub_drop"
+    if any(k in t for k in ("nerve", "synapse", "electric", "wire", "voltage", "shock", "spark", "lightning")):
+        return "zap"
+    if any(k in t for k in ("bubble", "boil", "liquid", "water", "flood", "molasses", "ocean", "sea")):
         return "bubbles"
-    if any(k in t for k in ["acid", "burn", "heat", "hot", "flame", "fire", "melt", "vapor"]):
+    if any(k in t for k in ("acid", "burn", "heat", "hot", "flame", "fire", "melt", "vapor")):
         return "sizzle"
-    if any(k in t for k in ["glow", "light", "diamond", "spark", "prism", "star", "blue"]):
+    if any(k in t for k in ("glow", "light", "diamond", "prism", "star", "blue")):
         return "sparkle"
-    if any(k in t for k in ["alarm", "fatal", "kill", "dead", "danger", "radiation", "collapse", "explode", "blast"]):
+    if any(k in t for k in ("alarm", "fatal", "kill", "dead", "danger", "radiation", "collapse", "explode", "blast")):
         return "alarm"
-    if any(k in t for k in ["seconds", "minutes", "years", "millisecond", "191", "181", "151", "198", "192"]):
+    if any(k in t for k in ("seconds", "minutes", "years", "millisecond", "191", "181", "151", "198", "192")):
         return "tock"
-    if any(k in t for k in ["heart", "breath", "exhale", "lungs", "blood", "gasp"]):
+    if any(k in t for k in ("heart", "breath", "exhale", "lungs", "blood", "gasp")):
         return "heartbeat"
-    if any(k in t for k in ["sink", "fall", "drop", "plunge", "bury"]):
+    if any(k in t for k in ("sink", "fall", "drop", "plunge", "bury")):
         return "plop"
-    if any(k in t for k in ["slide", "flow", "wave", "drift", "rush", "race"]):
-        return "slide"
-    if any(k in t for k in ["myth", "never", "impossible", "shatter", "snap", "crush"]):
-        return "slam"
+    if any(k in t for k in ("slide", "flow", "wave", "drift", "rush", "race")):
+        return "paper_swoosh"
+    if any(k in t for k in ("myth", "never", "impossible", "shatter", "snap", "crush", "wrong")):
+        return "sub_drop"
+    if any(k in t for k in ("actually", "verified", "truth", "safe", "protect", "check")):
+        return "chime"
     if card_kind in ("BIG_STAT_METRIC", "PIPELINE_FLOW", "COMPARE_SPLIT"):
-        return "pop"
+        return "woodblock"
     return "thud"
 
 
@@ -2696,7 +2700,7 @@ def generate_mix_py(music_config: Dict[str, Any]) -> str:
     default_bpm = int(music_config.get("bpm", 82))
     default_root = float(music_config.get("root_hz", 220.0))
 
-    return f'''"""Per-Video Procedural Audio Mixer: narration + soft sound effects + unique ambient music bed.
+    return f'''"""Per-Video Procedural Audio Mixer: voice EQ + foley SFX + dynamic marimba/tension music arc.
 Generated freshly for this project. Keeps calm voice priority (-19 dBFS voice, -24 dB ducked music).
 """
 import json, subprocess, sys
@@ -2718,6 +2722,7 @@ DUR = float(cj['duration'])
 N = int(DUR * SR) + SR // 10
 
 
+def hp(x, f, o=2): b, a = signal.butter(o, max(20, f) / (SR / 2), 'high'); return signal.lfilter(b, a, x)
 def lp(x, f, o=2): b, a = signal.butter(o, min(f, SR / 2 - 100) / (SR / 2), 'low'); return signal.lfilter(b, a, x)
 def bp(x, f0, f1, o=2): b, a = signal.butter(o, [f0 / (SR / 2), f1 / (SR / 2)], 'band'); return signal.lfilter(b, a, x)
 def db(x): return 10 ** (x / 20)
@@ -2735,6 +2740,31 @@ def whoosh(d=0.38, **_):
     n = noise(d); lo, hi = lp(n, 500), lp(n, 2200)
     k = np.sin(np.pi * np.linspace(0, 1, len(n))); x = (lo * (1 - k) + hi * k) * k ** 1.5
     return x / (np.abs(x).max() + 1e-9) * 0.5
+def paper_swoosh(d=0.28, **_):
+    n = bp(noise(d), 650, 3200); k = np.sin(np.pi * np.linspace(0, 1, len(n))) ** 1.3
+    x = n / (np.abs(n).max() + 1e-9) * k * 0.42 + sweep(420, 190, d) * k * 0.08
+    return lp(x, 3400)
+def sub_drop(**_):
+    d = 0.40; t = tt(d); x = sweep(96, 36, d, 'exp') * env(len(t), 0.004, 5.5)
+    click = lp(noise(d), 900) * env(len(t), 0.001, 24) * 0.18
+    return np.tanh(1.3 * (x * 0.92 + click)) * 0.88
+def woodblock(**_):
+    d = 0.095; t = tt(d)
+    x = (np.sin(2 * np.pi * 680 * t) + 0.45 * np.sin(2 * np.pi * 1020 * t)) * env(len(t), 0.001, 14)
+    return lp(x, 3600) * 0.65
+def zap(**_):
+    d = 0.24; t = tt(d)
+    arc = np.sin(2 * np.pi * np.cumsum(880 + 1800 * np.exp(-t * 28)) / SR)
+    crackle = bp(noise(d), 1500, 4800) * 0.45
+    return lp((arc * 0.55 + crackle) * env(len(t), 0.002, 9), 4600) * 0.72
+def chime(**_):
+    d = 0.55; t = tt(d)
+    a = (np.sin(2 * np.pi * 880 * t) + 0.28 * np.sin(2 * np.pi * 1760 * t)) * env(len(t), 0.003, 7)
+    st = int(0.08 * SR); b = np.zeros_like(t)
+    if st < len(t):
+        tb = tt(d - 0.08)[:len(t) - st]
+        b[st:] = (np.sin(2 * np.pi * 1318.5 * tb) + 0.22 * np.sin(2 * np.pi * 2637 * tb)) * env(len(tb), 0.003, 6)
+    return lp((a * 0.55 + b * 0.65), 4800) * 0.6
 def slide(d=1.0, **_):
     n = lp(noise(d), 700); e = np.sin(np.pi * np.linspace(0, 1, len(n))) ** 2
     return n / (np.abs(n).max() + 1e-9) * e * 0.35 + sweep(260, 120, d) * e * 0.08
@@ -2782,10 +2812,12 @@ def heartbeat(**_):
     one = lambda d, f: np.sin(2 * np.pi * f * tt(d)) * env(int(d * SR), 0.004, 7)
     x = np.concatenate([one(0.16, 58), np.zeros(int(0.09 * SR)), one(0.2, 52) * 0.75]); return lp(x, 300) * 1.0
 
-FX = dict(inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing, bubbles=bubbles, sizzle=sizzle,
-          sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
-LEVEL = dict(inhale=-17, heartbeat=-11, whoosh=-18, slide=-20, pop=-16, plop=-16, gulp=-13, boing=-17, bubbles=-21, sizzle=-19, sparkle=-18,
-             thud=-13, slam=-11, tock=-19, zip=-16, alarm=-18)
+FX = dict(inhale=inhale, heartbeat=heartbeat, whoosh=whoosh, paper_swoosh=paper_swoosh, sub_drop=sub_drop,
+          woodblock=woodblock, zap=zap, chime=chime, slide=slide, pop=pop, plop=plop, gulp=gulp, boing=boing,
+          bubbles=bubbles, sizzle=sizzle, sparkle=sparkle, thud=thud, slam=slam, tock=tock, zip=zip_, alarm=alarm)
+LEVEL = dict(inhale=-19, heartbeat=-14, whoosh=-20, paper_swoosh=-20, sub_drop=-14, woodblock=-17, zap=-18, chime=-18,
+             slide=-21, pop=-17, plop=-17, gulp=-15, boing=-18, bubbles=-22, sizzle=-20, sparkle=-19,
+             thud=-15, slam=-14, tock=-20, zip=-18, alarm=-19)
 
 
 def _transposed_chords(root_hz):
@@ -2798,57 +2830,75 @@ def _transposed_chords(root_hz):
     return [[root_hz * r for r in ch] for ch in ratios]
 
 
+def _marimba_note(f, dur_s=0.32):
+    n = int(dur_s * SR); t = tt(dur_s)
+    return (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 4 * t) * np.exp(-t * 28)) * env(n, 0.002, 10)
+
+
 def music_bed():
     beat = 60.0 / BPM; bar = beat * 4
     chords = _transposed_chords(ROOT_HZ)
     x = np.zeros(N)
     nb = int(np.ceil(DUR / bar)) + 1
+    reveal_start = DUR * 0.36
+    outro_start = DUR * 0.82
     for b in range(nb):
         ch = chords[b % 4]; st = int(b * bar * SR); n = int(bar * SR)
         if st >= N: break
-        t = tt(bar); e = np.minimum(1, t / 0.4) * np.minimum(1, (bar - t) / 0.4)
-        pad = sum(np.sin(2 * np.pi * f / 2 * t) + 0.25 * np.sin(2 * np.pi * f * t) for f in ch) * e * 0.10
+        t = tt(bar); e = np.minimum(1, t / 0.35) * np.minimum(1, (bar - t) / 0.35)
+        pad = sum(np.sin(2 * np.pi * f / 2 * t) + 0.22 * np.sin(2 * np.pi * f * t) for f in ch) * e * 0.09
         x[st:st + n] += pad[:max(0, min(n, N - st))]
+        # Setup plucky marimba pulse + climax bass/percussion drop (36%-82%) + warm outro resolve
         for k in range(8):
-            f = ch[[0, 1, 2, 1, 2, 0, 1, 2][k]] * (2 if k % 4 == 2 else 1); ps = st + int(k * beat / 2 * SR); pn = int(0.5 * SR)
-            if ps + pn >= N: continue
-            pt = tt(0.5); pl = (np.sin(2 * np.pi * f * pt) + 0.35 * np.sin(4 * np.pi * f * pt)) * env(pn, 0.003, 7) * 0.12
-            x[ps:ps + pn] += pl
-    x = lp(x, 3000)
-    fade = np.ones(N); fi = min(N, int(0.12 * SR)); fo = min(N, int(0.20 * SR))
-    if fi > 0: fade[:fi] *= np.linspace(0.35, 1, fi)
-    if fo > 0: fade[-fo:] *= np.linspace(1, 0.25, fo)
+            ps = st + int(k * beat / 2 * SR); ts = ps / SR
+            f = ch[[0, 1, 2, 1, 2, 0, 2, 1][k]] * (2 if k % 4 == 2 else 1)
+            pl = _marimba_note(f, 0.32) * (0.14 if ts < outro_start else 0.09)
+            pn = min(len(pl), N - ps)
+            if pn > 0: x[ps:ps + pn] += pl[:pn]
+            if reveal_start <= ts < outro_start:
+                if k % 4 == 0:
+                    kb = sweep(82, 42, 0.18) * env(int(0.18 * SR), 0.002, 9) * 0.20
+                    kn = min(len(kb), N - ps)
+                    if kn > 0: x[ps:ps + kn] += kb[:kn]
+                elif k % 2 == 1:
+                    ht = bp(noise(0.05), 3500, 6500) * env(int(0.05 * SR), 0.001, 16) * 0.045
+                    hn = min(len(ht), N - ps)
+                    if hn > 0: x[ps:ps + hn] += ht[:hn]
+    x = lp(x, 3400)
+    fade = np.ones(N); fi = min(N, int(0.10 * SR)); fo = min(N, int(0.18 * SR))
+    if fi > 0: fade[:fi] *= np.linspace(0.4, 1, fi)
+    if fo > 0: fade[-fo:] *= np.linspace(1, 0.3, fo)
     return x / (np.abs(x).max() + 1e-9) * fade
 
 
 def music_tension():
     t = np.arange(N) / SR; x = np.zeros(N)
     base = ROOT_HZ * 0.25
-    for mul, g in [(1.0, 0.5), (1.5, 0.3), (2.0, 0.2), (2.378, 0.12)]:
-        x += np.sin(2 * np.pi * base * mul * t + np.sin(t * 0.35) * 0.5) * g
+    for mul, g in [(1.0, 0.45), (1.5, 0.28), (2.0, 0.18), (2.378, 0.10)]:
+        x += np.sin(2 * np.pi * base * mul * t + np.sin(t * 0.35) * 0.45) * g
     x *= 0.55 + 0.45 * np.sin(2 * np.pi * t / 7.5) ** 2
-    beat = 60.0 / BPM; ping = lambda f: (np.sin(2 * np.pi * f * tt(1.2)) + 0.3 * np.sin(4 * np.pi * f * tt(1.2))) * env(int(1.2 * SR), 0.01, 5)
+    beat = 60.0 / BPM
     seq = [ROOT_HZ, ROOT_HZ * 1.189, ROOT_HZ * 0.891, ROOT_HZ * 0.794]
-    for k in range(int(DUR / (beat * 2))):
-        i = int(k * beat * 2 * SR); pg = ping(seq[(k // 2) % 4]) * 0.32
-        if i + len(pg) < N: x[i:i + len(pg)] += pg
-    x = lp(x, 2200)
-    fade = np.ones(N); fi = min(N, int(0.12 * SR)); fo = min(N, int(0.22 * SR))
-    if fi > 0: fade[:fi] *= np.linspace(0.35, 1, fi)
-    if fo > 0: fade[-fo:] *= np.linspace(1, 0.25, fo)
+    reveal_start = DUR * 0.35
+    for k in range(int(DUR / (beat * 0.5))):
+        i = int(k * beat * 0.5 * SR); ts = i / SR
+        if k % 2 == 0:
+            pg = _marimba_note(seq[(k // 4) % 4] * (1.0 if ts < reveal_start else 1.5), 0.36) * 0.24
+            pn = min(len(pg), N - i)
+            if pn > 0: x[i:i + pn] += pg[:pn]
+        if ts >= reveal_start and ts < DUR * 0.85 and k % 4 == 0:
+            sub = sweep(76, 38, 0.22) * env(int(0.22 * SR), 0.002, 8) * 0.24
+            sn = min(len(sub), N - i)
+            if sn > 0: x[i:i + sn] += sub[:sn]
+    x = lp(x, 2600)
+    fade = np.ones(N); fi = min(N, int(0.10 * SR)); fo = min(N, int(0.20 * SR))
+    if fi > 0: fade[:fi] *= np.linspace(0.4, 1, fi)
+    if fo > 0: fade[-fo:] *= np.linspace(1, 0.3, fo)
     return x / (np.abs(x).max() + 1e-9) * fade
 
 
 def music_ambient():
-    t = np.arange(N) / SR; x = np.zeros(N)
-    base = ROOT_HZ * 0.5
-    for mul, g in [(1.0, 0.45), (1.498, 0.32), (2.0, 0.22), (2.245, 0.14)]:
-        x += np.sin(2 * np.pi * base * mul * t + np.sin(t * 0.22 + mul) * 0.3) * g
-    x = lp(x, 2400)
-    fade = np.ones(N); fi = min(N, int(0.12 * SR)); fo = min(N, int(0.22 * SR))
-    if fi > 0: fade[:fi] *= np.linspace(0.35, 1, fi)
-    if fo > 0: fade[-fo:] *= np.linspace(1, 0.25, fo)
-    return x / (np.abs(x).max() + 1e-9) * fade
+    return music_bed()
 
 
 def load_audio(f):
@@ -2856,11 +2906,21 @@ def load_audio(f):
     return np.frombuffer(out, dtype=np.float32).reshape(-1, 2).astype(np.float64)
 
 
+def polish_voice(v):
+    """Gentle 85Hz high-pass and +2dB 3.5kHz presence lift before mixing."""
+    out = np.zeros_like(v)
+    b_p, a_p = signal.iirpeak(3500.0 / (SR / 2), 1.4)
+    for ch in range(v.shape[1]):
+        clean = hp(v[:, ch], 85.0, o=2)
+        out[:, ch] = clean + 0.25 * signal.lfilter(b_p, a_p, clean)
+    return out
+
+
 mix = np.zeros((N, 2))
 vf = P / 'data/narration.wav'
 voice = None
 if vf.exists():
-    v = load_audio(vf)[:N]; voice = np.zeros((N, 2)); voice[:len(v)] = v
+    v = polish_voice(load_audio(vf)[:N]); voice = np.zeros((N, 2)); voice[:len(v)] = v
     rms = np.sqrt(np.mean(voice ** 2) + 1e-12); voice *= db(-19) / rms
     mix += voice
 mus = script.get('music', 'bed')
@@ -2877,7 +2937,7 @@ for c in cj['cues']:
     fn = FX.get(c['type'])
     if not fn: continue
     x = fn(**({{'d': c['dur']}} if c.get('dur') else {{}}))
-    x = lp(x, 5000) * db(LEVEL[c['type']]) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
+    x = lp(x, 5200) * db(LEVEL.get(c['type'], -18)) * c.get('gain', 1.0) / (np.abs(x).max() + 1e-9) * 0.9
     i = int(c['t'] * SR); n = min(len(x), N - i)
     if n > 0 and i >= 0: pan = c.get('pan', 0.0); mix[i:i + n, 0] += x[:n] * (1 - max(0, pan)); mix[i:i + n, 1] += x[:n] * (1 + min(0, pan))
 mix = np.tanh(mix * 1.2) / 1.2

@@ -9,6 +9,9 @@ swallow-seed/
 *.wav
 *.part
 
+# Raw user asset sheets (pre-sliced sprites live in assets/kit/)
+New KIt/
+
 # Skill archive
 *.zip
 
@@ -18,7 +21,10 @@ venv/
 __pycache__/
 *.pyc
 .faceless-shorts/
-.agent/
+.agent/*
+!.agent/skills/
+.agent/skills/*
+!.agent/skills/anidoodle/
 .agents/
 
 # Environment & Secrets

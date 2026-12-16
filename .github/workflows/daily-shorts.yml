@@ -38,6 +38,9 @@ run-name: "${{ inputs.slot != '' && inputs.slot != 'auto' && format('Manual: {0}
       - 'cloud/**'
       - 'config/**'
       - 'tests/**'
+      - 'assets/**'
+      - 'tools/**'
+      - '.agent/skills/anidoodle/**'
       - '.github/workflows/**'
   pull_request:
     branches: [ main ]

@@ -214,14 +214,32 @@ class AssetGuard:
             return False, f"Stale asset_manifest.json run_id={manifest.get('run_id')} != {run_id}"
 
         style_name = manifest.get("style", "2d-motion")
-        kit_rel = "src/core/kit2d.js" if style_name in ("2d-motion", "literal-diagram") else "src/core/kit.js"
-        required_files = [
-            kit_rel,
-            "src/shots.js",
-            "src/main.js",
-            "tools/mix.py",
-            "index.html",
-        ]
+        if style_name == "editorial-kit":
+            required_files = [
+                "src/core/kit_editorial.js",
+                "src/core/anidoodle_fx.js",
+                "tools/render_cuts.mjs",
+                "src/shots.js",
+                "src/main.js",
+                "tools/mix.py",
+                "index.html",
+            ]
+        elif style_name in ("2d-motion", "literal-diagram"):
+            required_files = [
+                "src/core/kit2d.js",
+                "src/shots.js",
+                "src/main.js",
+                "tools/mix.py",
+                "index.html",
+            ]
+        else:
+            required_files = [
+                "src/core/kit.js",
+                "src/shots.js",
+                "src/main.js",
+                "tools/mix.py",
+                "index.html",
+            ]
         hashes = manifest.get("file_hashes", {})
         for rel in required_files:
             fp = Path(proj_dir) / rel
@@ -231,6 +249,16 @@ class AssetGuard:
             expected_hash = hashes.get(rel)
             if expected_hash and actual_hash != expected_hash:
                 return False, f"Asset integrity mismatch on {rel} (stale or tampered file)."
+
+        for rel, expected_hash in hashes.items():
+            if rel in required_files:
+                continue
+            fp = Path(proj_dir) / rel
+            if not fp.exists():
+                return False, f"Missing bundled asset file: {rel}"
+            actual_bin_hash = hashlib.sha256(fp.read_bytes()).hexdigest()
+            if expected_hash and actual_bin_hash != expected_hash:
+                return False, f"Asset integrity mismatch on {rel} (stale or tampered binary)."
 
         return True, f"Verified {len(required_files)} fresh project assets for run {run_id}."
 
