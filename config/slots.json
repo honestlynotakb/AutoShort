@@ -357,81 +357,81 @@
           "pinned_comment": "Be honest—did you believe the old myth about why you shrink every single night?"
         },
         {
-          "topic": "Why cold ice cream causes sudden stabbing pain inside your forehead",
-          "concept_key": "brain_freeze_palate",
-          "core_phenomenon": "Chilling the upper palate triggers rapid trigeminal blood vessel dilation referred to forehead pain nerves.",
+          "topic": "Why bumping your funny bone sends electric pain straight into your pinky finger",
+          "concept_key": "ulnar_elbow_tingle",
+          "core_phenomenon": "An exposed ulnar nerve sits unprotected along your elbow groove, firing direct shock signals to your pinky.",
           "style": "2d-motion",
-          "title": "Why Ice Cream Hurts Your Forehead",
+          "title": "Why Your Funny Bone Shocks Your Arm",
           "sources": [
-            "Harvard Medical School, 'Sphenopalatine Ganglioneuralgia Mechanism'",
-            "FASEB Journal Cerebral Blood Flow Study"
+            "American Academy of Orthopaedic Surgeons, 'Cubital Tunnel Ulnar Nerve Anatomy'",
+            "Cleveland Clinic Peripheral Nerve Compression Guide"
           ],
           "lines": [
             {
-              "text": "How can freezing ice cream on your tongue make your forehead throb?",
-              "caps": "Why *ice cream | hurts your *forehead?",
+              "text": "Why does bumping your elbow feel like a lightning bolt in your pinky finger?",
+              "caps": "Why *elbow bumps | shock your *pinky?",
               "visual": {
-                "pill": "BRAIN FREEZE REFLEX",
-                "focus_word": "forehead"
+                "pill": "FUNNY BONE MYTH",
+                "focus_word": "pinky"
               }
             },
             {
-              "text": "Your actual brain tissue never drops in temperature during a brain freeze.",
-              "caps": "Your *brain | never *freezes",
+              "text": "First, your funny bone is not actually a bone at all.",
+              "caps": "Not a *bone | at *all",
               "visual": {
-                "pill": "BRAIN STAYS WARM",
-                "focus_word": "brain"
+                "pill": "EXPOSED ULNAR NERVE",
+                "focus_word": "bone"
               }
             },
             {
-              "text": "When cold food hits the roof of your mouth, major arteries slam wide open.",
-              "caps": "Palate *arteries | snap *open",
+              "text": "A thick cable called the ulnar nerve runs behind your elbow joint with zero muscle padding.",
+              "caps": "Zero *muscle | guards this *nerve",
               "visual": {
-                "pill": "PALATE ARTERY SURGE",
-                "focus_word": "arteries",
-                "card_data": {
-                  "value": "PALATE",
-                  "label": "RAPID BLOOD SURGE"
-                }
-              }
-            },
-            {
-              "text": "Warm blood rushes upward to defend your skull from sudden chill.",
-              "caps": "Warm *blood | floods *upward",
-              "visual": {
-                "pill": "THERMAL DEFENSE",
-                "focus_word": "blood"
-              }
-            },
-            {
-              "text": "Your trigeminal nerve shares wiring between your palate and forehead, misrouting the alarm.",
-              "caps": "Shared *nerve | routes *pain",
-              "visual": {
-                "pill": "CROSSED NERVE WIRING",
+                "pill": "NO MUSCLE SHIELD",
                 "focus_word": "nerve",
                 "card_data": {
-                  "value": "30 SEC",
-                  "label": "TRIGEMINAL PAIN LOOP"
+                  "value": "UNPROTECTED",
+                  "label": "CUBITAL GROOVE PATH"
                 }
               }
             },
             {
-              "text": "Pressing your warm thumb against your roof stops the throb instantly.",
-              "caps": "Warm *thumb | stops *pain",
+              "text": "Knocking that groove squashes raw nerve fibers straight against hard arm bone.",
+              "caps": "Nerve *crushed | against *bone",
+              "visual": {
+                "pill": "DIRECT NERVE PINCH",
+                "focus_word": "crushed"
+              }
+            },
+            {
+              "text": "Because that nerve terminates in your ring and pinky fingers, false pain sparks at your fingertips.",
+              "caps": "Signals *spark | in your *pinky",
+              "visual": {
+                "pill": "PINKY WIRE ROUTE",
+                "focus_word": "pinky",
+                "card_data": {
+                  "value": "2 FINGERS",
+                  "label": "RING + PINKY TARGET"
+                }
+              }
+            },
+            {
+              "text": "And your elbow barely aches while your hand feels electrocuted.",
+              "caps": "Hand *tingles | from *elbow hit",
               "gap": 0.06,
               "visual": {
-                "pill": "PALATE WARM RESET",
-                "focus_word": "thumb",
+                "pill": "REFERRED SHOCK",
+                "focus_word": "electrocuted",
                 "card_data": {
-                  "takeaway": "REFERRED NERVE ALARM"
+                  "takeaway": "EXPOSED ULNAR NERVE"
                 }
               }
             }
           ],
-          "core_claim": "Chilling the upper palate triggers rapid trigeminal blood vessel dilation referred to forehead pain nerves.",
+          "core_claim": "An exposed ulnar nerve sits unprotected along your elbow groove, firing direct shock signals to your pinky.",
           "ending_type": "payoff_punchline",
-          "description": "How can freezing ice cream on your tongue make your forehead throb? Chilling the upper palate triggers rapid trigeminal blood vessel dilation referred to forehead pain nerves. #humanbody #anatomy #sciencefacts #caus",
-          "pinned_comment": "Be honest—did you believe the old myth about why ice cream hurts your forehead?"
+          "description": "Why does bumping your elbow feel like a lightning bolt in your pinky finger? An exposed ulnar nerve sits unprotected along your elbow groove, firing direct shock signals to your pinky. #humanbody #anatomy #sciencefacts #nerves",
+          "pinned_comment": "Be honest—did you think the funny bone was actually a real bone?"
         },
         {
           "topic": "Why spicy chili peppers trick your tongue into feeling physical heat",
