@@ -457,12 +457,78 @@ class TopicGuard:
 
         return True, "Topic successfully verified and reserved."
 
-    def build_gemini_rejection_constraint(self, rejected_topics: List[Tuple[str, str]]) -> str:
-        """Constructs an explicit negative constraint prompt for subsequent Gemini retry attempts."""
+    def build_gemini_rejection_constraint(
+        self,
+        rejected_topics: List[Tuple[str, str]],
+        max_items: int = 12,
+    ) -> str:
+        """Constructs an explicit, deduplicated negative constraint prompt for Gemini retry attempts."""
         if not rejected_topics:
             return ""
-        lines = ["\nCRITICAL NEGATIVE CONSTRAINTS (DO NOT REPEAT OR APPROXIMATE):"]
-        for topic, reason in rejected_topics:
+
+        deduped: List[Tuple[str, str]] = []
+        seen_topics: Set[str] = set()
+        seen_pairs: Set[Tuple[str, str]] = set()
+
+        for raw_topic, raw_reason in rejected_topics:
+            topic = str(raw_topic or "").strip()
+            reason = str(raw_reason or "").strip()
+            norm_topic = normalize_text(topic)
+            norm_reason = reason.lower()
+            if norm_topic:
+                if norm_topic in seen_topics:
+                    continue
+                seen_topics.add(norm_topic)
+            else:
+                pair = ("", norm_reason)
+                if pair in seen_pairs:
+                    continue
+                seen_pairs.add(pair)
+            deduped.append((topic or "<unnamed>", reason or "Rejected by guard"))
+
+        if not deduped:
+            return ""
+
+        # Collect colliding concept_keys and root keywords across all rejected items
+        colliding_concepts: List[str] = []
+        seen_concepts: Set[str] = set()
+
+        def _add_concept(token: str) -> None:
+            clean = str(token or "").strip().strip("'\"`")
+            low = clean.lower()
+            if clean and len(clean) >= 3 and low not in seen_concepts:
+                seen_concepts.add(low)
+                colliding_concepts.append(clean)
+
+        for topic, reason in deduped:
+            # Extract explicit concept_key or shared keywords from guard rejection reasons
+            for m in re.finditer(r"concept_key(?:\s+match)?\s+'([^']+)'", reason, flags=re.IGNORECASE):
+                _add_concept(m.group(1))
+            for m in re.finditer(r"shared keywords:\s*\[([^\]]+)\]", reason, flags=re.IGNORECASE):
+                for kw in m.group(1).split(","):
+                    _add_concept(kw)
+            for m in re.finditer(r"Blacklisted concept[^']*'([^']+)'", reason, flags=re.IGNORECASE):
+                _add_concept(m.group(1))
+            # Extract root content tokens from the rejected topic itself
+            for tok in sorted(extract_content_tokens(topic)):
+                _add_concept(tok)
+
+        total_count = len(deduped)
+        capped = deduped[-max_items:] if max_items > 0 and total_count > max_items else deduped
+
+        header = "\nCRITICAL NEGATIVE CONSTRAINTS (DO NOT REPEAT OR APPROXIMATE):"
+        if total_count > len(capped):
+            header = (
+                f"\nCRITICAL NEGATIVE CONSTRAINTS (DO NOT REPEAT OR APPROXIMATE; "
+                f"showing latest {len(capped)} of {total_count} rejections):"
+            )
+        lines = [header]
+        if colliding_concepts:
+            lines.append(
+                " - COLLIDING CONCEPT KEYS / ROOT KEYWORDS TO STEER CLEAR OF: "
+                + ", ".join(colliding_concepts[:24])
+            )
+        for topic, reason in capped:
             lines.append(f" - REJECTED: \"{topic}\" (Reason: {reason})")
         lines.append("You MUST pick a COMPLETELY DISTINCT subject matter, mechanism, and physical reality.")
         return "\n".join(lines)

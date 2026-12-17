@@ -651,42 +651,321 @@ def compute_curriculum_runway(slots_cfg: dict, published_topics: set) -> Dict[st
     return runway
 
 
+_SUBDOMAIN_LENSES: Dict[str, List[str]] = {
+    "1": [
+        "ocular & visual perception quirks (pupil dilation, tear ducts, afterimages, blind spots)",
+        "auditory, inner-ear & balance mechanics (eustachian tubes, vertigo, bone conduction)",
+        "digestive, swallowing & gut-brain reflexes (peristalsis, hiccups, brain freeze)",
+        "musculoskeletal, tendon & joint biomechanics (cramps, grip reflexes, shivering)",
+        "thermoregulation, sweat & circulatory pressure shifts (vasoconstriction, blushing, goosebumps)",
+        "respiratory, vocal & airway reflexes (yawning, sneezing, vocal cord pitch)",
+        "sleep-wake transitions & autonomic nervous system glitches (hypnic jerks, REM paralysis)",
+        "skin, touch receptors & peripheral nerve illusions (phantom itch, thermal adaptation)",
+    ],
+    "2": [
+        "urban & vehicle emergency physics (seatbelt lockups, glass tension, submerged doors)",
+        "wilderness terrain, mud, snow & avalanche mechanics (load distribution, snowpack shear)",
+        "fire, smoke, heat transfer & flashover behavior (thermal layers, oxygen starvation)",
+        "water, buoyancy, currents & cold-immersion survival (river hydraulics, undertows, breath-hold)",
+        "structural collapse, falls & impact deceleration physics (crumple zones, landing posture)",
+        "electrical, storm & atmospheric hazards (step potential, pressure drops, static discharge)",
+        "wildlife encounter & acoustic/visual deterrent mechanics (predator depth perception, scent)",
+        "desert, dehydration & extreme-heat survival paradoxes (sweat evaporation, shade radiation)",
+    ],
+    "3": [
+        "kitchen & phase-change thermodynamics (superheating, nucleation sites, evaporative cooling)",
+        "household fluid dynamics & surface tension (siphons, Marangoni flow, laminar jets)",
+        "optics, mirrors, shadows & color perception illusions (refraction, polarization, Rayleigh scatter)",
+        "acoustics, resonance & everyday sound paradoxes (Doppler shifts, Helmholtz cavities, standing waves)",
+        "friction, static electricity & everyday mechanics (triboelectric charge, gyroscopic torque)",
+        "materials, polymers & non-Newtonian household physics (shear thickening, thermal expansion)",
+        "time perception, proprioception & sensory adaptation tricks (chronostasis, thermal grill)",
+        "magnetism, induction & everyday electronics physics (eddy currents, microwave hotspots)",
+    ],
+}
+
+
+def _resolve_slot_id(slot_info: Optional[dict]) -> str:
+    """Resolves canonical slot_id ('1', '2', or '3') from slot_info."""
+    if not slot_info:
+        return "1"
+    slot_id = str(slot_info.get("slot_id") or "").strip()
+    if slot_id:
+        return slot_id
+    g_low = str(slot_info.get("name", "")).lower()
+    if any(k in g_low for k in ("body", "health", "bio", "human", "brain", "habit")):
+        return "1"
+    if any(k in g_low for k in ("surviv", "danger", "tactic", "emerg", "shock")):
+        return "2"
+    if any(k in g_low for k in ("sensory", "paradox", "everyday", "optic", "physics", "space")):
+        return "3"
+    return "2"
+
+
+def _pick_subdomain_lens(slot_id: str, attempt: int = 1) -> str:
+    """Rotates through diverse sub-domain lenses across runs and retry attempts."""
+    lenses = _SUBDOMAIN_LENSES.get(str(slot_id), _SUBDOMAIN_LENSES["1"])
+    day_offset = datetime.now(timezone.utc).timetuple().tm_yday
+    idx = (day_offset + max(1, attempt) - 1) % len(lenses)
+    return lenses[idx]
+
+
+def _curriculum_exclusion_list(
+    slot_info: Optional[dict] = None,
+    state_mgr: Optional[StateManager] = None,
+) -> List[str]:
+    """Collects all fallback topics and concept_keys from config/slots.json so Gemini never duplicates them."""
+    exclusions: List[str] = []
+    seen = set()
+
+    def _add_fallbacks(fallbacks: Any) -> None:
+        if not isinstance(fallbacks, list):
+            return
+        for fb in fallbacks:
+            if not isinstance(fb, dict):
+                continue
+            topic = str(fb.get("topic", "")).strip()
+            ck = str(fb.get("concept_key", "")).strip()
+            label = f"{topic} [{ck}]" if (topic and ck) else (topic or ck)
+            key = label.lower()
+            if label and key not in seen:
+                seen.add(key)
+                exclusions.append(label)
+
+    try:
+        slots_cfg = load_slots_config()
+        if isinstance(slots_cfg, dict):
+            for info in slots_cfg.values():
+                if isinstance(info, dict):
+                    _add_fallbacks(info.get("fallbacks", []))
+    except Exception:
+        pass
+
+    if isinstance(slot_info, dict):
+        _add_fallbacks(slot_info.get("fallbacks", []))
+
+    return exclusions
+
+
+def _extract_gemini_response_text(data: dict) -> str:
+    """Extracts concatenated text from Gemini generateContent response parts."""
+    candidates = data.get("candidates") or []
+    if not candidates:
+        return ""
+    parts = (candidates[0].get("content") or {}).get("parts") or []
+    return "".join(str(p.get("text", "")) for p in parts if isinstance(p, dict))
+
+
+def _extract_first_json_payload(raw_text: str) -> Any:
+    """Extracts and parses the first JSON object or array from model output (handling markdown fences and trailing prose)."""
+    if not raw_text:
+        raise ValueError("Empty response text")
+    cleaned = raw_text.strip()
+    fence_match = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned, re.IGNORECASE)
+    if fence_match:
+        cleaned = fence_match.group(1).strip()
+
+    decoder = json.JSONDecoder()
+    for idx, ch in enumerate(cleaned):
+        if ch in ("{", "["):
+            try:
+                obj, _ = decoder.raw_decode(cleaned[idx:])
+                return obj
+            except json.JSONDecodeError:
+                continue
+    raise ValueError("No valid JSON object in response")
+
+
+def research_unique_topic_ideas(
+    api_key: str,
+    published_topics: set,
+    slot_info: dict,
+    topic_guard: TopicGuard,
+    negative_constraints: str = "",
+    state_mgr: Optional[StateManager] = None,
+    count: int = 6,
+    lens_hint: str = "",
+    temperature: float = 0.9,
+) -> Tuple[Optional[dict], List[Tuple[str, str]]]:
+    """Prompts Gemini for a batch of diverse candidate ideas, filters locally via TopicGuard,
+    and returns (first_approved_idea, rejected_pairs).
+    """
+    genre_name = slot_info["name"]
+    prompt_theme = slot_info["prompt_theme"]
+    slot_id = _resolve_slot_id(slot_info)
+    all_published = _recent_published_list(published_topics, state_mgr=state_mgr, limit=None)
+    concept_blacklist = load_concept_blacklist()
+    curriculum_exclusions = _curriculum_exclusion_list(slot_info, state_mgr=state_mgr)
+    lens_line = f"\nSub-Domain Lens to Explore: {lens_hint}" if lens_hint else ""
+
+    prompt = f"""You are a science & myth-busting researcher finding completely fresh, non-overlapping YouTube Shorts topic ideas.
+
+Current Specialized Genre: {genre_name}
+Genre Focus & Constraints: {prompt_theme}{lens_line}
+90-Day Concept Blacklist (ABSOLUTELY FORBIDDEN): {concept_blacklist}
+Curated Curriculum Fallbacks to NEVER duplicate or reword: {curriculum_exclusions}
+Previously published topics to NEVER repeat or reword: {all_published}
+{negative_constraints}
+
+Generate {count} COMPLETELY DISTINCT, non-overlapping topic candidates strictly within this genre.
+Each candidate MUST:
+- Have direct human/body/survival/everyday stakes ("you")
+- Break a counterintuitive myth or reveal a surprising physical/biological mechanism
+- Have a completely distinct `concept_key` (2-3 underscore-separated root keywords) and `core_phenomenon` from all other candidates in this batch and from every forbidden/published/curriculum item above.
+
+Return strictly valid JSON with this exact schema:
+{{
+  "ideas": [
+    {{
+      "topic": "Short topic description",
+      "title": "Clean Myth-Break Title <= 52 Chars (NO #shorts)",
+      "concept_key": "two_three_roots",
+      "core_phenomenon": "One factual sentence summarizing the exact mechanism.",
+      "why_unique": "Brief note on how this differs from all excluded concepts."
+    }}
+  ]
+}}
+Only return valid JSON."""
+
+    env_models = [m.strip() for m in os.environ.get("GEMINI_MODELS", "").split(",") if m.strip()]
+    models = env_models or ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"]
+    clean_key = api_key.strip()
+    use_grounding = os.environ.get("ENABLE_GEMINI_SEARCH_GROUNDING", "1").strip() != "0"
+    errors: List[str] = []
+
+    for model in models:
+        for ver in ["v1beta", "v1"]:
+            # On v1beta with grounding enabled, try grounded first, then gracefully fall back to ungrounded JSON
+            modes = ["grounded", "ungrounded_json"] if (ver == "v1beta" and use_grounding) else ["ungrounded"]
+            for mode in modes:
+                body: Dict[str, Any] = {"contents": [{"parts": [{"text": prompt}]}]}
+                if ver == "v1beta":
+                    gen_cfg: Dict[str, Any] = {"temperature": round(float(temperature), 2)}
+                    if mode != "grounded":
+                        gen_cfg["responseMimeType"] = "application/json"
+                    body["generationConfig"] = gen_cfg
+                if mode == "grounded":
+                    body["tools"] = [{"google_search": {}}]
+                payload = json.dumps(body).encode("utf-8")
+
+                for net_attempt in range(2):
+                    try:
+                        url = f"https://generativelanguage.googleapis.com/{ver}/models/{model}:generateContent?key={clean_key}"
+                        req = urllib.request.Request(
+                            url,
+                            data=payload,
+                            headers={
+                                "Content-Type": "application/json",
+                                "x-goog-api-key": clean_key,
+                            },
+                        )
+                        with urllib.request.urlopen(req, timeout=20) as resp:
+                            data = json.loads(resp.read().decode("utf-8"))
+                        raw_text = _extract_gemini_response_text(data)
+                        parsed = _extract_first_json_payload(raw_text)
+                        ideas = parsed.get("ideas") if isinstance(parsed, dict) else parsed
+                        if not isinstance(ideas, list) or not ideas:
+                            errors.append(f"{model} ({ver}/{mode}): empty ideas list")
+                            break
+
+                        rejected_pairs: List[Tuple[str, str]] = []
+                        approved_idea: Optional[dict] = None
+                        for idea in ideas:
+                            if not isinstance(idea, dict):
+                                continue
+                            topic = str(idea.get("topic", "")).strip()
+                            title = str(idea.get("title", "")).strip()
+                            ck = str(idea.get("concept_key", "")).strip()
+                            phenom = str(idea.get("core_claim") or idea.get("core_phenomenon") or "").strip()
+                            if not topic:
+                                continue
+                            is_u, reason, _ = topic_guard.evaluate_topic_uniqueness(
+                                candidate_topic=topic,
+                                candidate_title=title,
+                                concept_key=ck,
+                                core_phenomenon=phenom,
+                                require_concept_metadata=True,
+                            )
+                            if is_u:
+                                if approved_idea is None:
+                                    approved_idea = dict(idea)
+                                    if phenom and not approved_idea.get("core_phenomenon"):
+                                        approved_idea["core_phenomenon"] = phenom
+                                    if phenom and not approved_idea.get("core_claim"):
+                                        approved_idea["core_claim"] = phenom
+                                    break
+                            else:
+                                rejected_pairs.append((topic, reason))
+
+                        return approved_idea, rejected_pairs
+                    except urllib.error.HTTPError as he:
+                        err_body = ""
+                        try:
+                            err_body = he.read().decode("utf-8", errors="replace")[:160].replace("\n", " ")
+                        except Exception:
+                            pass
+                        err_body = re.sub(r"([?&]key=)[^&\s'\"]+", r"\1REDACTED", err_body)
+                        errors.append(f"{model} ({ver}/{mode}): HTTP {he.code} {err_body}")
+                        if he.code in (429, 500, 503) and net_attempt == 0:
+                            time.sleep(2)
+                            continue
+                        break
+                    except Exception as e:
+                        safe_err = re.sub(r"([?&]key=)[^&\s'\"]+", r"\1REDACTED", str(e))
+                        errors.append(f"{model} ({ver}/{mode}): {type(e).__name__}: {safe_err}")
+                        break
+
+    summary = "; ".join(errors[:4])
+    raise ValueError(f"All Gemini research endpoints failed ({summary})")
+
+
 def generate_with_gemini(
     api_key: str,
     published_topics: set,
     slot_info: dict,
     negative_constraints: str = "",
     state_mgr: Optional[StateManager] = None,
+    target_idea: Optional[dict] = None,
+    lens_hint: str = "",
+    temperature: float = 0.85,
 ) -> dict:
     prompt_theme = slot_info['prompt_theme']
     genre_name = slot_info['name']
     style = slot_info.get('style', '2d-motion')
-    slot_id = str(slot_info.get('slot_id') or '')
-    if not slot_id:
-        g_low = genre_name.lower()
-        if any(k in g_low for k in ('body', 'health', 'bio', 'human', 'brain', 'habit')):
-            slot_id = '1'
-        elif any(k in g_low for k in ('surviv', 'danger', 'tactic', 'emerg', 'shock', 'space')):
-            slot_id = '3'
-        else:
-            slot_id = '2'
+    slot_id = _resolve_slot_id(slot_info)
 
     # Full historical topic + concept registry + 90-day blacklist + real channel performance feedback
     all_published = _recent_published_list(published_topics, state_mgr=state_mgr, limit=None)
     concept_blacklist = load_concept_blacklist()
+    curriculum_exclusions = _curriculum_exclusion_list(slot_info, state_mgr=state_mgr)
     perf_guidance = format_performance_prompt_guidance(
         state_dir=state_mgr.state_dir if state_mgr is not None else None
     )
     kit_catalog_prompt = format_gemini_kit_prompt(slot_id)
+    lens_section = f"\nPreferred Sub-Domain Lens for this attempt: {lens_hint}" if lens_hint else ""
+    target_section = ""
+    if isinstance(target_idea, dict) and target_idea.get("topic"):
+        t_topic = str(target_idea.get("topic", "")).strip()
+        t_title = str(target_idea.get("title", "")).strip()
+        t_ck = str(target_idea.get("concept_key", "")).strip()
+        t_phenom = str(target_idea.get("core_claim") or target_idea.get("core_phenomenon") or "").strip()
+        target_section = (
+            "\nLOCKED TARGET TOPIC (WRITE THE SCRIPT STRICTLY FOR THIS EXACT IDEA — DO NOT CHANGE TOPIC OR CONCEPT_KEY):\n"
+            f" - topic: {t_topic}\n"
+            f" - title: {t_title}\n"
+            f" - concept_key: {t_ck}\n"
+            f" - core_claim/core_phenomenon: {t_phenom}\n"
+        )
 
     prompt = f"""You are an expert producer of high-retention YouTube Shorts targeting >72% Viewed vs Swiped Away and >90% Average Percentage Viewed (24-32 seconds total, fast 1.5-2.2s visual cut pacing).
 
 Current Specialized Genre: {genre_name}
-Genre Focus & Constraints: {prompt_theme}
+Genre Focus & Constraints: {prompt_theme}{lens_section}
 Visual Engine Mode: editorial-kit (TED-Ed x Life Noggin 2D Sprite & Vector Motion; config style={style})
 90-Day Concept Blacklist (ABSOLUTELY FORBIDDEN): {concept_blacklist}
+Curated Curriculum Fallbacks to NEVER duplicate or reword: {curriculum_exclusions}
 Previously published topics to NEVER repeat or reword: {all_published}
-{perf_guidance}{kit_catalog_prompt}{negative_constraints}
+{perf_guidance}{kit_catalog_prompt}{negative_constraints}{target_section}
 
 Pick a completely fresh, unrepeated topic strictly within this genre that passes ALL THREE filters:
 (a) Direct human/body stakes ("you")
@@ -741,7 +1020,10 @@ Only return valid JSON."""
         for ver in ["v1beta", "v1"]:
             body: Dict[str, Any] = {"contents": [{"parts": [{"text": prompt}]}]}
             if ver == "v1beta":
-                body["generationConfig"] = {"responseMimeType": "application/json"}
+                body["generationConfig"] = {
+                    "responseMimeType": "application/json",
+                    "temperature": round(float(temperature), 2),
+                }
             payload = json.dumps(body).encode('utf-8')
             for net_attempt in range(2):
                 try:
@@ -756,10 +1038,9 @@ Only return valid JSON."""
                     )
                     with urllib.request.urlopen(req, timeout=30) as resp:
                         data = json.loads(resp.read().decode('utf-8'))
-                        raw_text = data['candidates'][0]['content']['parts'][0]['text']
-                        match = re.search(r'\{.*\}', raw_text, re.DOTALL)
-                        if match:
-                            res = json.loads(match.group(0))
+                        raw_text = _extract_gemini_response_text(data)
+                        res = _extract_first_json_payload(raw_text)
+                        if isinstance(res, dict):
                             has_beats_or_lines = (
                                 (isinstance(res.get("beats"), list) and len(res["beats"]) > 0)
                                 or (isinstance(res.get("lines"), list) and len(res["lines"]) > 0)
@@ -785,7 +1066,7 @@ Only return valid JSON."""
                                 return norm_res
                             errors.append(f"{model} ({ver}): incomplete JSON schema")
                         else:
-                            errors.append(f"{model} ({ver}): no JSON object in response")
+                            errors.append(f"{model} ({ver}): JSON payload is not an object")
                         break
                 except urllib.error.HTTPError as he:
                     err_body = ""
@@ -880,21 +1161,85 @@ def pick_topic_for_slot(
 
     api_key = os.environ.get('GEMINI_API_KEY')
     rejected_candidates: List[Tuple[str, str]] = []
+    max_attempts = 8
+    max_consecutive_api_errors = 3
+    consecutive_api_errors = 0
 
-    # 1. Attempt Gemini Dynamic Generation with up to 3 Retries
+    # 1. Attempt Gemini Dynamic Research + Generation (up to 8 guard-rejection retries, max 3 consecutive API errors)
     if api_key:
         print(f"[Gate 1] Querying Gemini AI for fresh topic in {slot_info['name']}...")
-        for attempt in range(1, 4):
-            try:
-                neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
-                candidate = generate_with_gemini(api_key, published_topics, slot_info, neg_constraint, state_mgr=state_mgr)
-                candidate = normalize_script_payload(candidate)
+        for attempt in range(1, max_attempts + 1):
+            lens_hint = _pick_subdomain_lens(slot_id, attempt=attempt)
+            attempt_temp = min(1.2, 0.85 + 0.05 * (attempt - 1))
+            neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
+            target_idea: Optional[dict] = None
 
-                # Post-generation script QA validator
-                val_ok, val_reason = validate_generated_script(candidate, slot_info=slot_info, strict_beat_schema=isinstance(candidate.get("beats"), list))
-                if not val_ok:
-                    print(f"[Script Validator Rejection] [Attempt {attempt}/3] {val_reason}")
-                    rejected_candidates.append((candidate.get("topic", ""), val_reason))
+            try:
+                target_idea, batch_rejected = research_unique_topic_ideas(
+                    api_key=api_key,
+                    published_topics=published_topics,
+                    slot_info=slot_info,
+                    topic_guard=topic_guard,
+                    negative_constraints=neg_constraint,
+                    state_mgr=state_mgr,
+                    count=6,
+                    lens_hint=lens_hint,
+                    temperature=attempt_temp,
+                )
+                if batch_rejected:
+                    rejected_candidates.extend(batch_rejected)
+                    neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
+                if target_idea is None:
+                    print(
+                        f"[Gate 1 Research Rejection] [Attempt {attempt}/{max_attempts}] "
+                        "All researched candidates rejected by TopicGuard."
+                    )
+                    consecutive_api_errors = 0
+                    continue
+            except Exception as research_err:
+                print(
+                    f"[Gate 1 Research Warning] [Attempt {attempt}/{max_attempts}] "
+                    f"Research step failed ({research_err}); falling back to direct generation."
+                )
+                target_idea = None
+
+            try:
+                script_fix_hint = ""
+                candidate = None
+                val_ok = False
+                val_reason = ""
+                script_retries = 2 if target_idea is not None else 1
+                for _ in range(script_retries):
+                    gen_constraints = f"{neg_constraint}{script_fix_hint}"
+                    candidate = generate_with_gemini(
+                        api_key,
+                        published_topics,
+                        slot_info,
+                        gen_constraints,
+                        state_mgr=state_mgr,
+                        target_idea=target_idea,
+                        lens_hint=lens_hint,
+                        temperature=attempt_temp,
+                    )
+                    consecutive_api_errors = 0
+                    candidate = normalize_script_payload(candidate)
+                    val_ok, val_reason = validate_generated_script(
+                        candidate,
+                        slot_info=slot_info,
+                        strict_beat_schema=isinstance(candidate.get("beats"), list),
+                    )
+                    if val_ok:
+                        break
+                    script_fix_hint = (
+                        f"\nSCRIPT QA FIX REQUIRED: Your previous script draft for this topic failed validation "
+                        f"({val_reason}). Keep the exact same unique topic, fix the script structure/word count, "
+                        f"and return valid JSON."
+                    )
+
+                if not val_ok or candidate is None:
+                    print(f"[Script Validator Rejection] [Attempt {attempt}/{max_attempts}] {val_reason}")
+                    if target_idea is None and candidate is not None:
+                        rejected_candidates.append((candidate.get("topic", ""), val_reason))
                     continue
 
                 # Gate 1: Check concept & topic uniqueness
@@ -906,7 +1251,7 @@ def pick_topic_for_slot(
                     require_concept_metadata=True,
                 )
                 if not is_unique:
-                    print(f"[Gate 1 Rejection] [Attempt {attempt}/3] {reason}")
+                    print(f"[Gate 1 Rejection] [Attempt {attempt}/{max_attempts}] {reason}")
                     rejected_candidates.append((candidate.get("topic", ""), reason))
                     continue
 
@@ -917,7 +1262,7 @@ def pick_topic_for_slot(
                     title=candidate.get("title", "")
                 )
                 if not script_ok:
-                    print(f"[Gate 2 Rejection] [Attempt {attempt}/3] {script_reason}")
+                    print(f"[Gate 2 Rejection] [Attempt {attempt}/{max_attempts}] {script_reason}")
                     rejected_candidates.append((candidate.get("topic", ""), script_reason))
                     continue
 
@@ -928,7 +1273,7 @@ def pick_topic_for_slot(
                     slot_id=slot_id,
                     run_id=run_id,
                     concept_key=candidate.get("concept_key", ""),
-                    core_phenomenon=candidate.get("core_phenomenon", ""),
+                    core_phenomenon=candidate.get("core_claim", candidate.get("core_phenomenon", "")),
                     require_concept_metadata=True,
                 )
                 if reserved:
@@ -937,9 +1282,16 @@ def pick_topic_for_slot(
                     return candidate
                 else:
                     print(f"[Gate 1 Warning] {res_msg}")
+                    rejected_candidates.append((candidate.get("topic", ""), res_msg))
 
             except Exception as e:
-                print(f"[Gate 1 Warning] Gemini API attempt {attempt}/3 failed: {e}")
+                consecutive_api_errors += 1
+                print(
+                    f"[Gate 1 Warning] Gemini API attempt {attempt}/{max_attempts} failed "
+                    f"({consecutive_api_errors}/{max_consecutive_api_errors}): {e}"
+                )
+                if consecutive_api_errors >= max_consecutive_api_errors:
+                    break
                 time.sleep(1)
 
         print("[Gate 1] Dynamic Gemini generation exhausted or failed; failing over to curated curriculum...")

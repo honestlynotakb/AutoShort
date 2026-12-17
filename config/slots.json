@@ -203,81 +203,81 @@
           "pinned_comment": "Be honest—did you believe the old myth about why you hate your recorded voice?"
         },
         {
-          "topic": "What actually creates the loud pop when you crack your knuckles",
-          "concept_key": "knuckle_cavitation",
-          "core_phenomenon": "Rapid joint separation drops synovial fluid pressure, forming a gas cavity rather than grinding bone.",
+          "topic": "Why standing up too fast makes your vision briefly go dark",
+          "concept_key": "orthostatic_vision_blackout",
+          "core_phenomenon": "Gravity pulls blood into leg veins on standing, briefly dropping retinal blood pressure until neck baroreceptors trigger vessel constriction.",
           "style": "2d-motion",
-          "title": "What Pops When You Crack Knuckles",
+          "title": "Why Vision Goes Dark When Standing",
           "sources": [
-            "PLOS ONE, 'Real-Time Visualization of Joint Cavitation'",
-            "Stanford Bioengineering Joint Mechanics"
+            "Mayo Clinic Proceedings, 'Orthostatic Hypotension and Baroreflex Compensation'",
+            "American Heart Association Autonomic Reflex Guide"
           ],
           "lines": [
             {
-              "text": "What actually snaps inside your finger when you crack a knuckle?",
-              "caps": "What *pops | inside *knuckles?",
+              "text": "Why does your vision suddenly fade to black when you stand up too fast?",
+              "caps": "Why *vision | fades *dark *standing?",
               "visual": {
-                "pill": "KNUCKLE POP MYTH",
-                "focus_word": "pops"
+                "pill": "HEAD RUSH MYTH",
+                "focus_word": "dark"
               }
             },
             {
-              "text": "Despite old warnings, your bones are not scraping or grinding together.",
-              "caps": "Bones *never | grind *together",
+              "text": "Your eyes are not failing, and your brain is not shutting down.",
+              "caps": "Eyes are *not | *failing you",
               "visual": {
-                "pill": "NO BONE GRINDING",
-                "focus_word": "grind"
+                "pill": "NOT EYE FAILURE",
+                "focus_word": "failing"
               }
             },
             {
-              "text": "Pulling the joint apart suddenly drops pressure inside your slippery joint fluid.",
-              "caps": "Joint *pull | drops *pressure",
+              "text": "Gravity instantly yanks nearly a pint of blood downward into your leg veins.",
+              "caps": "Gravity *yanks | *blood *downward",
               "visual": {
-                "pill": "SYNOVIAL VACUUM",
-                "focus_word": "pressure",
+                "pill": "GRAVITY BLOOD POOL",
+                "focus_word": "blood",
                 "card_data": {
-                  "value": "310 MS",
-                  "label": "CAVITY FORMATION"
+                  "value": "500 ML",
+                  "label": "POOLS IN LEG VEINS"
                 }
               }
             },
             {
-              "text": "Dissolved gas snaps out of solution and forms a microscopic bubble cavity.",
-              "caps": "Gas *snaps | into a *bubble",
+              "text": "Blood pressure in your retina dips for two seconds, dimming light signals.",
+              "caps": "Retina *pressure | briefly *dips",
               "visual": {
-                "pill": "GAS CAVITY SNAP",
-                "focus_word": "bubble"
+                "pill": "RETINAL PRESSURE DIP",
+                "focus_word": "dips"
               }
             },
             {
-              "text": "You have to wait twenty minutes before cracking again so that gas redissolves.",
-              "caps": "Twenty *minutes | to *redissolve",
+              "text": "Neck artery sensors fire alarms, squeezing vessels tight to push blood upward.",
+              "caps": "Neck *sensors | *squeeze *vessels",
               "visual": {
-                "pill": "REFILL COOLDOWN",
-                "focus_word": "minutes",
+                "pill": "NECK BAROREFLEX",
+                "focus_word": "sensors",
                 "card_data": {
-                  "value": "20 MIN",
-                  "label": "GAS REDISSOLVE TIME"
+                  "value": "2 SEC",
+                  "label": "VESSEL REBOUND TIME"
                 }
               }
             },
             {
-              "text": "And decades of scans show knuckle crackers have zero extra arthritis.",
-              "caps": "Zero *extra | *arthritis risk",
+              "text": "That brief head rush is your body winning a sudden fight against gravity.",
+              "caps": "Body *wins | *against *gravity",
               "gap": 0.06,
               "visual": {
-                "pill": "HARMLESS GAS BUBBLE",
-                "focus_word": "arthritis",
+                "pill": "AUTONOMIC RECOVERY",
+                "focus_word": "gravity",
                 "card_data": {
-                  "takeaway": "GAS CAVITY NOT BONE"
+                  "takeaway": "BAROREFLEX SAVES VISION"
                 }
               }
             }
           ],
-          "core_claim": "Rapid joint separation drops synovial fluid pressure, forming a gas cavity rather than grinding bone.",
+          "core_claim": "Gravity pulls blood into leg veins on standing, briefly dropping retinal blood pressure until neck baroreceptors trigger vessel constriction.",
           "ending_type": "payoff_punchline",
-          "description": "What actually snaps inside your finger when you crack a knuckle? Rapid joint separation drops synovial fluid pressure, forming a gas cavity rather than grinding bone. #humanbody #anatomy #sciencefacts #crack",
-          "pinned_comment": "Be honest—did you believe the old myth about what pops when you crack knuckles?"
+          "description": "Why does your vision suddenly fade to black when you stand up too fast? Gravity pulls blood into leg veins on standing, briefly dropping retinal blood pressure until neck baroreceptors trigger vessel constriction. #humanbody #anatomy #sciencefacts #vision",
+          "pinned_comment": "Be honest—did you ever get that sudden dark head rush when standing up too fast?"
         },
         {
           "topic": "Why you stand nearly half an inch taller every morning than at bedtime",
