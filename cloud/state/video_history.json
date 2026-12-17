@@ -2301,5 +2301,36 @@
       "2388a4a489f1631f"
     ],
     "similarity_score": 0.569
+  },
+  {
+    "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+    "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 24.9,
+    "lufs": -14.25,
+    "scene_sequence": [
+      "ED_P3-063_UNI-007",
+      "ED_P1-051_UNI-006",
+      "ED_ZOOM_UNI-029",
+      "ED_UNI-068_UNI-002",
+      "ED_ZOOM_UNI-018",
+      "ED_P1-032_UNI-012"
+    ],
+    "file_hash": "84286b3fd623070ad4ce2a11fbd3a9474a98fcef7c8e03b0b7ad2ee23f990136",
+    "frame_hashes": [
+      "0e19074f375b4320",
+      "0f39074f270e8d02",
+      "0f2c16437b675300",
+      "3d092f2d1b1e3648",
+      "1f1e26633f0f7300",
+      "1f1e26633f2f6300",
+      "1929060f392f6300",
+      "1e0b2f2e3f0e2502",
+      "1e0b0f2e3f0c2502",
+      "1f094f6e371e1f02"
+    ],
+    "similarity_score": 0.684
   }
 ]

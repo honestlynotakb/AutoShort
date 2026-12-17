@@ -3522,6 +3522,101 @@
         "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
       },
       "recorded_at": "2026-12-16T19:12:53.955171+00:00"
+    },
+    {
+      "run_id": "slot2-20261217193106-3553",
+      "asset_seed": "93827230525d9893",
+      "project_dir_name": "slot2-20261217193106-3553_why-your-buttoned-shirt-accelerates",
+      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "editorial-kit",
+      "palette_id": "editorial_navy",
+      "anidoodle_texture": "halftone",
+      "focal_vector": "TELEMETRY_COMPASS",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P1-032",
+        "P1-051",
+        "P3-063",
+        "UNI-002",
+        "UNI-006",
+        "UNI-007",
+        "UNI-012",
+        "UNI-018",
+        "UNI-020",
+        "UNI-021",
+        "UNI-029",
+        "UNI-033",
+        "UNI-035",
+        "UNI-036",
+        "UNI-068",
+        "UNI-085",
+        "UNI-086",
+        "UNI-088",
+        "UNI-102"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P3-063_UNI-007",
+        "ED_P1-051_UNI-006",
+        "ED_ZOOM_UNI-029",
+        "ED_UNI-068_UNI-002",
+        "ED_ZOOM_UNI-018",
+        "ED_P1-032_UNI-012"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "FATAL SUN DEFENSE",
+        "WHY YOUR BUTTONED SHIRT ACCELERATES DEHYDRATION",
+        "STEAM CHAMBER TRAP",
+        "NEEDS EVAPORATE COOL",
+        "ACCELERATED DRYING",
+        "STEAM CHAMBER STOPS",
+        "UNBUTTON TO SURVIVE",
+        "TRAPPING HUMID AIR BENEATH"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 78,
+        "music_seed": 45052
+      },
+      "shots_sha256": "5fde3124ae3de72968d5b7d8cd3b5a8e0aa250b075e8e16bb0cf36e16380dbe3",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "98c90f5278b10334a43abef78f03dc7af832470758f7592736581b202cf4aaa3",
+        "src/core/anidoodle_fx.js": "272d156347536b02714c6b313753fffb5ea9a64acfd40f5073d6527fabd5cac1",
+        "src/shots.js": "5fde3124ae3de72968d5b7d8cd3b5a8e0aa250b075e8e16bb0cf36e16380dbe3",
+        "src/main.js": "7c3b8215f0129a8258f00030d8c521598adb09c9923378b1bf8972415f356a26",
+        "tools/mix.py": "242084f53f17079714c344a97536914aacc83f22a78f3a809fde83245cd14608",
+        "index.html": "093464e06db7052677f4446adb13e4b6e387b1a4b5b358edd9379ffc3d5df0ab",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-032.png": "5b32ca59269630312181db05ddfbbb719faad3ab501bed1f2994bdcf228efd0d",
+        "assets/sprites/P1-051.png": "c5ba5b3442e3edca5b3e8239b2df639dc5d96d8b41cc10b9b2cdbeb860fc3555",
+        "assets/sprites/P3-063.png": "33fa873970878f3ce541051ed173848660f47024d54370819dfbe96320d6d156",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-006.png": "f75f309246251bc3a9057eb1bdff018c60043d79082de938a9012f9bd9d69c63",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-020.png": "894cbfd4497d58f98f9c4e314f6476b9a9b64b6b46474bc55b4c30fe542a1e42",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-029.png": "aec61d61f46f029fa98386a5b768350ecf44fad94fb64f13e3d22c9be2727174",
+        "assets/sprites/UNI-033.png": "a0a855353ccb1d43b93a18e04c4235b1546bb9a1052649809a19f2bdb4bfb1f8",
+        "assets/sprites/UNI-035.png": "cd02e78ee3a6a3bce811c12b15de41add6b030a9907a6a7ef09ecbb399c57d9f",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-068.png": "a235a95bee58d8c1defcfa2f470dca631a12f4b83e71134315219cc836d15e42",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-086.png": "f1b270973cf6f990b40aa0e3d96bc95323bfe57a0b3001771d78f561278367bd",
+        "assets/sprites/UNI-088.png": "c30010bc38e1577c20075813b634e426a3b4c56a6002869656ae89e24da52a4b",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b"
+      },
+      "recorded_at": "2026-12-17T19:39:06.931928+00:00"
     }
   ]
 }

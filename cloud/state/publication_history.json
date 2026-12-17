@@ -818,6 +818,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-16T19:12:58.694687+00:00"
+    },
+    "slot2-20261217193106-3553": {
+      "run_id": "slot2-20261217193106-3553",
+      "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "concept_key": "desert_shirt_ventilation",
+      "core_phenomenon": "Trapping humid air beneath dense clothing stops sweat evaporation, turning your torso into a steam chamber that forces your body to sweat even faster.",
+      "video_hash": "84286b3fd623070ad4ce2a11fbd3a9474a98fcef7c8e03b0b7ad2ee23f990136",
+      "youtube_id": "A7GQMYtp_kM",
+      "youtube_video_id": "A7GQMYtp_kM",
+      "short_url": "https://www.youtube.com/shorts/A7GQMYtp_kM",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-17T19:39:08.912572+00:00"
     }
   },
   "by_video_hash": {
@@ -1638,6 +1654,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-16T19:12:58.694687+00:00"
+    },
+    "84286b3fd623070ad4ce2a11fbd3a9474a98fcef7c8e03b0b7ad2ee23f990136": {
+      "run_id": "slot2-20261217193106-3553",
+      "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "concept_key": "desert_shirt_ventilation",
+      "core_phenomenon": "Trapping humid air beneath dense clothing stops sweat evaporation, turning your torso into a steam chamber that forces your body to sweat even faster.",
+      "video_hash": "84286b3fd623070ad4ce2a11fbd3a9474a98fcef7c8e03b0b7ad2ee23f990136",
+      "youtube_id": "A7GQMYtp_kM",
+      "youtube_video_id": "A7GQMYtp_kM",
+      "short_url": "https://www.youtube.com/shorts/A7GQMYtp_kM",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-17T19:39:08.912572+00:00"
     }
   }
 }

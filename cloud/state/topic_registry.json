@@ -1503,6 +1503,27 @@
       "status": "published",
       "published_at": "2026-12-16T19:12:58.696619+00:00",
       "youtube_url": "https://www.youtube.com/shorts/yjUC-lnnXqI"
+    },
+    "why your knuckles crack loudly": {
+      "topic": "Why Your Knuckles Crack Loudly",
+      "title": "Why Your Knuckles Crack Loudly",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-16",
+      "youtube_url": "https://www.youtube.com/shorts/yjUC-lnnXqI",
+      "slot_id": "unknown",
+      "run_id": "legacy-why your knu"
+    },
+    "why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air": {
+      "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "concept_key": "desert_shirt_ventilation",
+      "core_phenomenon": "Trapping humid air beneath dense clothing stops sweat evaporation, turning your torso into a steam chamber that forces your body to sweat even faster.",
+      "slot_id": "2",
+      "run_id": "slot2-20261217193106-3553",
+      "status": "published",
+      "published_at": "2026-12-17T19:39:08.915602+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/A7GQMYtp_kM"
     }
   }
 }

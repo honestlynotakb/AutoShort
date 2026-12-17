@@ -91,3 +91,4 @@
 | 2026-12-14 | Why clenching your fist stops a gag reflex instantly | literal-diagram | Stop Your Gag Reflex With One Fist | https://www.youtube.com/shorts/O5mvwmsr5SQ |
 | 2026-12-15 | The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it | stick-story | Why Brain Freeze Is A Complete Illusion | https://www.youtube.com/shorts/LbvzYb5G5Ss |
 | 2026-12-16 | Why your knuckles crack and the gas bubble cavitation myth | editorial-kit | Why Your Knuckles Crack Loudly | https://www.youtube.com/shorts/yjUC-lnnXqI |
+| 2026-12-17 | Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air. | editorial-kit | Why Your Buttoned Shirt Accelerates Dehydration | https://www.youtube.com/shorts/A7GQMYtp_kM |
