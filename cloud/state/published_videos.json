@@ -44,6 +44,17 @@
       "style": "editorial-kit",
       "publish_window": "15_utc",
       "short_url": "https://www.youtube.com/shorts/A7GQMYtp_kM"
+    },
+    {
+      "youtube_video_id": "-IbwAPeq6V8",
+      "published_at": "2026-12-18T09:24:00.717840+00:00",
+      "run_id": "slot2-20261218091528-3329",
+      "title": "Why Climbing Straight Up Snow Slopes Triggers Slides",
+      "topic": "Why traversing a steep snow slope by walking straight upward causes a fatal slab release, whereas zig-zagging distributes shear weight safely across the snowpack layers.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "short_url": "https://www.youtube.com/shorts/-IbwAPeq6V8"
     }
   ]
 }

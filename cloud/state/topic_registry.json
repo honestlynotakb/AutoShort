@@ -1524,6 +1524,27 @@
       "status": "published",
       "published_at": "2026-12-17T19:39:08.915602+00:00",
       "youtube_url": "https://www.youtube.com/shorts/A7GQMYtp_kM"
+    },
+    "why your buttoned shirt accelerates dehydration": {
+      "topic": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-17",
+      "youtube_url": "https://www.youtube.com/shorts/A7GQMYtp_kM",
+      "slot_id": "unknown",
+      "run_id": "legacy-why your but"
+    },
+    "why traversing a steep snow slope by walking straight upward causes a fatal slab release whereas zigzagging distributes shear weight safely across the snowpack layers": {
+      "topic": "Why traversing a steep snow slope by walking straight upward causes a fatal slab release, whereas zig-zagging distributes shear weight safely across the snowpack layers.",
+      "title": "Why Climbing Straight Up Snow Slopes Triggers Slides",
+      "concept_key": "snow_slope_traverse",
+      "core_phenomenon": "Walking straight up a steep snowpack concentrates vertical load along a single shear plane, whereas zig-zagging distributes weight horizontally to prevent slab fractures.",
+      "slot_id": "2",
+      "run_id": "slot2-20261218091528-3329",
+      "status": "published",
+      "published_at": "2026-12-18T09:24:00.720050+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/-IbwAPeq6V8"
     }
   }
 }

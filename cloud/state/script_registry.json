@@ -592,6 +592,14 @@
       "line_count": 4,
       "created_at": "2026-12-17T19:39:06.935250+00:00",
       "sha256": "ee75e128257c5af1df07e19bbbf59dd5657a79d85b03fe28e02129eb37c3df22"
+    },
+    "511c0b9be906f35e9f10bc6dba573e4ea9d8e509b38af0259f2cbbe6a2ae1e91": {
+      "topic": "Why traversing a steep snow slope by walking straight upward causes a fatal slab release, whereas zig-zagging distributes shear weight safely across the snowpack layers.",
+      "title": "Why Climbing Straight Up Snow Slopes Triggers Slides",
+      "full_text": "When rushing up a snowy mountain, taking the shortest straight path can instantly kill you. Steep slopes hide a fragile, hollow crust buried right beneath the top slab. Hiking straight up stacks your full body weight into one single vertical puncture line. That concentrated pressure punches straight through the weak crystals, collapsing the entire mountain face. Zig-zagging across spreads your load over wide, alternating angles, keeping the mountain locked safely beneath you.",
+      "line_count": 5,
+      "created_at": "2026-12-18T09:23:58.638475+00:00",
+      "sha256": "511c0b9be906f35e9f10bc6dba573e4ea9d8e509b38af0259f2cbbe6a2ae1e91"
     }
   }
 }
