@@ -3727,6 +3727,103 @@
         "assets/sprites/UNI-107.png": "64da403b636d2783297a9c0b117e722c99d5e1a68f1e2f0a51b9d9df6d193dbf"
       },
       "recorded_at": "2026-12-18T09:23:58.635973+00:00"
+    },
+    {
+      "run_id": "slot1-20261218192846-3565",
+      "asset_seed": "569eb8a2f8d82813",
+      "project_dir_name": "slot1-20261218192846-3565_why-you-can-drink-upside-down",
+      "title": "Why You Can Drink Upside Down",
+      "topic": "Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression.",
+      "theme": "COSMIC_SPACE",
+      "style": "editorial-kit",
+      "palette_id": "editorial_slate",
+      "anidoodle_texture": "halftone",
+      "focal_vector": "CIRCULATORY_BLOOD",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P1-007",
+        "P1-009",
+        "P1-018",
+        "P1-018_anim",
+        "UNI-005",
+        "UNI-006",
+        "UNI-007",
+        "UNI-012",
+        "UNI-018",
+        "UNI-019",
+        "UNI-021",
+        "UNI-033",
+        "UNI-034",
+        "UNI-036",
+        "UNI-071",
+        "UNI-082",
+        "UNI-085",
+        "UNI-088",
+        "UNI-102",
+        "UNI-113"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-009_UNI-007",
+        "ED_P1-018_UNI-006",
+        "ED_ZOOM_UNI-019",
+        "ED_UNI-071_UNI-005",
+        "ED_ZOOM_UNI-021",
+        "ED_P1-007_UNI-012"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID"
+      ],
+      "card_texts": [
+        "UPSIDE DOWN DRINK",
+        "WHY YOU CAN DRINK UPSIDE DOWN",
+        "GRAVITY MYTH",
+        "GRAVITY PULLS LIQUID",
+        "MUSCULAR RINGS",
+        "FALSE ESOPHAGUS FEATURES",
+        "PERISTALSIS WAVES",
+        "ESOPHAGEAL PERISTALSIS"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 78,
+        "music_seed": 32231
+      },
+      "shots_sha256": "f921c6bd93b189249bc78d1ef6091364761d5e4d5548eab8b03b111738ecf8c1",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "a6d1e56e053192ec3b459ec5d0752df04d9e467cac435f1c12cdb1cd76c36529",
+        "src/core/anidoodle_fx.js": "edc8c12aca1d33602e3d83c0214de6cd0cc050d98d253c3a7b7a9eb050fd168c",
+        "src/shots.js": "f921c6bd93b189249bc78d1ef6091364761d5e4d5548eab8b03b111738ecf8c1",
+        "src/main.js": "1c547bb3d53b83baac1c9fd58fad5ca4262d6bf36c422cafb6ffb4fe3b2b2e56",
+        "tools/mix.py": "9545a4057803ab85fd30f1d5f5d1716de7019f4e0e62dd3b63e985000df00b1e",
+        "index.html": "0c13a9ade93aef3572f7c763f0d4e17a395c77a86f55f8ccd577d6556538cc66",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-007.png": "290fbc6cb6fd52c19f0e937237a3adee00a9d50d9343ea9672f7ff5e42d9e2af",
+        "assets/sprites/P1-009.png": "85fc76aaddad5694b27f9a8bf45f6cb45284128f0685336455bff33dd40e5ea3",
+        "assets/sprites/P1-018.png": "c3e95050d91b8566f30b29c8a560e3a99d7dc60fe2b02af0e9eabac95bb8053c",
+        "assets/sprites/P1-018_anim.png": "d4be059dce67d8386e3d31e00de6df021ecd7d930f7fedd234313000ec9d7fc0",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-006.png": "f75f309246251bc3a9057eb1bdff018c60043d79082de938a9012f9bd9d69c63",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-019.png": "be64a525ddf19ab156b6d0a800a5b66858b05e7f56557c52ec3fc7887e129596",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-033.png": "a0a855353ccb1d43b93a18e04c4235b1546bb9a1052649809a19f2bdb4bfb1f8",
+        "assets/sprites/UNI-034.png": "bf404d701d3fd905f49270e3b7e461922443a1833bcbbb3a509de2302177c37e",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-071.png": "4a9495e8332cb9c052bd1e528134e1c4cefbae97ac30acf1dc6f396e7f73ac72",
+        "assets/sprites/UNI-082.png": "0660c50465fa6d749ec3e3e9738e06aa958b2f7573d95621e34d31790ca8cf5a",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-088.png": "c30010bc38e1577c20075813b634e426a3b4c56a6002869656ae89e24da52a4b",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b",
+        "assets/sprites/UNI-113.png": "22a677fe2ae02edd65e7f2c8b1ed707f704d6772dcaceb4f3f94643a7aef9cca"
+      },
+      "recorded_at": "2026-12-18T19:40:03.566607+00:00"
     }
   ]
 }

@@ -93,3 +93,4 @@
 | 2026-12-16 | Why your knuckles crack and the gas bubble cavitation myth | editorial-kit | Why Your Knuckles Crack Loudly | https://www.youtube.com/shorts/yjUC-lnnXqI |
 | 2026-12-17 | Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air. | editorial-kit | Why Your Buttoned Shirt Accelerates Dehydration | https://www.youtube.com/shorts/A7GQMYtp_kM |
 | 2026-12-18 | Why traversing a steep snow slope by walking straight upward causes a fatal slab release, whereas zig-zagging distributes shear weight safely across the snowpack layers. | editorial-kit | Why Climbing Straight Up Snow Slopes Triggers Slides | https://www.youtube.com/shorts/-IbwAPeq6V8 |
+| 2026-12-18 | Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression. | editorial-kit | Why You Can Drink Upside Down | https://www.youtube.com/shorts/v8RWMwaMBnQ |

@@ -850,6 +850,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-18T09:24:00.717840+00:00"
+    },
+    "slot1-20261218192846-3565": {
+      "run_id": "slot1-20261218192846-3565",
+      "topic": "Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression.",
+      "title": "Why You Can Drink Upside Down",
+      "concept_key": "inverted_swallowing_peristalsis",
+      "core_phenomenon": "Esophageal peristalsis relies on sequential muscular rings squeezing food downward via localized neural timing rather than relying on basic gravity.",
+      "video_hash": "c8b8525446617ce57ff0b5e723da77a7961a0f13755169f225380b86d643df4b",
+      "youtube_id": "v8RWMwaMBnQ",
+      "youtube_video_id": "v8RWMwaMBnQ",
+      "short_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-18T19:40:05.762970+00:00"
     }
   },
   "by_video_hash": {
@@ -1702,6 +1718,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-18T09:24:00.717840+00:00"
+    },
+    "c8b8525446617ce57ff0b5e723da77a7961a0f13755169f225380b86d643df4b": {
+      "run_id": "slot1-20261218192846-3565",
+      "topic": "Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression.",
+      "title": "Why You Can Drink Upside Down",
+      "concept_key": "inverted_swallowing_peristalsis",
+      "core_phenomenon": "Esophageal peristalsis relies on sequential muscular rings squeezing food downward via localized neural timing rather than relying on basic gravity.",
+      "video_hash": "c8b8525446617ce57ff0b5e723da77a7961a0f13755169f225380b86d643df4b",
+      "youtube_id": "v8RWMwaMBnQ",
+      "youtube_video_id": "v8RWMwaMBnQ",
+      "short_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-18T19:40:05.762970+00:00"
     }
   }
 }

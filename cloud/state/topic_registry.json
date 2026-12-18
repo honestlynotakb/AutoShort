@@ -1545,6 +1545,27 @@
       "status": "published",
       "published_at": "2026-12-18T09:24:00.720050+00:00",
       "youtube_url": "https://www.youtube.com/shorts/-IbwAPeq6V8"
+    },
+    "why climbing straight up snow slopes triggers slides": {
+      "topic": "Why Climbing Straight Up Snow Slopes Triggers Slides",
+      "title": "Why Climbing Straight Up Snow Slopes Triggers Slides",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-18",
+      "youtube_url": "https://www.youtube.com/shorts/-IbwAPeq6V8",
+      "slot_id": "unknown",
+      "run_id": "legacy-why climbing"
+    },
+    "why swallowing upside down or sideways actually works instead of choking thanks to muscular wave progression": {
+      "topic": "Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression.",
+      "title": "Why You Can Drink Upside Down",
+      "concept_key": "inverted_swallowing_peristalsis",
+      "core_phenomenon": "Esophageal peristalsis relies on sequential muscular rings squeezing food downward via localized neural timing rather than relying on basic gravity.",
+      "slot_id": "1",
+      "run_id": "slot1-20261218192846-3565",
+      "status": "published",
+      "published_at": "2026-12-18T19:40:05.765952+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ"
     }
   }
 }

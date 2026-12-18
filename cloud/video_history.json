@@ -2365,5 +2365,36 @@
       "43769084d0e0c903"
     ],
     "similarity_score": 0.675
+  },
+  {
+    "title": "Why You Can Drink Upside Down",
+    "topic": "Why swallowing upside down or sideways actually works instead of choking, thanks to muscular wave progression.",
+    "theme": "COSMIC_SPACE",
+    "style": "editorial-kit",
+    "palette": "editorial_slate",
+    "duration_sec": 23.13,
+    "lufs": -14.22,
+    "scene_sequence": [
+      "ED_P1-009_UNI-007",
+      "ED_P1-018_UNI-006",
+      "ED_ZOOM_UNI-019",
+      "ED_UNI-071_UNI-005",
+      "ED_ZOOM_UNI-021",
+      "ED_P1-007_UNI-012"
+    ],
+    "file_hash": "c8b8525446617ce57ff0b5e723da77a7961a0f13755169f225380b86d643df4b",
+    "frame_hashes": [
+      "1e09070e2f8c0d03",
+      "4d09070e371e4903",
+      "490e160f7b3e5103",
+      "291b0f1f733e4103",
+      "19190e1d719c4103",
+      "1d1c464f3b3c4103",
+      "191b3f2f7b3e0103",
+      "091d360f3b1e9923",
+      "1e0907263f362103",
+      "1f0947663f0c0103"
+    ],
+    "similarity_score": 0.741
   }
 ]
