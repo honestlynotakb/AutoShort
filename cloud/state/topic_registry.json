@@ -1566,6 +1566,27 @@
       "status": "published",
       "published_at": "2026-12-18T19:40:05.765952+00:00",
       "youtube_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ"
+    },
+    "why you can drink upside down": {
+      "topic": "Why You Can Drink Upside Down",
+      "title": "Why You Can Drink Upside Down",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-18",
+      "youtube_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ",
+      "slot_id": "unknown",
+      "run_id": "legacy-why you can "
+    },
+    "why spinning in a circle makes the room keep moving after you stop caused by fluid in your inner ear canals lagging behind and then catching up": {
+      "topic": "Why spinning in a circle makes the room keep moving after you stop, caused by fluid in your inner ear canals lagging behind and then catching up.",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "concept_key": "cupula_endolymph_vertigo",
+      "core_phenomenon": "When you spin and suddenly halt, the fluid inside your semicircular canals continues moving, bending sensory hair cells and tricking your brain into feeling continuous motion.",
+      "slot_id": "1",
+      "run_id": "slot1-20261219190034-3345",
+      "status": "published",
+      "published_at": "2026-12-19T19:08:24.228767+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/ed4T3D57Ht0"
     }
   }
 }

@@ -866,6 +866,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-18T19:40:05.762970+00:00"
+    },
+    "slot1-20261219190034-3345": {
+      "run_id": "slot1-20261219190034-3345",
+      "topic": "Why spinning in a circle makes the room keep moving after you stop, caused by fluid in your inner ear canals lagging behind and then catching up.",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "concept_key": "cupula_endolymph_vertigo",
+      "core_phenomenon": "When you spin and suddenly halt, the fluid inside your semicircular canals continues moving, bending sensory hair cells and tricking your brain into feeling continuous motion.",
+      "video_hash": "3446ef110cc6c8e4cfb4251c2c111f504a57c1c9e9dd09128dae51329c2f8089",
+      "youtube_id": "ed4T3D57Ht0",
+      "youtube_video_id": "ed4T3D57Ht0",
+      "short_url": "https://www.youtube.com/shorts/ed4T3D57Ht0",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-19T19:08:24.225875+00:00"
     }
   },
   "by_video_hash": {
@@ -1734,6 +1750,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-18T19:40:05.762970+00:00"
+    },
+    "3446ef110cc6c8e4cfb4251c2c111f504a57c1c9e9dd09128dae51329c2f8089": {
+      "run_id": "slot1-20261219190034-3345",
+      "topic": "Why spinning in a circle makes the room keep moving after you stop, caused by fluid in your inner ear canals lagging behind and then catching up.",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "concept_key": "cupula_endolymph_vertigo",
+      "core_phenomenon": "When you spin and suddenly halt, the fluid inside your semicircular canals continues moving, bending sensory hair cells and tricking your brain into feeling continuous motion.",
+      "video_hash": "3446ef110cc6c8e4cfb4251c2c111f504a57c1c9e9dd09128dae51329c2f8089",
+      "youtube_id": "ed4T3D57Ht0",
+      "youtube_video_id": "ed4T3D57Ht0",
+      "short_url": "https://www.youtube.com/shorts/ed4T3D57Ht0",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-19T19:08:24.225875+00:00"
     }
   }
 }

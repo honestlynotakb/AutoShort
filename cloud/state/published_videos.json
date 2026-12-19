@@ -66,6 +66,17 @@
       "style": "editorial-kit",
       "publish_window": "15_utc",
       "short_url": "https://www.youtube.com/shorts/v8RWMwaMBnQ"
+    },
+    {
+      "youtube_video_id": "ed4T3D57Ht0",
+      "published_at": "2026-12-19T19:08:24.225875+00:00",
+      "run_id": "slot1-20261219190034-3345",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "topic": "Why spinning in a circle makes the room keep moving after you stop, caused by fluid in your inner ear canals lagging behind and then catching up.",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/ed4T3D57Ht0"
     }
   ]
 }

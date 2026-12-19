@@ -3824,6 +3824,101 @@
         "assets/sprites/UNI-113.png": "22a677fe2ae02edd65e7f2c8b1ed707f704d6772dcaceb4f3f94643a7aef9cca"
       },
       "recorded_at": "2026-12-18T19:40:03.566607+00:00"
+    },
+    {
+      "run_id": "slot1-20261219190034-3345",
+      "asset_seed": "57c10ed197dd155d",
+      "project_dir_name": "slot1-20261219190034-3345_why-the-room-keeps-spinning-after-y",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "topic": "Why spinning in a circle makes the room keep moving after you stop, caused by fluid in your inner ear canals lagging behind and then catching up.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_parchment",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "EAR_CANAL",
+      "backdrop_id": "UNI-109",
+      "sprite_ids": [
+        "P1-001",
+        "P1-007",
+        "P2-010",
+        "P2-034",
+        "UNI-002",
+        "UNI-003",
+        "UNI-007",
+        "UNI-012",
+        "UNI-017",
+        "UNI-018",
+        "UNI-021",
+        "UNI-022",
+        "UNI-033",
+        "UNI-036",
+        "UNI-047",
+        "UNI-085",
+        "UNI-095",
+        "UNI-109",
+        "UNI-120"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-007_UNI-007",
+        "ED_P2-034_UNI-003",
+        "ED_ZOOM_UNI-017",
+        "ED_P2-010_UNI-002",
+        "ED_ZOOM_UNI-018",
+        "ED_P1-001_UNI-012"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "SUDDEN SPIN STOP",
+        "WHY THE ROOM KEEPS SPINNING AFTER YOU STOP",
+        "SLOSHING CANAL FLUID",
+        "LIQUID SLOSHES AROUND",
+        "FLUID KEEPS MOVING",
+        "HALTS ABRUPTLY LIQUID",
+        "BENT SENSORY HAIRS",
+        "WHEN YOU SPIN"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 78,
+        "music_seed": 28488
+      },
+      "shots_sha256": "08519278cc5aea8a40c40be0674fae18379df1903147edaa79583bd4ad22be14",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "866c4c6ec0a8b0e10492c58e5cf79a5f71e99b30ec1913c9bb434a0ce69f403e",
+        "src/core/anidoodle_fx.js": "35b93c046adca7d72494ebf831dfe5050f80077fef9441c32770ea6103ff761c",
+        "src/shots.js": "08519278cc5aea8a40c40be0674fae18379df1903147edaa79583bd4ad22be14",
+        "src/main.js": "514e9e6c29f65e6c17b5d763604165c5bb7dde45427d21e3cdbbc59e6b58555e",
+        "tools/mix.py": "814cc387395267e170fd21a0ca61c36f130ed0c55a58e734e10de8945a65f5aa",
+        "index.html": "3ecf9483beb1360894307758ab83d31c5f42b8efdc29b7a5927b6433989581fe",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-001.png": "3972c0c9f92685fed2775babe23d3328c1d69c45bada35f9b5936541759d713d",
+        "assets/sprites/P1-007.png": "290fbc6cb6fd52c19f0e937237a3adee00a9d50d9343ea9672f7ff5e42d9e2af",
+        "assets/sprites/P2-010.png": "60da8b3d2635a64dfebd1faf9b41befcaf70d21c2c4e685669d232349dc94f40",
+        "assets/sprites/P2-034.png": "c191f0936d824271af729462bd9f54083c4897f2e98e8d5fc067f95d0105c1a9",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-003.png": "95a32d75492a372dfe36c4a70cd25c81cb05ee32feea094ff52bf0dd07ed0a30",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-017.png": "10f847b2f19337b6e1f3b946b40611b7b855db6958b8669aefbb3c95239accf2",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-022.png": "89f2a2caf64e9ac2b07382e000d4f680061e15f902aff5612b8a3b6553a46c2c",
+        "assets/sprites/UNI-033.png": "a0a855353ccb1d43b93a18e04c4235b1546bb9a1052649809a19f2bdb4bfb1f8",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-047.png": "6b169c657c9b565fe66384c455274fd6cc54681a88eb314322c78d8e46fcbfb5",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-095.png": "914e9be822d02ffc49125a2d444fd7c8552c3051d2f73d9744ac780790a8bc7c",
+        "assets/sprites/UNI-109.png": "2937eb828c53833b96a9e604331dab00a7fa3c052ed805c7f8d11b0dc5299525",
+        "assets/sprites/UNI-120.png": "7be19444dd76d341486f3f10893858e27071f6435ea8096058365f6438bdd489"
+      },
+      "recorded_at": "2026-12-19T19:08:21.775044+00:00"
     }
   ]
 }
