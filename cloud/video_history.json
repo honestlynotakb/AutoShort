@@ -2427,5 +2427,36 @@
       "27f6989981b8050f"
     ],
     "similarity_score": 0.708
+  },
+  {
+    "title": "Why Your Face Flushes Red in Freezing Cold",
+    "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_parchment",
+    "duration_sec": 23.9,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "ED_P1-010_UNI-003",
+      "ED_P1-012_UNI-007",
+      "ED_ZOOM_UNI-021",
+      "ED_P1-051_UNI-005",
+      "ED_ZOOM_UNI-018",
+      "ED_P3-069_UNI-012"
+    ],
+    "file_hash": "4f36a74767b1a95fd414bc59a4a6fb4871e035958c7c3626c3c5e0633037dfaa",
+    "frame_hashes": [
+      "2776909989a9110f",
+      "26e6b0999163730f",
+      "236199928cb90d07",
+      "27f6f0c08cd80d0f",
+      "43739194c4d80d0f",
+      "63739194c4d1230f",
+      "63739194c4d1230f",
+      "43739194ccd90907",
+      "2374d8d1c1f1730f",
+      "2776d891c9d1530f"
+    ],
+    "similarity_score": 0.798
   }
 ]

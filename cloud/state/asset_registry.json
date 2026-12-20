@@ -3919,6 +3919,95 @@
         "assets/sprites/UNI-120.png": "7be19444dd76d341486f3f10893858e27071f6435ea8096058365f6438bdd489"
       },
       "recorded_at": "2026-12-19T19:08:21.775044+00:00"
+    },
+    {
+      "run_id": "slot1-20261220090504-3774",
+      "asset_seed": "0a2104bf9a419869",
+      "project_dir_name": "slot1-20261220090504-3774_why-your-face-flushes-red-in-freezi",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_parchment",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "FINGER_SKIN",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P1-010",
+        "P1-012",
+        "P1-051",
+        "P3-069",
+        "UNI-003",
+        "UNI-005",
+        "UNI-007",
+        "UNI-012",
+        "UNI-018",
+        "UNI-021",
+        "UNI-028",
+        "UNI-036",
+        "UNI-086",
+        "UNI-087",
+        "UNI-102",
+        "UNI-126"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-010_UNI-003",
+        "ED_P1-012_UNI-007",
+        "ED_ZOOM_UNI-021",
+        "ED_P1-051_UNI-005",
+        "ED_ZOOM_UNI-018",
+        "ED_P3-069_UNI-012"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID"
+      ],
+      "card_texts": [
+        "FREEZING COLD AIR",
+        "WHY YOUR FACE FLUSHES RED IN FREEZING COLD",
+        "SUDDEN RED FLUSH",
+        "DEFY FREEZE SUDDENLY",
+        "EMERGENCY OVERRIDE",
+        "GLOW EMERGENCY",
+        "TISSUE PROTECTION",
+        "EXTREME COLD TRIGGERS"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 74,
+        "music_seed": 85351
+      },
+      "shots_sha256": "8e79da52af5ce98bc1db4a78980a40ded3a66683eda880029959c545bbe15612",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "866c4c6ec0a8b0e10492c58e5cf79a5f71e99b30ec1913c9bb434a0ce69f403e",
+        "src/core/anidoodle_fx.js": "35b93c046adca7d72494ebf831dfe5050f80077fef9441c32770ea6103ff761c",
+        "src/shots.js": "8e79da52af5ce98bc1db4a78980a40ded3a66683eda880029959c545bbe15612",
+        "src/main.js": "a6abd70df0199b8fca2472eb80afa3d4d8badc14722b59172c2fd13d1cbe9428",
+        "tools/mix.py": "bf785249f7e608b779f247b016b4126dd68ae46fcd388ae130627887655b187f",
+        "index.html": "279e6eaf3a392c68259bc675ea7b644b8d7710155c8084d532d53f399c18eae0",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-010.png": "2fbb8ee0c96feb4060f5c4424f87f7d9b242d6faf91c944afcdfdccccb8ec067",
+        "assets/sprites/P1-012.png": "491f972bc1834793fa59b02624fbc0f95ba162f01fa2d8d89ffd28e0a4eefb5d",
+        "assets/sprites/P1-051.png": "c5ba5b3442e3edca5b3e8239b2df639dc5d96d8b41cc10b9b2cdbeb860fc3555",
+        "assets/sprites/P3-069.png": "2544539cb975ea1c662145a3315f8cbb8d106beabd7cb3624fa5530e2a54850e",
+        "assets/sprites/UNI-003.png": "95a32d75492a372dfe36c4a70cd25c81cb05ee32feea094ff52bf0dd07ed0a30",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-028.png": "2061100241a0d71a033f31af9e743decb09289659d2758b1e269bbef69c3d89b",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-086.png": "f1b270973cf6f990b40aa0e3d96bc95323bfe57a0b3001771d78f561278367bd",
+        "assets/sprites/UNI-087.png": "710c121806e00dbb301b0d641d816c8cd9236b814c312217d0aaead721ab407d",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b",
+        "assets/sprites/UNI-126.png": "f54140af983e712787fd9bef88cd547881d22f2dd1b211ef09d95e24f6690cb1"
+      },
+      "recorded_at": "2026-12-20T09:14:10.071269+00:00"
     }
   ]
 }

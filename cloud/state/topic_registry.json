@@ -1587,6 +1587,27 @@
       "status": "published",
       "published_at": "2026-12-19T19:08:24.228767+00:00",
       "youtube_url": "https://www.youtube.com/shorts/ed4T3D57Ht0"
+    },
+    "why the room keeps spinning after you stop": {
+      "topic": "Why The Room Keeps Spinning After You Stop",
+      "title": "Why The Room Keeps Spinning After You Stop",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-19",
+      "youtube_url": "https://www.youtube.com/shorts/ed4T3D57Ht0",
+      "slot_id": "unknown",
+      "run_id": "legacy-why the room"
+    },
+    "why your face flushes bright red during a brisk winter walk caused by an emergency microvascular dilation override to prevent facial tissue freezing": {
+      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "concept_key": "winter_facial_vasodilation",
+      "core_phenomenon": "Extreme cold triggers a paradoxical compensatory blood vessel opening in the cheeks to keep skin tissue from freezing, overriding normal vasoconstriction.",
+      "slot_id": "1",
+      "run_id": "slot1-20261220090504-3774",
+      "status": "published",
+      "published_at": "2026-12-20T09:14:12.879755+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8"
     }
   }
 }

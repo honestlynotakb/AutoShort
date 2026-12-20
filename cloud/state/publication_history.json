@@ -882,6 +882,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-19T19:08:24.225875+00:00"
+    },
+    "slot1-20261220090504-3774": {
+      "run_id": "slot1-20261220090504-3774",
+      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "concept_key": "winter_facial_vasodilation",
+      "core_phenomenon": "Extreme cold triggers a paradoxical compensatory blood vessel opening in the cheeks to keep skin tissue from freezing, overriding normal vasoconstriction.",
+      "video_hash": "4f36a74767b1a95fd414bc59a4a6fb4871e035958c7c3626c3c5e0633037dfaa",
+      "youtube_id": "g_tDXfNKXQ8",
+      "youtube_video_id": "g_tDXfNKXQ8",
+      "short_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-20T09:14:12.877148+00:00"
     }
   },
   "by_video_hash": {
@@ -1766,6 +1782,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-19T19:08:24.225875+00:00"
+    },
+    "4f36a74767b1a95fd414bc59a4a6fb4871e035958c7c3626c3c5e0633037dfaa": {
+      "run_id": "slot1-20261220090504-3774",
+      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "concept_key": "winter_facial_vasodilation",
+      "core_phenomenon": "Extreme cold triggers a paradoxical compensatory blood vessel opening in the cheeks to keep skin tissue from freezing, overriding normal vasoconstriction.",
+      "video_hash": "4f36a74767b1a95fd414bc59a4a6fb4871e035958c7c3626c3c5e0633037dfaa",
+      "youtube_id": "g_tDXfNKXQ8",
+      "youtube_video_id": "g_tDXfNKXQ8",
+      "short_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-20T09:14:12.877148+00:00"
     }
   }
 }
