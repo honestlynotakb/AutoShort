@@ -88,6 +88,17 @@
       "style": "editorial-kit",
       "publish_window": "03_utc",
       "short_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8"
+    },
+    {
+      "youtube_video_id": "AYUoSIelt8c",
+      "published_at": "2026-12-20T19:09:27.910633+00:00",
+      "run_id": "slot3-20261220190129-3542",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/AYUoSIelt8c"
     }
   ]
 }

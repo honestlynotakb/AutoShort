@@ -1608,6 +1608,27 @@
       "status": "published",
       "published_at": "2026-12-20T09:14:12.879755+00:00",
       "youtube_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8"
+    },
+    "why your face flushes red in freezing cold": {
+      "topic": "Why Your Face Flushes Red in Freezing Cold",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-20",
+      "youtube_url": "https://www.youtube.com/shorts/g_tDXfNKXQ8",
+      "slot_id": "unknown",
+      "run_id": "legacy-why your fac"
+    },
+    "why holding a smartphone screen directly in front of a bathroom mirror makes your reflections eyes appear completely stationary even when you rapidly shift your gaze back and forth": {
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "concept_key": "mirror_eye_fixation",
+      "core_phenomenon": "Saccadic suppression temporarily blinds your brain to your own eye movements, meaning you cannot physically catch your eyes moving in a mirror.",
+      "slot_id": "3",
+      "run_id": "slot3-20261220190129-3542",
+      "status": "published",
+      "published_at": "2026-12-20T19:09:27.913760+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/AYUoSIelt8c"
     }
   }
 }

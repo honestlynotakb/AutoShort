@@ -4008,6 +4008,101 @@
         "assets/sprites/UNI-126.png": "f54140af983e712787fd9bef88cd547881d22f2dd1b211ef09d95e24f6690cb1"
       },
       "recorded_at": "2026-12-20T09:14:10.071269+00:00"
+    },
+    {
+      "run_id": "slot3-20261220190129-3542",
+      "asset_seed": "0d2a2f19729a7d64",
+      "project_dir_name": "slot3-20261220190129-3542_why-your-mirror-reflection-never-mo",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_ivory",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "MIRROR_OPTICS",
+      "backdrop_id": "UNI-109",
+      "sprite_ids": [
+        "P1-007",
+        "P2-011",
+        "P2-013",
+        "P2-021",
+        "UNI-002",
+        "UNI-005",
+        "UNI-010",
+        "UNI-012",
+        "UNI-017",
+        "UNI-018",
+        "UNI-021",
+        "UNI-032",
+        "UNI-036",
+        "UNI-088",
+        "UNI-092",
+        "UNI-109",
+        "UNI-113",
+        "UNI-114",
+        "UNI-143"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P2-011_UNI-010",
+        "ED_P2-021_UNI-002",
+        "ED_ZOOM_UNI-018",
+        "ED_P1-007_UNI-005",
+        "ED_ZOOM_UNI-021",
+        "ED_P2-013_UNI-012"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "MIRROR EYE TEST",
+        "WHY YOUR MIRROR REFLECTION NEVER MOVES ITS EYES",
+        "STATIONARY GAZE",
+        "PUPILS MOVING MATTER",
+        "SACCADIC BLINDNESS",
+        "INSTANTLY BLINDS RAPID",
+        "LOCKED IN PLACE",
+        "SACCADIC SUPPRESSION"
+      ],
+      "music_config": {
+        "mode": "ambient",
+        "root_hz": 293.7,
+        "bpm": 90,
+        "music_seed": 36018
+      },
+      "shots_sha256": "83d06c66298a0b2572b1f45334070c54148cbb5196d0d1165f025f1a865d10f3",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "99e707e00d9b5224aca409273c5719c38d718b777664d7add70e953a6fbe7fa6",
+        "src/core/anidoodle_fx.js": "8a0e300732b70197b3e44237027283ce894e4d36fba111366c3eb90b1ad92cff",
+        "src/shots.js": "83d06c66298a0b2572b1f45334070c54148cbb5196d0d1165f025f1a865d10f3",
+        "src/main.js": "2ed76b44529282e176732240882dcbcf87cc951bcfd242c51f4b901479b093db",
+        "tools/mix.py": "6b40a592f61f99e24a28f1ffab57f0679509cb422decf99cdd52ac3750a4061a",
+        "index.html": "9aab373b2ff4524a8f73e3074edcb80cededb05243f12f05cdb42ad49a3209ce",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-007.png": "290fbc6cb6fd52c19f0e937237a3adee00a9d50d9343ea9672f7ff5e42d9e2af",
+        "assets/sprites/P2-011.png": "63bfcd41076e9714db0b3b9661c06f3a11f58e7405aff80f4bdb9564c2b8fe27",
+        "assets/sprites/P2-013.png": "588255dfa57020f6d157d1e023c6c82534e39e56d8496d1c2d51e94ab66ca293",
+        "assets/sprites/P2-021.png": "dc14d61099c7cc0b482c47c0e5c0ff3378caf351963c01af241127f58b31d154",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-010.png": "1c2895c57c53bc144bf0f5008b7664349d65511122ae19571edaeaa5b972277f",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-017.png": "10f847b2f19337b6e1f3b946b40611b7b855db6958b8669aefbb3c95239accf2",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-032.png": "00925c59778fbb7263f6234aeb073c6a7ea51fc66542f1ed9e8213f2b2574516",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-088.png": "c30010bc38e1577c20075813b634e426a3b4c56a6002869656ae89e24da52a4b",
+        "assets/sprites/UNI-092.png": "b03f81f74e3253f58172e99099658921a74479ceda6c1c7c0e6b99f6c33188b7",
+        "assets/sprites/UNI-109.png": "2937eb828c53833b96a9e604331dab00a7fa3c052ed805c7f8d11b0dc5299525",
+        "assets/sprites/UNI-113.png": "22a677fe2ae02edd65e7f2c8b1ed707f704d6772dcaceb4f3f94643a7aef9cca",
+        "assets/sprites/UNI-114.png": "00011b6b337f50782458fe1614ba89ef11fba745fea2a155eac658b216787bb3",
+        "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
+      },
+      "recorded_at": "2026-12-20T19:09:25.458511+00:00"
     }
   ]
 }

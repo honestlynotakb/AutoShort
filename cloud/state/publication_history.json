@@ -898,6 +898,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-20T09:14:12.877148+00:00"
+    },
+    "slot3-20261220190129-3542": {
+      "run_id": "slot3-20261220190129-3542",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "concept_key": "mirror_eye_fixation",
+      "core_phenomenon": "Saccadic suppression temporarily blinds your brain to your own eye movements, meaning you cannot physically catch your eyes moving in a mirror.",
+      "video_hash": "12f39be29d2f1a895a4d1779a086a15380f319a042114eaf8778eb649afed26f",
+      "youtube_id": "AYUoSIelt8c",
+      "youtube_video_id": "AYUoSIelt8c",
+      "short_url": "https://www.youtube.com/shorts/AYUoSIelt8c",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-20T19:09:27.910633+00:00"
     }
   },
   "by_video_hash": {
@@ -1798,6 +1814,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-20T09:14:12.877148+00:00"
+    },
+    "12f39be29d2f1a895a4d1779a086a15380f319a042114eaf8778eb649afed26f": {
+      "run_id": "slot3-20261220190129-3542",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "concept_key": "mirror_eye_fixation",
+      "core_phenomenon": "Saccadic suppression temporarily blinds your brain to your own eye movements, meaning you cannot physically catch your eyes moving in a mirror.",
+      "video_hash": "12f39be29d2f1a895a4d1779a086a15380f319a042114eaf8778eb649afed26f",
+      "youtube_id": "AYUoSIelt8c",
+      "youtube_video_id": "AYUoSIelt8c",
+      "short_url": "https://www.youtube.com/shorts/AYUoSIelt8c",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-20T19:09:27.910633+00:00"
     }
   }
 }
