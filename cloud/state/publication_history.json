@@ -930,6 +930,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-21T10:18:05.881322+00:00"
+    },
+    "slot1-20261221222318-3766": {
+      "run_id": "slot1-20261221222318-3766",
+      "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "concept_key": "surprise_apnea_reflex",
+      "core_phenomenon": "Unexpected loss of physical support triggers an immediate respiratory arrest reflex via the limbic-brainstem pathway, instantly stabilizing your torso core to prepare for potential impact.",
+      "video_hash": "1e5d7836a16dc815331e4edd968d9cee80a005e5c0fc1a01d1b861f50b7b1219",
+      "youtube_id": "fB28_cf-EJM",
+      "youtube_video_id": "fB28_cf-EJM",
+      "short_url": "https://www.youtube.com/shorts/fB28_cf-EJM",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-21T22:33:13.079998+00:00"
     }
   },
   "by_video_hash": {
@@ -1862,6 +1878,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-21T10:18:05.881322+00:00"
+    },
+    "1e5d7836a16dc815331e4edd968d9cee80a005e5c0fc1a01d1b861f50b7b1219": {
+      "run_id": "slot1-20261221222318-3766",
+      "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "concept_key": "surprise_apnea_reflex",
+      "core_phenomenon": "Unexpected loss of physical support triggers an immediate respiratory arrest reflex via the limbic-brainstem pathway, instantly stabilizing your torso core to prepare for potential impact.",
+      "video_hash": "1e5d7836a16dc815331e4edd968d9cee80a005e5c0fc1a01d1b861f50b7b1219",
+      "youtube_id": "fB28_cf-EJM",
+      "youtube_video_id": "fB28_cf-EJM",
+      "short_url": "https://www.youtube.com/shorts/fB28_cf-EJM",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-21T22:33:13.079998+00:00"
     }
   }
 }

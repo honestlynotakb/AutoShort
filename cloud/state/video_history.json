@@ -2520,5 +2520,36 @@
       "0f090f2e2f1e1702"
     ],
     "similarity_score": 0.778
+  },
+  {
+    "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+    "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "editorial-kit",
+    "palette": "editorial_parchment",
+    "duration_sec": 23.37,
+    "lufs": -14.35,
+    "scene_sequence": [
+      "ED_P1-029_UNI-007",
+      "ED_P1-034_UNI-002",
+      "ED_ZOOM_UNI-018",
+      "ED_P1-003_UNI-009",
+      "ED_ZOOM_UNI-025",
+      "ED_P1-044_UNI-012"
+    ],
+    "file_hash": "1e5d7836a16dc815331e4edd968d9cee80a005e5c0fc1a01d1b861f50b7b1219",
+    "frame_hashes": [
+      "0774989981c00d0f",
+      "0676b998c4c00d0f",
+      "0761999484d00d07",
+      "07d6d0e484d00d07",
+      "26f2d1e286d00d07",
+      "4373999cc4d8430f",
+      "07e6d1d084d84307",
+      "2774d8c189d8430f",
+      "2374d8c189c8090f",
+      "27f6d88189c80907"
+    ],
+    "similarity_score": 0.825
   }
 ]

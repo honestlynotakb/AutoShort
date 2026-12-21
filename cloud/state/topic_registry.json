@@ -1650,6 +1650,27 @@
       "status": "published",
       "published_at": "2026-12-21T10:18:05.883325+00:00",
       "youtube_url": "https://www.youtube.com/shorts/mDhYpWsogK0"
+    },
+    "why swimming across a whirlpool is a trap": {
+      "topic": "Why Swimming Across A Whirlpool Is A Trap",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-21",
+      "youtube_url": "https://www.youtube.com/shorts/mDhYpWsogK0",
+      "slot_id": "unknown",
+      "run_id": "legacy-why swimming"
+    },
+    "why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing": {
+      "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "concept_key": "surprise_apnea_reflex",
+      "core_phenomenon": "Unexpected loss of physical support triggers an immediate respiratory arrest reflex via the limbic-brainstem pathway, instantly stabilizing your torso core to prepare for potential impact.",
+      "slot_id": "1",
+      "run_id": "slot1-20261221222318-3766",
+      "status": "published",
+      "published_at": "2026-12-21T22:33:13.082881+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/fB28_cf-EJM"
     }
   }
 }

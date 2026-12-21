@@ -4198,6 +4198,103 @@
         "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b"
       },
       "recorded_at": "2026-12-21T10:18:04.036444+00:00"
+    },
+    {
+      "run_id": "slot1-20261221222318-3766",
+      "asset_seed": "8dbbd8f9a14cc528",
+      "project_dir_name": "slot1-20261221222318-3766_why-falling-off-a-ledge-makes-you-s",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "editorial-kit",
+      "palette_id": "editorial_parchment",
+      "anidoodle_texture": "halftone",
+      "focal_vector": "SPINE_DISCS",
+      "backdrop_id": "UNI-109",
+      "sprite_ids": [
+        "P1-003",
+        "P1-029",
+        "P1-034",
+        "P1-044",
+        "UNI-002",
+        "UNI-007",
+        "UNI-009",
+        "UNI-012",
+        "UNI-018",
+        "UNI-020",
+        "UNI-021",
+        "UNI-025",
+        "UNI-036",
+        "UNI-039",
+        "UNI-045",
+        "UNI-082",
+        "UNI-087",
+        "UNI-095",
+        "UNI-109",
+        "UNI-143"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-029_UNI-007",
+        "ED_P1-034_UNI-002",
+        "ED_ZOOM_UNI-018",
+        "ED_P1-003_UNI-009",
+        "ED_ZOOM_UNI-025",
+        "ED_P1-044_UNI-012"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID"
+      ],
+      "card_texts": [
+        "SUDDEN AIRWAY FREEZE",
+        "WHY FALLING OFF A LEDGE MAKES YOU STOP BREATHING",
+        "SPINAL REFLEX ARC",
+        "BYPASSES CONSCIOUS CONTROL",
+        "TORSO PRESSURE BRACE",
+        "DIAPHRAGM MID-STRIDE",
+        "BUILT IN ARMOR",
+        "UNEXPECTED LOSS OF PHYSICAL"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 74,
+        "music_seed": 97302
+      },
+      "shots_sha256": "5ce764dccfb2a8c8e690ba96f1dace3a644f8d6a74dcca8a9e21e15f8fbb19c1",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "866c4c6ec0a8b0e10492c58e5cf79a5f71e99b30ec1913c9bb434a0ce69f403e",
+        "src/core/anidoodle_fx.js": "35b93c046adca7d72494ebf831dfe5050f80077fef9441c32770ea6103ff761c",
+        "src/shots.js": "5ce764dccfb2a8c8e690ba96f1dace3a644f8d6a74dcca8a9e21e15f8fbb19c1",
+        "src/main.js": "c98a09c393bee388206c225c8802c013bd4c223c7a5ffeabc95b3487a38ed509",
+        "tools/mix.py": "d0c0e970953dbbe220d7f94608716055e142b97a5f772644be2da70c1a932214",
+        "index.html": "2de84c0c6264381f03febf3ba0e76bfe72922dda08aa390dc02f3cc98106807e",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-003.png": "fb894240e6763b84cc9abefcb6c12c3dec2c542d551239d4efc24b1258e9e2d5",
+        "assets/sprites/P1-029.png": "a46204290459dcf2f591af8b0f77f6e355ee46394ff9c2dbbba62988ab0cb068",
+        "assets/sprites/P1-034.png": "8740e75ab0cee0c022b5946f236c6e733073c29a0278333c2ae832afd96bab92",
+        "assets/sprites/P1-044.png": "3aec0f0fb58a26221ad3b53be8e32b75af46c630f5dd6fb82ef5a6e7310b56b1",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-009.png": "1ca48480d0f972672b0be38fd691e220aa20c844cee478b3994919cebd3cf6f3",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-020.png": "894cbfd4497d58f98f9c4e314f6476b9a9b64b6b46474bc55b4c30fe542a1e42",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-025.png": "fd6a3e700f14c6bd7bc44efd6e5152ca99e19effa2556330517b77a2a79fb27e",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-039.png": "a4e29a37ce63b7c08ef057a3f0112f8889d16c96b34ea0222751c70e4d81b546",
+        "assets/sprites/UNI-045.png": "5a6e5780f9df4bf9b9e4beb816d0fdec5dbe6eeb183f0394ed8c407e876ed90e",
+        "assets/sprites/UNI-082.png": "0660c50465fa6d749ec3e3e9738e06aa958b2f7573d95621e34d31790ca8cf5a",
+        "assets/sprites/UNI-087.png": "710c121806e00dbb301b0d641d816c8cd9236b814c312217d0aaead721ab407d",
+        "assets/sprites/UNI-095.png": "914e9be822d02ffc49125a2d444fd7c8552c3051d2f73d9744ac780790a8bc7c",
+        "assets/sprites/UNI-109.png": "2937eb828c53833b96a9e604331dab00a7fa3c052ed805c7f8d11b0dc5299525",
+        "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
+      },
+      "recorded_at": "2026-12-21T22:33:10.024030+00:00"
     }
   ]
 }
