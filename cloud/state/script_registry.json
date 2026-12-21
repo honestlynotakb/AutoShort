@@ -632,6 +632,14 @@
       "line_count": 4,
       "created_at": "2026-12-20T19:09:25.462590+00:00",
       "sha256": "25c90cf5bd01e3ef6afbc43ea2227563510e52c28563eed1fba747f5f98ba3d7"
+    },
+    "17d6ceef60124c06412be28dcc36f9ad4db292d33ef7e10160dd50c10d28b087": {
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "full_text": "If you get trapped spinning in a river whirlpool, fighting to swim straight across is a fatal mistake. The surface water spins with intense centrifugal speed, locking you inside a dizzying rotational prison. Instead, take a deep breath and dive straight down toward the dark riverbed floor. Bottom friction drastically slows the water down, letting natural buoyancy push you safely out of reach.",
+      "line_count": 4,
+      "created_at": "2026-12-21T10:18:04.039032+00:00",
+      "sha256": "17d6ceef60124c06412be28dcc36f9ad4db292d33ef7e10160dd50c10d28b087"
     }
   }
 }

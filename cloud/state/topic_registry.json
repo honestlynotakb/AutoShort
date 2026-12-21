@@ -1629,6 +1629,27 @@
       "status": "published",
       "published_at": "2026-12-20T19:09:27.913760+00:00",
       "youtube_url": "https://www.youtube.com/shorts/AYUoSIelt8c"
+    },
+    "why your mirror reflection never moves its eyes": {
+      "topic": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-20",
+      "youtube_url": "https://www.youtube.com/shorts/AYUoSIelt8c",
+      "slot_id": "unknown",
+      "run_id": "legacy-why your mir"
+    },
+    "why fighting a river whirlpool by swimming straight across fails because of angular momentum traps and why diving to the bottom and escaping outward along the riverbed bed actually saves you": {
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "concept_key": "river_whirlpool_escape",
+      "core_phenomenon": "Water spinning in a vortex maintains high rotational velocity at the surface, but friction at the bottom slows the spin, creating a calmer outflow layer where buoyant pressure can safely carry a swimmer outward.",
+      "slot_id": "2",
+      "run_id": "slot2-20261221101137-3766",
+      "status": "published",
+      "published_at": "2026-12-21T10:18:05.883325+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/mDhYpWsogK0"
     }
   }
 }

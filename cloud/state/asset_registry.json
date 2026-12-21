@@ -4103,6 +4103,101 @@
         "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
       },
       "recorded_at": "2026-12-20T19:09:25.458511+00:00"
+    },
+    {
+      "run_id": "slot2-20261221101137-3766",
+      "asset_seed": "408e2ed5f0e3f636",
+      "project_dir_name": "slot2-20261221101137-3766_why-swimming-across-a-whirlpool-is-",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_navy",
+      "anidoodle_texture": "paperCraft",
+      "focal_vector": "THERMAL_CONDUCTION",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P2-005",
+        "P3-031",
+        "UNI-005",
+        "UNI-006",
+        "UNI-009",
+        "UNI-012",
+        "UNI-018",
+        "UNI-019",
+        "UNI-020",
+        "UNI-021",
+        "UNI-034",
+        "UNI-035",
+        "UNI-036",
+        "UNI-070",
+        "UNI-073",
+        "UNI-082",
+        "UNI-085",
+        "UNI-095",
+        "UNI-102"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P3-031_UNI-005",
+        "ED_P2-005_UNI-006",
+        "ED_ZOOM_UNI-019",
+        "ED_UNI-070_UNI-009",
+        "ED_ZOOM_UNI-021",
+        "ED_UNI-073_UNI-012"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID"
+      ],
+      "card_texts": [
+        "FATAL WATER TRAP",
+        "WHY SWIMMING ACROSS A WHIRLPOOL IS A TRAP",
+        "HIGH SPEED SPIN",
+        "WATER SPINS INTENSE",
+        "DIVE TO BED",
+        "TAKE DEEP BREATH",
+        "BUOYANT ESCAPE",
+        "WATER SPINNING"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 261.6,
+        "bpm": 82,
+        "music_seed": 64097
+      },
+      "shots_sha256": "1ab31c42f20817bc1927c435240bee8eb84860c788becf7160a49ad1a38abcb0",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "98c90f5278b10334a43abef78f03dc7af832470758f7592736581b202cf4aaa3",
+        "src/core/anidoodle_fx.js": "272d156347536b02714c6b313753fffb5ea9a64acfd40f5073d6527fabd5cac1",
+        "src/shots.js": "1ab31c42f20817bc1927c435240bee8eb84860c788becf7160a49ad1a38abcb0",
+        "src/main.js": "de190d91f2177b10c171e9913791d7f840e4676de3273eb2d58854565ce96729",
+        "tools/mix.py": "ebaa0e9115417756ffbeabe86b0b9357aee870bc75bfb63e06fa285daa0b4281",
+        "index.html": "8a2f9902f21f84d34b55adcd8a63af7c8bec3f5b5ac6389a53a53c9b35aa907e",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P2-005.png": "9460383aab3e789e33fac48028ba8fd8950a5a580a6767b53f47386a0d73ae02",
+        "assets/sprites/P3-031.png": "1a1863fc7dd261fe09801dac3b9c3e30f58b4f1acd7f229c74eb1ae0002196a0",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-006.png": "f75f309246251bc3a9057eb1bdff018c60043d79082de938a9012f9bd9d69c63",
+        "assets/sprites/UNI-009.png": "1ca48480d0f972672b0be38fd691e220aa20c844cee478b3994919cebd3cf6f3",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-019.png": "be64a525ddf19ab156b6d0a800a5b66858b05e7f56557c52ec3fc7887e129596",
+        "assets/sprites/UNI-020.png": "894cbfd4497d58f98f9c4e314f6476b9a9b64b6b46474bc55b4c30fe542a1e42",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-034.png": "bf404d701d3fd905f49270e3b7e461922443a1833bcbbb3a509de2302177c37e",
+        "assets/sprites/UNI-035.png": "cd02e78ee3a6a3bce811c12b15de41add6b030a9907a6a7ef09ecbb399c57d9f",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-070.png": "9e87c7e828ea3cbec44cac49ba2ff371ac8255e42049de1815d1477f88c53c8b",
+        "assets/sprites/UNI-073.png": "66531069f984e11585d59811840432e2f4db3fede2cc14fa3fa767f25e3834ba",
+        "assets/sprites/UNI-082.png": "0660c50465fa6d749ec3e3e9738e06aa958b2f7573d95621e34d31790ca8cf5a",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-095.png": "914e9be822d02ffc49125a2d444fd7c8552c3051d2f73d9744ac780790a8bc7c",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b"
+      },
+      "recorded_at": "2026-12-21T10:18:04.036444+00:00"
     }
   ]
 }

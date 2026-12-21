@@ -99,6 +99,17 @@
       "style": "editorial-kit",
       "publish_window": "15_utc",
       "short_url": "https://www.youtube.com/shorts/AYUoSIelt8c"
+    },
+    {
+      "youtube_video_id": "mDhYpWsogK0",
+      "published_at": "2026-12-21T10:18:05.881322+00:00",
+      "run_id": "slot2-20261221101137-3766",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "short_url": "https://www.youtube.com/shorts/mDhYpWsogK0"
     }
   ]
 }

@@ -914,6 +914,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-20T19:09:27.910633+00:00"
+    },
+    "slot2-20261221101137-3766": {
+      "run_id": "slot2-20261221101137-3766",
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "concept_key": "river_whirlpool_escape",
+      "core_phenomenon": "Water spinning in a vortex maintains high rotational velocity at the surface, but friction at the bottom slows the spin, creating a calmer outflow layer where buoyant pressure can safely carry a swimmer outward.",
+      "video_hash": "791a32e1bd6241807f814d3ad9375fa5c3c2fdff043997605f7af3e5fc1f9ab0",
+      "youtube_id": "mDhYpWsogK0",
+      "youtube_video_id": "mDhYpWsogK0",
+      "short_url": "https://www.youtube.com/shorts/mDhYpWsogK0",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-21T10:18:05.881322+00:00"
     }
   },
   "by_video_hash": {
@@ -1830,6 +1846,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-20T19:09:27.910633+00:00"
+    },
+    "791a32e1bd6241807f814d3ad9375fa5c3c2fdff043997605f7af3e5fc1f9ab0": {
+      "run_id": "slot2-20261221101137-3766",
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "concept_key": "river_whirlpool_escape",
+      "core_phenomenon": "Water spinning in a vortex maintains high rotational velocity at the surface, but friction at the bottom slows the spin, creating a calmer outflow layer where buoyant pressure can safely carry a swimmer outward.",
+      "video_hash": "791a32e1bd6241807f814d3ad9375fa5c3c2fdff043997605f7af3e5fc1f9ab0",
+      "youtube_id": "mDhYpWsogK0",
+      "youtube_video_id": "mDhYpWsogK0",
+      "short_url": "https://www.youtube.com/shorts/mDhYpWsogK0",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-21T10:18:05.881322+00:00"
     }
   }
 }
