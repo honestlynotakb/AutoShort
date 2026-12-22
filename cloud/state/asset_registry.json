@@ -4295,6 +4295,100 @@
         "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
       },
       "recorded_at": "2026-12-21T22:33:10.024030+00:00"
+    },
+    {
+      "run_id": "slot1-20261222095441-3801",
+      "asset_seed": "6506a80a06f4e09e",
+      "project_dir_name": "slot1-20261222095441-3801_why-helium-makes-your-voice-sound-l",
+      "title": "Why Helium Makes Your Voice Sound Like a Chipmunk",
+      "topic": "Why your voice drops an octave when you inhale helium gas, and how the density wave shifts formant frequencies.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_slate",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "MOLECULAR_SIM",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P1-003",
+        "P1-032",
+        "P2-033",
+        "P2-035",
+        "UNI-002",
+        "UNI-003",
+        "UNI-005",
+        "UNI-012",
+        "UNI-018",
+        "UNI-021",
+        "UNI-025",
+        "UNI-036",
+        "UNI-039",
+        "UNI-081",
+        "UNI-087",
+        "UNI-088",
+        "UNI-102",
+        "UNI-143"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-003_UNI-002",
+        "ED_P2-033_UNI-003",
+        "ED_ZOOM_UNI-021",
+        "ED_P1-032_UNI-005",
+        "ED_ZOOM_UNI-025",
+        "ED_P2-035_UNI-012"
+      ],
+      "background_sequence": [
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS"
+      ],
+      "card_texts": [
+        "HELIUM VOICE MYTH",
+        "WHY HELIUM MAKES YOUR VOICE SOUND LIKE A CHIPMUNK",
+        "FASTER SOUND WAVES",
+        "HELIUM LIGHTER NORMAL",
+        "7 TIMES",
+        "RESONANT FREQUENCIES",
+        "SPEED SHIFT JACKS",
+        "CARTOON SQUEAK",
+        "SOUND WAVES TRAVEL MUCH"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 246.9,
+        "bpm": 78,
+        "music_seed": 87359
+      },
+      "shots_sha256": "ac5919ce5ff84c7774840372799c9ea7373a41c8229b1718caf2342b5ef6cad2",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "a6d1e56e053192ec3b459ec5d0752df04d9e467cac435f1c12cdb1cd76c36529",
+        "src/core/anidoodle_fx.js": "edc8c12aca1d33602e3d83c0214de6cd0cc050d98d253c3a7b7a9eb050fd168c",
+        "src/shots.js": "ac5919ce5ff84c7774840372799c9ea7373a41c8229b1718caf2342b5ef6cad2",
+        "src/main.js": "4d3ce2bd13a3650542a05c7441afdf8acb67c2d1af826ead0547d056f78b182e",
+        "tools/mix.py": "fe807a9b81e763a21c19ff3f11f942c8fa795dfbb424c785a324750b68f15ec9",
+        "index.html": "1983e0a80ff6e22ef736b6ee4e1ed2a67e5acfa55d3105328a1c54f2cbdaacb7",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-003.png": "fb894240e6763b84cc9abefcb6c12c3dec2c542d551239d4efc24b1258e9e2d5",
+        "assets/sprites/P1-032.png": "5b32ca59269630312181db05ddfbbb719faad3ab501bed1f2994bdcf228efd0d",
+        "assets/sprites/P2-033.png": "2ed7ab44bb9424ef4d343d0f4cea27a82c4d2a62e940a6e7904aa27fb41c1744",
+        "assets/sprites/P2-035.png": "b2bf4c0e869e5db0c07e8ce3d4e849a97424358e709f6bb762b6a83ef6e62951",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-003.png": "95a32d75492a372dfe36c4a70cd25c81cb05ee32feea094ff52bf0dd07ed0a30",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-025.png": "fd6a3e700f14c6bd7bc44efd6e5152ca99e19effa2556330517b77a2a79fb27e",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-039.png": "a4e29a37ce63b7c08ef057a3f0112f8889d16c96b34ea0222751c70e4d81b546",
+        "assets/sprites/UNI-081.png": "f7eece40d66a045b799d29f5720d333b8325f2143bedd76d86b7f0999a542aba",
+        "assets/sprites/UNI-087.png": "710c121806e00dbb301b0d641d816c8cd9236b814c312217d0aaead721ab407d",
+        "assets/sprites/UNI-088.png": "c30010bc38e1577c20075813b634e426a3b4c56a6002869656ae89e24da52a4b",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b",
+        "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
+      },
+      "recorded_at": "2026-12-22T10:05:06.875380+00:00"
     }
   ]
 }

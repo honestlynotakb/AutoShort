@@ -1671,6 +1671,27 @@
       "status": "published",
       "published_at": "2026-12-21T22:33:13.082881+00:00",
       "youtube_url": "https://www.youtube.com/shorts/fB28_cf-EJM"
+    },
+    "why falling off a ledge makes you stop breathing": {
+      "topic": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-21",
+      "youtube_url": "https://www.youtube.com/shorts/fB28_cf-EJM",
+      "slot_id": "unknown",
+      "run_id": "legacy-why falling "
+    },
+    "why your voice drops an octave when you inhale helium gas and how the density wave shifts formant frequencies": {
+      "topic": "Why your voice drops an octave when you inhale helium gas, and how the density wave shifts formant frequencies.",
+      "title": "Why Helium Makes Your Voice Sound Like a Chipmunk",
+      "concept_key": "helium_voice_formant",
+      "core_phenomenon": "Sound waves travel much faster through lighter-than-air helium gas, raising the resonant frequencies of your vocal tract and shifting your pitch upward.",
+      "slot_id": "1",
+      "run_id": "slot1-20261222095441-3801",
+      "status": "published",
+      "published_at": "2026-12-22T10:05:08.745856+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/fqrHcBtu4cc"
     }
   }
 }

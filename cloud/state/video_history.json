@@ -2551,5 +2551,36 @@
       "27f6d88189c80907"
     ],
     "similarity_score": 0.825
+  },
+  {
+    "title": "Why Helium Makes Your Voice Sound Like a Chipmunk",
+    "topic": "Why your voice drops an octave when you inhale helium gas, and how the density wave shifts formant frequencies.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_slate",
+    "duration_sec": 28.83,
+    "lufs": -14.11,
+    "scene_sequence": [
+      "ED_P1-003_UNI-002",
+      "ED_P2-033_UNI-003",
+      "ED_ZOOM_UNI-021",
+      "ED_P1-032_UNI-005",
+      "ED_ZOOM_UNI-025",
+      "ED_P2-035_UNI-012"
+    ],
+    "file_hash": "f4574693fb66a32517277aed588338a33444270c73cc71e694421d6ed774b39e",
+    "frame_hashes": [
+      "1e094f4e270c0d13",
+      "5d094752270c0d13",
+      "3d0e2e731b9c0d03",
+      "3d3b3f2b5b0c2503",
+      "193d266d590e2503",
+      "1d0e666373260903",
+      "1f0f6e633b366609",
+      "2d19160939362609",
+      "1c0f06263b370103",
+      "1b0d06267b370103"
+    ],
+    "similarity_score": 0.781
   }
 ]
