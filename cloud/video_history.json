@@ -2582,5 +2582,36 @@
       "1b0d06267b370103"
     ],
     "similarity_score": 0.781
+  },
+  {
+    "title": "Why A Fetal Ball Crushes You In Collapse",
+    "topic": "Why curling into a tight fetal ball during a high-speed structural building collapse shatters your pelvis, and why lying flat on your stomach with arms shielding your neck utilizes load-bearing triangular voids for survival.",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 24.83,
+    "lufs": -14.05,
+    "scene_sequence": [
+      "ED_P1-007_UNI-005",
+      "ED_UNI-070_UNI-006",
+      "ED_ZOOM_UNI-019",
+      "ED_P3-014_UNI-009",
+      "ED_ZOOM_UNI-017",
+      "ED_P1-019_UNI-012"
+    ],
+    "file_hash": "c311f4c879648c15c9f3c5cff22c47e61e7c02b6c29a1367704b79138083d843",
+    "frame_hashes": [
+      "1e0b4f462f2e1702",
+      "0f094f467f264302",
+      "2f1c0e1b731f8c02",
+      "2d1b1e1b731f9d02",
+      "31191e1d191e3702",
+      "994f1f1f572c0102",
+      "984f575f1f9c0d02",
+      "0d4f5b5b1f1c0d02",
+      "1e0b0f2e33462502",
+      "1b094f6e73462502"
+    ],
+    "similarity_score": 0.767
   }
 ]

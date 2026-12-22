@@ -962,6 +962,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-22T10:05:08.742173+00:00"
+    },
+    "slot2-20261222204106-3640": {
+      "run_id": "slot2-20261222204106-3640",
+      "topic": "Why curling into a tight fetal ball during a high-speed structural building collapse shatters your pelvis, and why lying flat on your stomach with arms shielding your neck utilizes load-bearing triangular voids for survival.",
+      "title": "Why A Fetal Ball Crushes You In Collapse",
+      "concept_key": "collapse_fetal_ball",
+      "core_phenomenon": "Curling up concentrates falling masonry impact onto a narrow curved spine and pelvis, whereas a prone posture distributes compressive force across the ribcage and creates a life-saving triangular survival pocket.",
+      "video_hash": "c311f4c879648c15c9f3c5cff22c47e61e7c02b6c29a1367704b79138083d843",
+      "youtube_id": "hGYe6waaGz4",
+      "youtube_video_id": "hGYe6waaGz4",
+      "short_url": "https://www.youtube.com/shorts/hGYe6waaGz4",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-22T20:48:40.841971+00:00"
     }
   },
   "by_video_hash": {
@@ -1926,6 +1942,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-22T10:05:08.742173+00:00"
+    },
+    "c311f4c879648c15c9f3c5cff22c47e61e7c02b6c29a1367704b79138083d843": {
+      "run_id": "slot2-20261222204106-3640",
+      "topic": "Why curling into a tight fetal ball during a high-speed structural building collapse shatters your pelvis, and why lying flat on your stomach with arms shielding your neck utilizes load-bearing triangular voids for survival.",
+      "title": "Why A Fetal Ball Crushes You In Collapse",
+      "concept_key": "collapse_fetal_ball",
+      "core_phenomenon": "Curling up concentrates falling masonry impact onto a narrow curved spine and pelvis, whereas a prone posture distributes compressive force across the ribcage and creates a life-saving triangular survival pocket.",
+      "video_hash": "c311f4c879648c15c9f3c5cff22c47e61e7c02b6c29a1367704b79138083d843",
+      "youtube_id": "hGYe6waaGz4",
+      "youtube_video_id": "hGYe6waaGz4",
+      "short_url": "https://www.youtube.com/shorts/hGYe6waaGz4",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-22T20:48:40.841971+00:00"
     }
   }
 }
