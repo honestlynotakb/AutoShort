@@ -1713,6 +1713,27 @@
       "status": "published",
       "published_at": "2026-12-22T20:48:40.845491+00:00",
       "youtube_url": "https://www.youtube.com/shorts/hGYe6waaGz4"
+    },
+    "why a fetal ball crushes you in collapse": {
+      "topic": "Why A Fetal Ball Crushes You In Collapse",
+      "title": "Why A Fetal Ball Crushes You In Collapse",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-22",
+      "youtube_url": "https://www.youtube.com/shorts/hGYe6waaGz4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why a fetal "
+    },
+    "why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm": {
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "concept_key": "metal_wood_conductivity",
+      "core_phenomenon": "Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow.",
+      "slot_id": "3",
+      "run_id": "slot3-20261223094020-3429",
+      "status": "published",
+      "published_at": "2026-12-23T09:52:16.577313+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/CiMCTHoIS40"
     }
   }
 }

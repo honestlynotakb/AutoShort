@@ -2613,5 +2613,40 @@
       "1b094f6e73462502"
     ],
     "similarity_score": 0.767
+  },
+  {
+    "title": "Why Room-Temp Metal Feels Freezing",
+    "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 28.83,
+    "lufs": -14.14,
+    "scene_sequence": [
+      "ED_SB-METAL-01_UNI-011",
+      "ED_P2-021_UNI-005",
+      "ED_ZOOM_UNI-023",
+      "ED_SB-METAL-02_UNI-002",
+      "ED_ZOOM_UNI-029",
+      "ED_SB-METAL-03_UNI-008",
+      "ED_ZOOM_UNI-029",
+      "ED_SB-METAL-03_UNI-002",
+      "ED_ZOOM_UNI-020",
+      "ED_SB-METAL-04_UNI-012"
+    ],
+    "file_hash": "f28141505a7bb0298e102bd9cfa22ab8b0598cdb58c8b7497304f3aa65f37b1b",
+    "frame_hashes": [
+      "9c2f63337e270102",
+      "1b0e46496f362102",
+      "190b07396b360302",
+      "1c2f27237e660302",
+      "1c2b27637b660502",
+      "9c1f33277b3e0102",
+      "081b33237b3f0102",
+      "8c1f33675b770102",
+      "0d1133633b060702",
+      "8c4f4b43762e1102"
+    ],
+    "similarity_score": 0.703
   }
 ]

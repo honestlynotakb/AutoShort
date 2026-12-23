@@ -143,6 +143,17 @@
       "style": "editorial-kit",
       "publish_window": "15_utc",
       "short_url": "https://www.youtube.com/shorts/hGYe6waaGz4"
+    },
+    {
+      "youtube_video_id": "CiMCTHoIS40",
+      "published_at": "2026-12-23T09:52:16.573717+00:00",
+      "run_id": "slot3-20261223094020-3429",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "short_url": "https://www.youtube.com/shorts/CiMCTHoIS40"
     }
   ]
 }

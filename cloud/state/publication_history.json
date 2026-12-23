@@ -978,6 +978,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-22T20:48:40.841971+00:00"
+    },
+    "slot3-20261223094020-3429": {
+      "run_id": "slot3-20261223094020-3429",
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "concept_key": "metal_wood_conductivity",
+      "core_phenomenon": "Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow.",
+      "video_hash": "f28141505a7bb0298e102bd9cfa22ab8b0598cdb58c8b7497304f3aa65f37b1b",
+      "youtube_id": "CiMCTHoIS40",
+      "youtube_video_id": "CiMCTHoIS40",
+      "short_url": "https://www.youtube.com/shorts/CiMCTHoIS40",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-23T09:52:16.573717+00:00"
     }
   },
   "by_video_hash": {
@@ -1958,6 +1974,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-22T20:48:40.841971+00:00"
+    },
+    "f28141505a7bb0298e102bd9cfa22ab8b0598cdb58c8b7497304f3aa65f37b1b": {
+      "run_id": "slot3-20261223094020-3429",
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "concept_key": "metal_wood_conductivity",
+      "core_phenomenon": "Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow.",
+      "video_hash": "f28141505a7bb0298e102bd9cfa22ab8b0598cdb58c8b7497304f3aa65f37b1b",
+      "youtube_id": "CiMCTHoIS40",
+      "youtube_video_id": "CiMCTHoIS40",
+      "short_url": "https://www.youtube.com/shorts/CiMCTHoIS40",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-23T09:52:16.573717+00:00"
     }
   }
 }

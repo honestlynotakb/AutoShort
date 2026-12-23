@@ -664,6 +664,14 @@
       "line_count": 4,
       "created_at": "2026-12-22T20:48:37.544013+00:00",
       "sha256": "4bedbe6508f0c983fdb56ce3faa8c57fd83297988adfc89c5d22567e759e77f8"
+    },
+    "7b53132defbdbf6d62346c737715150a06da723f9fd2601a83c63c6e5ff61581": {
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "full_text": "Touch a metal spoon and a wooden spoon sitting together; why does metal feel icy? An infrared thermometer proves both spoons sit at the exact same room temperature. Your fingertips cannot measure object temperature; they only sense heat leaving your skin. Metal conducts heat away from your warm fingers hundreds of times faster than wood. Wood traps air pockets that insulate your skin, letting your fingertip stay cozy. Wait until you see an ice cube melt four times faster on cold metal.",
+      "line_count": 6,
+      "created_at": "2026-12-23T09:52:13.968300+00:00",
+      "sha256": "7b53132defbdbf6d62346c737715150a06da723f9fd2601a83c63c6e5ff61581"
     }
   }
 }
