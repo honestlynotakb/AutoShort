@@ -2417,81 +2417,81 @@
       ],
       "fallbacks": [
         {
-          "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
-          "concept_key": "metal_wood_conductivity",
-          "core_phenomenon": "Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow.",
+          "topic": "Why a tossed smartphone always twists upside down mid-air",
+          "concept_key": "intermediate_axis_flip",
+          "core_phenomenon": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
           "style": "2d-motion",
-          "title": "Why Room-Temp Metal Feels Freezing",
+          "title": "Why Tossed Phones Always Flip Mid-Air",
           "sources": [
-            "Veritasium & Exploratorium Thermal Misconception Study",
-            "American Journal of Physics Thermal Conduction"
+            "Classical Mechanics: The Tennis Racket Theorem (Dzhanibekov Effect)",
+            "American Journal of Physics, 'Intermediate Axis Instability Demonstration'"
           ],
           "lines": [
             {
-              "text": "Touch a metal spoon and a wooden spoon sitting together; why does metal feel icy?",
-              "caps": "Why *metal | feels *colder?",
+              "text": "Flip your phone end over end in the air; why does it twist sideways?",
+              "caps": "Why tossed *phones | twist *sideways?",
               "visual": {
-                "pill": "THERMAL TOUCH ILLUSION",
-                "focus_word": "colder"
+                "pill": "MID-AIR TWIST PARADOX",
+                "focus_word": "twist"
               }
             },
             {
-              "text": "An infrared thermometer proves both spoons sit at the exact same room temperature.",
-              "caps": "Exact *same | *temperature",
+              "text": "Even a careful straight toss refuses to land facing the same side upward.",
+              "caps": "Never lands | *same side *up",
               "visual": {
-                "pill": "SAME 22°C ROOM",
-                "focus_word": "temperature",
+                "pill": "UNEXPECTED HALF-FLIP",
+                "focus_word": "refuses"
+              }
+            },
+            {
+              "text": "Every rectangular object has three spin axes: longest, shortest, and one middle axis.",
+              "caps": "Three *spin axes | inside *every book",
+              "visual": {
+                "pill": "THREE INERTIA AXES",
+                "focus_word": "axes",
                 "card_data": {
-                  "value": "22°C",
-                  "label": "BOTH SPOONS EQUAL"
+                  "value": "3 AXES",
+                  "label": "LONG, SHORT & MIDDLE"
                 }
               }
             },
             {
-              "text": "Your fingertips cannot measure object temperature; they only sense heat leaving your skin.",
-              "caps": "Skin *senses | *heat loss",
+              "text": "Spinning along the longest or shortest axis stays rock steady through the air.",
+              "caps": "Long or *short | spins stay *steady",
               "visual": {
-                "pill": "HEAT FLOW SENSOR",
-                "focus_word": "loss"
+                "pill": "STABLE OUTER AXES",
+                "focus_word": "steady"
               }
             },
             {
-              "text": "Metal conducts heat away from your warm fingers hundreds of times faster than wood.",
-              "caps": "Metal *steals | heat *fast",
+              "text": "The middle axis is unstable, turning tiny wobbles into a sudden half twist.",
+              "caps": "Middle *axis | triggers *half twist",
               "visual": {
-                "pill": "RAPID CONDUCTION",
-                "focus_word": "steals"
-              }
-            },
-            {
-              "text": "Wood traps air pockets that insulate your skin, letting your fingertip stay cozy.",
-              "caps": "Wood *blocks | *heat escape",
-              "visual": {
-                "pill": "WOOD INSULATION",
-                "focus_word": "wood",
+                "pill": "UNSTABLE MIDDLE AXIS",
+                "focus_word": "unstable",
                 "card_data": {
-                  "value": "400X",
-                  "label": "STEEL VS WOOD TRANSFER"
+                  "value": "180°",
+                  "label": "FORCED MID-AIR TWIST"
                 }
               }
             },
             {
-              "text": "Wait until you see an ice cube melt four times faster on cold metal.",
-              "caps": "Ice *melts | *faster on metal",
+              "text": "Try tossing a hardcover book—physics forces it to flip before you catch it.",
+              "caps": "Physics *forces | a mid-air *flip",
               "gap": 0.06,
               "visual": {
-                "pill": "TEST WITH ICE CUBE",
-                "focus_word": "melts",
+                "pill": "TENNIS RACKET THEOREM",
+                "focus_word": "flip",
                 "card_data": {
-                  "takeaway": "SKIN FEELS HEAT FLOW"
+                  "takeaway": "MIDDLE AXIS ALWAYS FLIPS"
                 }
               }
             }
           ],
-          "core_claim": "Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow.",
+          "core_claim": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
           "ending_type": "payoff_punchline",
-          "description": "Touch a metal spoon and a wooden spoon sitting together; why does metal feel icy? Thermal conductivity lets metal steal fingertip heat rapidly while insulating wood slows heat flow. #physics #scienceexperiment #everydayscience #cold",
-          "pinned_comment": "Be honest—did you believe the old myth about why room-temp metal feels freezing?"
+          "description": "Flip your phone end over end in the air; why does it twist sideways? Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air. #physics #paradox #everydayscience #experiment",
+          "pinned_comment": "Try tossing a paperback or TV remote over your bed—did it flip on the first try?"
         },
         {
           "topic": "Why blowing with wide lips warms your hand while pursed lips blow icy cool",
