@@ -1,60 +1,67 @@
 {
   "version": 1,
-  "generated_at": "2026-12-20T18:42:10.268072+00:00",
-  "total_videos": 8,
+  "generated_at": "2026-12-27T19:00:29.864763+00:00",
+  "total_videos": 15,
   "by_slot": {
     "1": {
-      "count": 6,
-      "total_views": 2539,
-      "avg_views": 423.17,
-      "avg_like_rate": 0.005908,
-      "avg_comment_rate": 0.002363
+      "count": 9,
+      "total_views": 3545,
+      "avg_views": 393.89,
+      "avg_like_rate": 0.006488,
+      "avg_comment_rate": 0.002539
     },
     "2": {
+      "count": 4,
+      "total_views": 274,
+      "avg_views": 68.5,
+      "avg_like_rate": 0.007299,
+      "avg_comment_rate": 0.014599
+    },
+    "3": {
       "count": 2,
-      "total_views": 115,
-      "avg_views": 57.5,
-      "avg_like_rate": 0.0,
-      "avg_comment_rate": 0.017391
+      "total_views": 789,
+      "avg_views": 394.5,
+      "avg_like_rate": 0.020279,
+      "avg_comment_rate": 0.002535
     }
   },
   "by_style": {
     "editorial-kit": {
-      "count": 6,
-      "total_views": 2392,
-      "avg_views": 398.67,
-      "avg_like_rate": 0.005017,
-      "avg_comment_rate": 0.002508
+      "count": 13,
+      "total_views": 4343,
+      "avg_views": 334.08,
+      "avg_like_rate": 0.00875,
+      "avg_comment_rate": 0.002993
     },
     "literal-diagram": {
       "count": 1,
-      "total_views": 56,
-      "avg_views": 56.0,
-      "avg_like_rate": 0.035714,
-      "avg_comment_rate": 0.017857
+      "total_views": 58,
+      "avg_views": 58.0,
+      "avg_like_rate": 0.034483,
+      "avg_comment_rate": 0.017241
     },
     "stick-story": {
       "count": 1,
-      "total_views": 206,
-      "avg_views": 206.0,
-      "avg_like_rate": 0.004854,
-      "avg_comment_rate": 0.004854
+      "total_views": 207,
+      "avg_views": 207.0,
+      "avg_like_rate": 0.004831,
+      "avg_comment_rate": 0.004831
     }
   },
   "by_window": {
     "03_utc": {
-      "count": 3,
-      "total_views": 509,
-      "avg_views": 169.67,
-      "avg_like_rate": 0.001965,
-      "avg_comment_rate": 0.005894
+      "count": 7,
+      "total_views": 1462,
+      "avg_views": 208.86,
+      "avg_like_rate": 0.007524,
+      "avg_comment_rate": 0.004788
     },
     "15_utc": {
-      "count": 5,
-      "total_views": 2145,
-      "avg_views": 429.0,
-      "avg_like_rate": 0.006527,
-      "avg_comment_rate": 0.002331
+      "count": 8,
+      "total_views": 3146,
+      "avg_views": 393.25,
+      "avg_like_rate": 0.009536,
+      "avg_comment_rate": 0.002543
     }
   },
   "top_performers": [
@@ -67,11 +74,26 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-18T19:40:05.762970+00:00",
       "duration_iso": "PT24S",
-      "views": 916,
+      "views": 923,
       "likes": 2,
       "comments": 1,
-      "like_rate": 0.002183,
-      "comment_rate": 0.001092
+      "like_rate": 0.002167,
+      "comment_rate": 0.001083
+    },
+    {
+      "youtube_video_id": "AYUoSIelt8c",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "published_at": "2026-12-20T19:09:27.910633+00:00",
+      "duration_iso": "PT25S",
+      "views": 767,
+      "likes": 13,
+      "comments": 1,
+      "like_rate": 0.016949,
+      "comment_rate": 0.001304
     },
     {
       "youtube_video_id": "ed4T3D57Ht0",
@@ -82,26 +104,26 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-19T19:08:24.225875+00:00",
       "duration_iso": "PT24S",
-      "views": 728,
+      "views": 729,
       "likes": 4,
       "comments": 1,
-      "like_rate": 0.005495,
-      "comment_rate": 0.001374
+      "like_rate": 0.005487,
+      "comment_rate": 0.001372
     },
     {
-      "youtube_video_id": "yjUC-lnnXqI",
-      "title": "Why Your Knuckles Crack Loudly",
-      "topic": "Why your knuckles crack and the gas bubble cavitation myth",
+      "youtube_video_id": "fqrHcBtu4cc",
+      "title": "Why Helium Makes Your Voice Sound Like a Chipmunk",
+      "topic": "Why your voice drops an octave when you inhale helium gas, and how the density wave shifts formant frequencies.",
       "slot_id": "1",
       "style": "editorial-kit",
-      "publish_window": "15_utc",
-      "published_at": "2026-12-16T19:12:58.694687+00:00",
-      "duration_iso": "PT25S",
-      "views": 359,
-      "likes": 6,
+      "publish_window": "03_utc",
+      "published_at": "2026-12-22T10:05:08.742173+00:00",
+      "duration_iso": "PT29S",
+      "views": 689,
+      "likes": 4,
       "comments": 1,
-      "like_rate": 0.016713,
-      "comment_rate": 0.002786
+      "like_rate": 0.005806,
+      "comment_rate": 0.001451
     },
     {
       "youtube_video_id": "g_tDXfNKXQ8",
@@ -112,29 +134,29 @@
       "publish_window": "03_utc",
       "published_at": "2026-12-20T09:14:12.877148+00:00",
       "duration_iso": "PT24S",
-      "views": 274,
-      "likes": 0,
-      "comments": 1,
-      "like_rate": 0.0,
-      "comment_rate": 0.00365
-    },
-    {
-      "youtube_video_id": "LbvzYb5G5Ss",
-      "title": "Why Brain Freeze Is A Complete Illusion",
-      "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
-      "slot_id": "1",
-      "style": "stick-story",
-      "publish_window": "03_utc",
-      "published_at": "2026-12-15T22:58:37.801225+00:00",
-      "duration_iso": "PT29S",
-      "views": 206,
+      "views": 373,
       "likes": 1,
       "comments": 1,
-      "like_rate": 0.004854,
-      "comment_rate": 0.004854
+      "like_rate": 0.002681,
+      "comment_rate": 0.002681
     }
   ],
   "bottom_performers": [
+    {
+      "youtube_video_id": "CiMCTHoIS40",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-23T09:52:16.573717+00:00",
+      "duration_iso": "PT29S",
+      "views": 22,
+      "likes": 3,
+      "comments": 1,
+      "like_rate": 0.136364,
+      "comment_rate": 0.045455
+    },
     {
       "youtube_video_id": "-IbwAPeq6V8",
       "title": "Why Climbing Straight Up Snow Slopes Triggers Slides",
@@ -151,6 +173,21 @@
       "comment_rate": 0.034483
     },
     {
+      "youtube_video_id": "O5vun20RxQE",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-27T10:02:26.199302+00:00",
+      "duration_iso": "PT22S",
+      "views": 58,
+      "likes": 0,
+      "comments": 1,
+      "like_rate": 0.0,
+      "comment_rate": 0.017241
+    },
+    {
       "youtube_video_id": "O5mvwmsr5SQ",
       "title": "Stop Your Gag Reflex With One Fist",
       "topic": "Why clenching your fist stops a gag reflex instantly",
@@ -159,26 +196,26 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-14T20:58:04.317020+00:00",
       "duration_iso": "PT26S",
-      "views": 56,
+      "views": 58,
       "likes": 2,
       "comments": 1,
-      "like_rate": 0.035714,
-      "comment_rate": 0.017857
+      "like_rate": 0.034483,
+      "comment_rate": 0.017241
     },
     {
-      "youtube_video_id": "A7GQMYtp_kM",
-      "title": "Why Your Buttoned Shirt Accelerates Dehydration",
-      "topic": "Why sweating heavily while trapped in a desert actually accelerates dehydration if your shirt remains fully buttoned up and traps humid air.",
+      "youtube_video_id": "hGYe6waaGz4",
+      "title": "Why A Fetal Ball Crushes You In Collapse",
+      "topic": "Why curling into a tight fetal ball during a high-speed structural building collapse shatters your pelvis, and why lying flat on your stomach with arms shielding your neck utilizes load-bearing triangular voids for survival.",
       "slot_id": "2",
       "style": "editorial-kit",
       "publish_window": "15_utc",
-      "published_at": "2026-12-17T19:39:08.912572+00:00",
+      "published_at": "2026-12-22T20:48:40.841971+00:00",
       "duration_iso": "PT25S",
-      "views": 86,
+      "views": 70,
       "likes": 0,
       "comments": 1,
       "like_rate": 0.0,
-      "comment_rate": 0.011628
+      "comment_rate": 0.014286
     }
   ],
   "videos": [
@@ -191,11 +228,26 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-18T19:40:05.762970+00:00",
       "duration_iso": "PT24S",
-      "views": 916,
+      "views": 923,
       "likes": 2,
       "comments": 1,
-      "like_rate": 0.002183,
-      "comment_rate": 0.001092
+      "like_rate": 0.002167,
+      "comment_rate": 0.001083
+    },
+    {
+      "youtube_video_id": "AYUoSIelt8c",
+      "title": "Why Your Mirror Reflection Never Moves Its Eyes",
+      "topic": "Why holding a smartphone screen directly in front of a bathroom mirror makes your reflection's eyes appear completely stationary even when you rapidly shift your gaze back and forth.",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "published_at": "2026-12-20T19:09:27.910633+00:00",
+      "duration_iso": "PT25S",
+      "views": 767,
+      "likes": 13,
+      "comments": 1,
+      "like_rate": 0.016949,
+      "comment_rate": 0.001304
     },
     {
       "youtube_video_id": "ed4T3D57Ht0",
@@ -206,11 +258,41 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-19T19:08:24.225875+00:00",
       "duration_iso": "PT24S",
-      "views": 728,
+      "views": 729,
       "likes": 4,
       "comments": 1,
-      "like_rate": 0.005495,
-      "comment_rate": 0.001374
+      "like_rate": 0.005487,
+      "comment_rate": 0.001372
+    },
+    {
+      "youtube_video_id": "fqrHcBtu4cc",
+      "title": "Why Helium Makes Your Voice Sound Like a Chipmunk",
+      "topic": "Why your voice drops an octave when you inhale helium gas, and how the density wave shifts formant frequencies.",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-22T10:05:08.742173+00:00",
+      "duration_iso": "PT29S",
+      "views": 689,
+      "likes": 4,
+      "comments": 1,
+      "like_rate": 0.005806,
+      "comment_rate": 0.001451
+    },
+    {
+      "youtube_video_id": "g_tDXfNKXQ8",
+      "title": "Why Your Face Flushes Red in Freezing Cold",
+      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-20T09:14:12.877148+00:00",
+      "duration_iso": "PT24S",
+      "views": 373,
+      "likes": 1,
+      "comments": 1,
+      "like_rate": 0.002681,
+      "comment_rate": 0.002681
     },
     {
       "youtube_video_id": "yjUC-lnnXqI",
@@ -228,21 +310,6 @@
       "comment_rate": 0.002786
     },
     {
-      "youtube_video_id": "g_tDXfNKXQ8",
-      "title": "Why Your Face Flushes Red in Freezing Cold",
-      "topic": "Why your face flushes bright red during a brisk winter walk, caused by an emergency microvascular dilation override to prevent facial tissue freezing.",
-      "slot_id": "1",
-      "style": "editorial-kit",
-      "publish_window": "03_utc",
-      "published_at": "2026-12-20T09:14:12.877148+00:00",
-      "duration_iso": "PT24S",
-      "views": 274,
-      "likes": 0,
-      "comments": 1,
-      "like_rate": 0.0,
-      "comment_rate": 0.00365
-    },
-    {
       "youtube_video_id": "LbvzYb5G5Ss",
       "title": "Why Brain Freeze Is A Complete Illusion",
       "topic": "The physiological mechanism of sphenopalatine ganglioneuralgia (brain freeze) and how pressing the tongue to the roof of the mouth halts it",
@@ -251,11 +318,26 @@
       "publish_window": "03_utc",
       "published_at": "2026-12-15T22:58:37.801225+00:00",
       "duration_iso": "PT29S",
-      "views": 206,
+      "views": 207,
       "likes": 1,
       "comments": 1,
-      "like_rate": 0.004854,
-      "comment_rate": 0.004854
+      "like_rate": 0.004831,
+      "comment_rate": 0.004831
+    },
+    {
+      "youtube_video_id": "fB28_cf-EJM",
+      "title": "Why Falling Off A Ledge Makes You Stop Breathing",
+      "topic": "Why you automatically stop breathing for a split second the exact moment you step off a ledge or lose your footing",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "published_at": "2026-12-21T22:33:13.079998+00:00",
+      "duration_iso": "PT24S",
+      "views": 149,
+      "likes": 3,
+      "comments": 1,
+      "like_rate": 0.020134,
+      "comment_rate": 0.006711
     },
     {
       "youtube_video_id": "A7GQMYtp_kM",
@@ -266,11 +348,41 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-17T19:39:08.912572+00:00",
       "duration_iso": "PT25S",
-      "views": 86,
+      "views": 91,
       "likes": 0,
       "comments": 1,
       "like_rate": 0.0,
-      "comment_rate": 0.011628
+      "comment_rate": 0.010989
+    },
+    {
+      "youtube_video_id": "mDhYpWsogK0",
+      "title": "Why Swimming Across A Whirlpool Is A Trap",
+      "topic": "Why fighting a river whirlpool by swimming straight across fails because of angular momentum traps, and why diving to the bottom and escaping outward along the riverbed bed actually saves you.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-21T10:18:05.881322+00:00",
+      "duration_iso": "PT25S",
+      "views": 84,
+      "likes": 2,
+      "comments": 1,
+      "like_rate": 0.02381,
+      "comment_rate": 0.011905
+    },
+    {
+      "youtube_video_id": "hGYe6waaGz4",
+      "title": "Why A Fetal Ball Crushes You In Collapse",
+      "topic": "Why curling into a tight fetal ball during a high-speed structural building collapse shatters your pelvis, and why lying flat on your stomach with arms shielding your neck utilizes load-bearing triangular voids for survival.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "published_at": "2026-12-22T20:48:40.841971+00:00",
+      "duration_iso": "PT25S",
+      "views": 70,
+      "likes": 0,
+      "comments": 1,
+      "like_rate": 0.0,
+      "comment_rate": 0.014286
     },
     {
       "youtube_video_id": "O5mvwmsr5SQ",
@@ -281,11 +393,26 @@
       "publish_window": "15_utc",
       "published_at": "2026-12-14T20:58:04.317020+00:00",
       "duration_iso": "PT26S",
-      "views": 56,
+      "views": 58,
       "likes": 2,
       "comments": 1,
-      "like_rate": 0.035714,
-      "comment_rate": 0.017857
+      "like_rate": 0.034483,
+      "comment_rate": 0.017241
+    },
+    {
+      "youtube_video_id": "O5vun20RxQE",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-27T10:02:26.199302+00:00",
+      "duration_iso": "PT22S",
+      "views": 58,
+      "likes": 0,
+      "comments": 1,
+      "like_rate": 0.0,
+      "comment_rate": 0.017241
     },
     {
       "youtube_video_id": "-IbwAPeq6V8",
@@ -301,6 +428,21 @@
       "comments": 1,
       "like_rate": 0.0,
       "comment_rate": 0.034483
+    },
+    {
+      "youtube_video_id": "CiMCTHoIS40",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "topic": "Why a metal spoon feels icy cold while a wooden spoon at room temperature feels warm",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "published_at": "2026-12-23T09:52:16.573717+00:00",
+      "duration_iso": "PT29S",
+      "views": 22,
+      "likes": 3,
+      "comments": 1,
+      "like_rate": 0.136364,
+      "comment_rate": 0.045455
     }
   ]
 }
