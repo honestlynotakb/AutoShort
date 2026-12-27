@@ -994,6 +994,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-23T09:52:16.573717+00:00"
+    },
+    "slot1-20261227095337-3548": {
+      "run_id": "slot1-20261227095337-3548",
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "concept_key": "palate_cooling_spasm",
+      "core_phenomenon": "Rapid cooling of the mouth's roof forces localized blood vessels to constrict and dilate violently, misfiring trigeminal nerve signals.",
+      "video_hash": "51c80f7b458f83338797b14860d0d2ae53929be05f95d00a83a089723b09e919",
+      "youtube_id": "O5vun20RxQE",
+      "youtube_video_id": "O5vun20RxQE",
+      "short_url": "https://www.youtube.com/shorts/O5vun20RxQE",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-27T10:02:26.199302+00:00"
     }
   },
   "by_video_hash": {
@@ -1990,6 +2006,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-23T09:52:16.573717+00:00"
+    },
+    "51c80f7b458f83338797b14860d0d2ae53929be05f95d00a83a089723b09e919": {
+      "run_id": "slot1-20261227095337-3548",
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "concept_key": "palate_cooling_spasm",
+      "core_phenomenon": "Rapid cooling of the mouth's roof forces localized blood vessels to constrict and dilate violently, misfiring trigeminal nerve signals.",
+      "video_hash": "51c80f7b458f83338797b14860d0d2ae53929be05f95d00a83a089723b09e919",
+      "youtube_id": "O5vun20RxQE",
+      "youtube_video_id": "O5vun20RxQE",
+      "short_url": "https://www.youtube.com/shorts/O5vun20RxQE",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-27T10:02:26.199302+00:00"
     }
   }
 }

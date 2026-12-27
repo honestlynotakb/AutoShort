@@ -672,6 +672,14 @@
       "line_count": 6,
       "created_at": "2026-12-23T09:52:13.968300+00:00",
       "sha256": "7b53132defbdbf6d62346c737715150a06da723f9fd2601a83c63c6e5ff61581"
+    },
+    "59330047b9e204ad5534cf621f29157f3664edb895f01b9695a3c997c609e42d": {
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "full_text": "That blinding stab behind your eyes from cold treats isn't actually your brain freezing! When freezing bites slam your palate, blood vessels instantly squeeze shut to protect your core. Then they panic-dilate to flood warmth back, sending a false pain alarm straight down the trigeminal nerve. Your head thinks you are freezing, so it creates fake agony to force you to stop eating.",
+      "line_count": 4,
+      "created_at": "2026-12-27T10:02:23.812637+00:00",
+      "sha256": "59330047b9e204ad5534cf621f29157f3664edb895f01b9695a3c997c609e42d"
     }
   }
 }

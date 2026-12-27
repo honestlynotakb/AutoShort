@@ -1734,6 +1734,27 @@
       "status": "published",
       "published_at": "2026-12-23T09:52:16.577313+00:00",
       "youtube_url": "https://www.youtube.com/shorts/CiMCTHoIS40"
+    },
+    "why roomtemp metal feels freezing": {
+      "topic": "Why Room-Temp Metal Feels Freezing",
+      "title": "Why Room-Temp Metal Feels Freezing",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-23",
+      "youtube_url": "https://www.youtube.com/shorts/CiMCTHoIS40",
+      "slot_id": "unknown",
+      "run_id": "legacy-why roomtemp"
+    },
+    "why eating very cold ice cream triggers a sudden severe spasm in the roof of your mouth and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow": {
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "concept_key": "palate_cooling_spasm",
+      "core_phenomenon": "Rapid cooling of the mouth's roof forces localized blood vessels to constrict and dilate violently, misfiring trigeminal nerve signals.",
+      "slot_id": "1",
+      "run_id": "slot1-20261227095337-3548",
+      "status": "published",
+      "published_at": "2026-12-27T10:02:26.202933+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/O5vun20RxQE"
     }
   }
 }

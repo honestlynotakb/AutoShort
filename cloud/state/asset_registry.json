@@ -4605,6 +4605,103 @@
         "assets/sprites/UNI-126.png": "f54140af983e712787fd9bef88cd547881d22f2dd1b211ef09d95e24f6690cb1"
       },
       "recorded_at": "2026-12-23T09:52:13.964783+00:00"
+    },
+    {
+      "run_id": "slot1-20261227095337-3548",
+      "asset_seed": "b7c7ffa6ef85900a",
+      "project_dir_name": "slot1-20261227095337-3548_why-ice-cream-triggers-sudden-palat",
+      "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+      "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_ivory",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "CIRCULATORY_BLOOD",
+      "backdrop_id": "UNI-109",
+      "sprite_ids": [
+        "P1-009",
+        "P1-033",
+        "P1-037",
+        "P3-069",
+        "UNI-002",
+        "UNI-006",
+        "UNI-007",
+        "UNI-012",
+        "UNI-018",
+        "UNI-019",
+        "UNI-020",
+        "UNI-021",
+        "UNI-035",
+        "UNI-036",
+        "UNI-039",
+        "UNI-046",
+        "UNI-082",
+        "UNI-084",
+        "UNI-087",
+        "UNI-109"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-037_UNI-007",
+        "ED_P1-009_UNI-002",
+        "ED_ZOOM_UNI-019",
+        "ED_P1-033_UNI-006",
+        "ED_ZOOM_UNI-018",
+        "ED_P3-069_UNI-012"
+      ],
+      "background_sequence": [
+        "CLEAN_GRID",
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID"
+      ],
+      "card_texts": [
+        "ICE CREAM SHOCK",
+        "WHY ICE CREAM TRIGGERS SUDDEN PALATAL PAIN",
+        "VESSELS PINCH",
+        "BITES SLAM PALATE",
+        "FALSE NERVE ALARM",
+        "FLOOD WARMTH BACK",
+        "FAKE AGONY REFLEX",
+        "RAPID COOLING"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 196.0,
+        "bpm": 78,
+        "music_seed": 91308
+      },
+      "shots_sha256": "5478f3acef60d70ec9090f13b27725b0026af37ee02fab09665d0c2da94395cf",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "99e707e00d9b5224aca409273c5719c38d718b777664d7add70e953a6fbe7fa6",
+        "src/core/anidoodle_fx.js": "8a0e300732b70197b3e44237027283ce894e4d36fba111366c3eb90b1ad92cff",
+        "src/shots.js": "5478f3acef60d70ec9090f13b27725b0026af37ee02fab09665d0c2da94395cf",
+        "src/main.js": "6bb6244ed81496ccbc3dedcd3ac78d0b59d7c135c7067e31a188391ea266a23f",
+        "tools/mix.py": "cbc205029f22b519ded15b5e2cf0a8fe49f76d1448c52c1fded0a6a4a63df087",
+        "index.html": "4c98161ec7025356e7948507df1f5deb077c7cdf68f9741a9de7070c714801a4",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-009.png": "85fc76aaddad5694b27f9a8bf45f6cb45284128f0685336455bff33dd40e5ea3",
+        "assets/sprites/P1-033.png": "65bd75b8ed71bf63a2a82ca883e6e15913982b70dacd7c062191cf3e68a25c0b",
+        "assets/sprites/P1-037.png": "c0a3dc471c4932d87b0f7de3b72eb9daa6f3ff689c06b7b02f082d75a273c63e",
+        "assets/sprites/P3-069.png": "2544539cb975ea1c662145a3315f8cbb8d106beabd7cb3624fa5530e2a54850e",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-006.png": "f75f309246251bc3a9057eb1bdff018c60043d79082de938a9012f9bd9d69c63",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-019.png": "be64a525ddf19ab156b6d0a800a5b66858b05e7f56557c52ec3fc7887e129596",
+        "assets/sprites/UNI-020.png": "894cbfd4497d58f98f9c4e314f6476b9a9b64b6b46474bc55b4c30fe542a1e42",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-035.png": "cd02e78ee3a6a3bce811c12b15de41add6b030a9907a6a7ef09ecbb399c57d9f",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-039.png": "a4e29a37ce63b7c08ef057a3f0112f8889d16c96b34ea0222751c70e4d81b546",
+        "assets/sprites/UNI-046.png": "f73be9de1954f6c00a93b82cfbcad96d95bcea08b67b5cd808141cc3f708e929",
+        "assets/sprites/UNI-082.png": "0660c50465fa6d749ec3e3e9738e06aa958b2f7573d95621e34d31790ca8cf5a",
+        "assets/sprites/UNI-084.png": "21aac0a26e3e2e1a0e1af7868d75f947ed9beda35e0800f28314914650c61e17",
+        "assets/sprites/UNI-087.png": "710c121806e00dbb301b0d641d816c8cd9236b814c312217d0aaead721ab407d",
+        "assets/sprites/UNI-109.png": "2937eb828c53833b96a9e604331dab00a7fa3c052ed805c7f8d11b0dc5299525"
+      },
+      "recorded_at": "2026-12-27T10:02:23.808562+00:00"
     }
   ]
 }

@@ -2648,5 +2648,36 @@
       "8c4f4b43762e1102"
     ],
     "similarity_score": 0.703
+  },
+  {
+    "title": "Why Ice Cream Triggers Sudden Palatal Pain",
+    "topic": "Why eating very cold ice cream triggers a sudden, severe spasm in the roof of your mouth, and how the sphenopalatine ganglion misinterprets palatal cooling as a massive threat to cerebral blood flow.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_ivory",
+    "duration_sec": 21.97,
+    "lufs": -14.07,
+    "scene_sequence": [
+      "ED_P1-037_UNI-007",
+      "ED_P1-009_UNI-002",
+      "ED_ZOOM_UNI-019",
+      "ED_P1-033_UNI-006",
+      "ED_ZOOM_UNI-018",
+      "ED_P3-069_UNI-012"
+    ],
+    "file_hash": "51c80f7b458f83338797b14860d0d2ae53929be05f95d00a83a089723b09e919",
+    "frame_hashes": [
+      "2374b0b0c8d07103",
+      "2676b0b4c8d07103",
+      "23719890c4e04903",
+      "03e4f0c484e04903",
+      "06e6f0e2cef06103",
+      "2371908cc4606103",
+      "03e4e0d4c4606103",
+      "16e2e0d28ef07103",
+      "2374d8d0c0e0d103",
+      "0776d890c0e0d103"
+    ],
+    "similarity_score": 0.808
   }
 ]
