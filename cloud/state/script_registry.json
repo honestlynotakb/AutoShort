@@ -680,6 +680,14 @@
       "line_count": 4,
       "created_at": "2026-12-27T10:02:23.812637+00:00",
       "sha256": "59330047b9e204ad5534cf621f29157f3664edb895f01b9695a3c997c609e42d"
+    },
+    "05644e3c2511e936d7372f5a915db751c75e03a9bbfcb71536b9459f3b6b48c6": {
+      "topic": "Why jumping out of a falling elevator cage just before impact destroys ankles instead of sparing you, and how crouching distributes deceleration.",
+      "title": "Why Jumping Before Impact Destroys Your Legs",
+      "full_text": "Jumping right before a falling elevator hits the bottom sounds smart, but it completely shatters your legs. You fall at forty miles per hour. Your jump only subtracts two miles per hour of speed. Landing stiff-legged forces thirty Gs of impact straight into your vulnerable ankle bones. Instead, crouch flat on the floor to distribute deceleration safely across your entire skeleton.",
+      "line_count": 4,
+      "created_at": "2026-12-28T11:07:31.366274+00:00",
+      "sha256": "05644e3c2511e936d7372f5a915db751c75e03a9bbfcb71536b9459f3b6b48c6"
     }
   }
 }

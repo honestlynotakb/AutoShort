@@ -1010,6 +1010,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-27T10:02:26.199302+00:00"
+    },
+    "slot2-20261228105706-3778": {
+      "run_id": "slot2-20261228105706-3778",
+      "topic": "Why jumping out of a falling elevator cage just before impact destroys ankles instead of sparing you, and how crouching distributes deceleration.",
+      "title": "Why Jumping Before Impact Destroys Your Legs",
+      "concept_key": "elevator_jump_deceleration",
+      "core_phenomenon": "Timing a jump reduces your downward velocity by a negligible fraction, leaving your body to absorb the full differential shock stiff-legged.",
+      "video_hash": "85778272c583dcb4b9f03c4f3532b04cea0f6bbfa0dd4051f95c829a33bcf017",
+      "youtube_id": "9Yt-YNXs55I",
+      "youtube_video_id": "9Yt-YNXs55I",
+      "short_url": "https://www.youtube.com/shorts/9Yt-YNXs55I",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-28T11:07:33.353402+00:00"
     }
   },
   "by_video_hash": {
@@ -2022,6 +2038,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-27T10:02:26.199302+00:00"
+    },
+    "85778272c583dcb4b9f03c4f3532b04cea0f6bbfa0dd4051f95c829a33bcf017": {
+      "run_id": "slot2-20261228105706-3778",
+      "topic": "Why jumping out of a falling elevator cage just before impact destroys ankles instead of sparing you, and how crouching distributes deceleration.",
+      "title": "Why Jumping Before Impact Destroys Your Legs",
+      "concept_key": "elevator_jump_deceleration",
+      "core_phenomenon": "Timing a jump reduces your downward velocity by a negligible fraction, leaving your body to absorb the full differential shock stiff-legged.",
+      "video_hash": "85778272c583dcb4b9f03c4f3532b04cea0f6bbfa0dd4051f95c829a33bcf017",
+      "youtube_id": "9Yt-YNXs55I",
+      "youtube_video_id": "9Yt-YNXs55I",
+      "short_url": "https://www.youtube.com/shorts/9Yt-YNXs55I",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-28T11:07:33.353402+00:00"
     }
   }
 }

@@ -2679,5 +2679,36 @@
       "0776d890c0e0d103"
     ],
     "similarity_score": 0.808
+  },
+  {
+    "title": "Why Jumping Before Impact Destroys Your Legs",
+    "topic": "Why jumping out of a falling elevator cage just before impact destroys ankles instead of sparing you, and how crouching distributes deceleration.",
+    "theme": "SURVIVAL_TACTICAL",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 24.0,
+    "lufs": -14.18,
+    "scene_sequence": [
+      "ED_P3-004_UNI-007",
+      "ED_UNI-076_UNI-006",
+      "ED_ZOOM_UNI-019",
+      "ED_UNI-070_UNI-009",
+      "ED_ZOOM_UNI-028",
+      "ED_P3-014_UNI-012"
+    ],
+    "file_hash": "85778272c583dcb4b9f03c4f3532b04cea0f6bbfa0dd4051f95c829a33bcf017",
+    "frame_hashes": [
+      "1c0b27661f0c2d02",
+      "190b26661f3e2700",
+      "1b0e4e6b1b0e6680",
+      "3b0c4e4b1b0e6680",
+      "19092661392e0302",
+      "1f0e066b3b362102",
+      "1e0b070b3b362102",
+      "19052629794b0502",
+      "9d0f1f1f77160102",
+      "8d4f1f1f571e1102"
+    ],
+    "similarity_score": 0.736
   }
 ]
