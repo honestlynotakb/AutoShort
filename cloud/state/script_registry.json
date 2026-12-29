@@ -688,6 +688,14 @@
       "line_count": 4,
       "created_at": "2026-12-28T11:07:31.366274+00:00",
       "sha256": "05644e3c2511e936d7372f5a915db751c75e03a9bbfcb71536b9459f3b6b48c6"
+    },
+    "199efda51b16024d8b02dee4fb3668dd0f81eecaa83f7f7236ff9ec977555d60": {
+      "topic": "Why fighting a river's downstream hydraulic roller or low-head dam keeper current by swimming straight forward makes you stay trapped underwater, and why diving deep down to the riverbed allows the upstream current vector to push you out safely.",
+      "title": "Why Swimming Out of a River Dam Trap Fails",
+      "full_text": "If you ever get trapped beneath a roaring river dam, swimming forward straight to the surface is a fatal trap. The crashing water creates an invisible circular roller. It continuously pushes floating objects right back into the wall. Your instinct screams to fight upward. But that surface vortex just sucks your energy away until you drown. To escape, you must dive straight down to the rocky riverbed where underwater currents reverse outward.",
+      "line_count": 4,
+      "created_at": "2026-12-29T00:13:16.197745+00:00",
+      "sha256": "199efda51b16024d8b02dee4fb3668dd0f81eecaa83f7f7236ff9ec977555d60"
     }
   }
 }

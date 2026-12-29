@@ -4798,6 +4798,101 @@
         "assets/sprites/UNI-139.png": "08945fff0d4f1b1accefa60ec594f13414bfd63659c01543b6c1ad133e4b8c71"
       },
       "recorded_at": "2026-12-28T11:07:31.363320+00:00"
+    },
+    {
+      "run_id": "slot2-20261229000339-3561",
+      "asset_seed": "5b71ac4bd0a191eb",
+      "project_dir_name": "slot2-20261229000339-3561_why-swimming-out-of-a-river-dam-tra",
+      "title": "Why Swimming Out of a River Dam Trap Fails",
+      "topic": "Why fighting a river's downstream hydraulic roller or low-head dam keeper current by swimming straight forward makes you stay trapped underwater, and why diving deep down to the riverbed allows the upstream current vector to push you out safely.",
+      "theme": "SURVIVAL_TACTICAL",
+      "style": "editorial-kit",
+      "palette_id": "editorial_parchment",
+      "anidoodle_texture": "flatVector",
+      "focal_vector": "HYDRO_FLOW",
+      "backdrop_id": "UNI-102",
+      "sprite_ids": [
+        "P3-025",
+        "P3-030",
+        "P3-031",
+        "UNI-002",
+        "UNI-005",
+        "UNI-007",
+        "UNI-012",
+        "UNI-019",
+        "UNI-020",
+        "UNI-021",
+        "UNI-025",
+        "UNI-034",
+        "UNI-035",
+        "UNI-036",
+        "UNI-076",
+        "UNI-085",
+        "UNI-088",
+        "UNI-091",
+        "UNI-102"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P3-030_UNI-007",
+        "ED_P3-025_UNI-002",
+        "ED_ZOOM_UNI-019",
+        "ED_UNI-076_UNI-005",
+        "ED_ZOOM_UNI-025",
+        "ED_P3-031_UNI-012"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "FATAL RIVER TRAP",
+        "WHY SWIMMING OUT OF A RIVER DAM TRAP FAILS",
+        "INVISIBLE ROLLER",
+        "WATER CREATES INVISIBLE",
+        "SURFACE VORTEX",
+        "SCREAMS FIGHT UPWARD",
+        "DIVE TO ESCAPE",
+        "LOW-HEAD DAMS CREATE"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 220.0,
+        "bpm": 78,
+        "music_seed": 46036
+      },
+      "shots_sha256": "674bc08aba85a772a8d61e534b3fedcf166399424bbde84f3e2e95f721a471ce",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "866c4c6ec0a8b0e10492c58e5cf79a5f71e99b30ec1913c9bb434a0ce69f403e",
+        "src/core/anidoodle_fx.js": "35b93c046adca7d72494ebf831dfe5050f80077fef9441c32770ea6103ff761c",
+        "src/shots.js": "674bc08aba85a772a8d61e534b3fedcf166399424bbde84f3e2e95f721a471ce",
+        "src/main.js": "6ec97328df09a2594d9e8d6040d38ffa99a811c134b87098ae40e9226a5499d9",
+        "tools/mix.py": "c681e60493da264331282a5b3b6606ec52fe9b8d043fef3b93e59547ff655f10",
+        "index.html": "8043e9742e2f55e29c41bac821356e7d4921d08025ec5ffe2eb781f665a03ef9",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P3-025.png": "181734313bf81d4f2cd9eedb67d89a236d34c2a42364986e81a39472f511a2f8",
+        "assets/sprites/P3-030.png": "4be55f4a89c530096cdd31f14e2d4d674cf3fb89a2a41cb59002b97aa2c5375d",
+        "assets/sprites/P3-031.png": "1a1863fc7dd261fe09801dac3b9c3e30f58b4f1acd7f229c74eb1ae0002196a0",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-019.png": "be64a525ddf19ab156b6d0a800a5b66858b05e7f56557c52ec3fc7887e129596",
+        "assets/sprites/UNI-020.png": "894cbfd4497d58f98f9c4e314f6476b9a9b64b6b46474bc55b4c30fe542a1e42",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-025.png": "fd6a3e700f14c6bd7bc44efd6e5152ca99e19effa2556330517b77a2a79fb27e",
+        "assets/sprites/UNI-034.png": "bf404d701d3fd905f49270e3b7e461922443a1833bcbbb3a509de2302177c37e",
+        "assets/sprites/UNI-035.png": "cd02e78ee3a6a3bce811c12b15de41add6b030a9907a6a7ef09ecbb399c57d9f",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-076.png": "f9e30976e2c2b12545ba951007edda5b877c8d54ecf903614476a21c08109c15",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-088.png": "c30010bc38e1577c20075813b634e426a3b4c56a6002869656ae89e24da52a4b",
+        "assets/sprites/UNI-091.png": "19c48228af0d92cda1b769b1fac613be2eca34c204a65a79b9909263b7712b6e",
+        "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b"
+      },
+      "recorded_at": "2026-12-29T00:13:16.193347+00:00"
     }
   ]
 }

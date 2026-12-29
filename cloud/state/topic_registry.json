@@ -1776,6 +1776,27 @@
       "status": "published",
       "published_at": "2026-12-28T11:07:33.355670+00:00",
       "youtube_url": "https://www.youtube.com/shorts/9Yt-YNXs55I"
+    },
+    "why jumping before impact destroys your legs": {
+      "topic": "Why Jumping Before Impact Destroys Your Legs",
+      "title": "Why Jumping Before Impact Destroys Your Legs",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-28",
+      "youtube_url": "https://www.youtube.com/shorts/9Yt-YNXs55I",
+      "slot_id": "unknown",
+      "run_id": "legacy-why jumping "
+    },
+    "why fighting a rivers downstream hydraulic roller or lowhead dam keeper current by swimming straight forward makes you stay trapped underwater and why diving deep down to the riverbed allows the upstream current vector to push you out safely": {
+      "topic": "Why fighting a river's downstream hydraulic roller or low-head dam keeper current by swimming straight forward makes you stay trapped underwater, and why diving deep down to the riverbed allows the upstream current vector to push you out safely.",
+      "title": "Why Swimming Out of a River Dam Trap Fails",
+      "concept_key": "dam_hydraulic_roller",
+      "core_phenomenon": "Low-head dams create a permanent recirculating surface current that traps floating objects, requiring victims to dive along the bottom bed where flow vectors reverse outward.",
+      "slot_id": "2",
+      "run_id": "slot2-20261229000339-3561",
+      "status": "published",
+      "published_at": "2026-12-29T00:13:18.843703+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/IGwbFpOmIwM"
     }
   }
 }

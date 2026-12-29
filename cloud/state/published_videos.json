@@ -176,6 +176,17 @@
       "style": "editorial-kit",
       "publish_window": "03_utc",
       "short_url": "https://www.youtube.com/shorts/9Yt-YNXs55I"
+    },
+    {
+      "youtube_video_id": "IGwbFpOmIwM",
+      "published_at": "2026-12-29T00:13:18.837812+00:00",
+      "run_id": "slot2-20261229000339-3561",
+      "title": "Why Swimming Out of a River Dam Trap Fails",
+      "topic": "Why fighting a river's downstream hydraulic roller or low-head dam keeper current by swimming straight forward makes you stay trapped underwater, and why diving deep down to the riverbed allows the upstream current vector to push you out safely.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/IGwbFpOmIwM"
     }
   ]
 }
