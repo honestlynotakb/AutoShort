@@ -2741,5 +2741,36 @@
       "2766d091c9d1c107"
     ],
     "similarity_score": 0.773
+  },
+  {
+    "title": "Why Freezing Air Makes Your Nose Run Instantly",
+    "topic": "Why your nose starts running uncontrollably the exact second you step out into freezing winter air, and how nasal vascular engorgement triggers an immediate fluid flush.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_slate",
+    "duration_sec": 22.6,
+    "lufs": -14.33,
+    "scene_sequence": [
+      "ED_P1-010_UNI-002",
+      "ED_P1-001_UNI-005",
+      "ED_ZOOM_UNI-018",
+      "ED_P3-069_UNI-007",
+      "ED_ZOOM_UNI-025",
+      "ED_P1-009_UNI-012"
+    ],
+    "file_hash": "6caf0d28c6717045592bfb6436073495d72afc79d9cc4ddd1745002ccd670e2c",
+    "frame_hashes": [
+      "1d29072676774301",
+      "5b09466373774301",
+      "5f0d466373275301",
+      "2d192f2973277301",
+      "1b0e06677b2f0601",
+      "1b0e4e4f7b2f0601",
+      "59191d1d732f0601",
+      "0c2b070e67471709",
+      "0d2b070e63471709",
+      "0f29060e63471709"
+    ],
+    "similarity_score": 0.738
   }
 ]

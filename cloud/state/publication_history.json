@@ -1042,6 +1042,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-29T00:13:18.837812+00:00"
+    },
+    "slot1-20261229103132-3787": {
+      "run_id": "slot1-20261229103132-3787",
+      "topic": "Why your nose starts running uncontrollably the exact second you step out into freezing winter air, and how nasal vascular engorgement triggers an immediate fluid flush.",
+      "title": "Why Freezing Air Makes Your Nose Run Instantly",
+      "concept_key": "nasal_mucosa_rhinitis",
+      "core_phenomenon": "Inscipient cold air stimulates trigeminal nerve endings in the nasal passages, prompting glands to oversecrete watery mucus to humidify the incoming draft.",
+      "video_hash": "6caf0d28c6717045592bfb6436073495d72afc79d9cc4ddd1745002ccd670e2c",
+      "youtube_id": "UK2_fmRboy4",
+      "youtube_video_id": "UK2_fmRboy4",
+      "short_url": "https://www.youtube.com/shorts/UK2_fmRboy4",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-29T10:39:03.990023+00:00"
     }
   },
   "by_video_hash": {
@@ -2086,6 +2102,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-29T00:13:18.837812+00:00"
+    },
+    "6caf0d28c6717045592bfb6436073495d72afc79d9cc4ddd1745002ccd670e2c": {
+      "run_id": "slot1-20261229103132-3787",
+      "topic": "Why your nose starts running uncontrollably the exact second you step out into freezing winter air, and how nasal vascular engorgement triggers an immediate fluid flush.",
+      "title": "Why Freezing Air Makes Your Nose Run Instantly",
+      "concept_key": "nasal_mucosa_rhinitis",
+      "core_phenomenon": "Inscipient cold air stimulates trigeminal nerve endings in the nasal passages, prompting glands to oversecrete watery mucus to humidify the incoming draft.",
+      "video_hash": "6caf0d28c6717045592bfb6436073495d72afc79d9cc4ddd1745002ccd670e2c",
+      "youtube_id": "UK2_fmRboy4",
+      "youtube_video_id": "UK2_fmRboy4",
+      "short_url": "https://www.youtube.com/shorts/UK2_fmRboy4",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-29T10:39:03.990023+00:00"
     }
   }
 }

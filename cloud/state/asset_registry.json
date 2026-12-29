@@ -4893,6 +4893,103 @@
         "assets/sprites/UNI-102.png": "65f9f660a3fa32f6cfbdc48c7e9237452adea88304217ca083ff19103236eb7b"
       },
       "recorded_at": "2026-12-29T00:13:16.193347+00:00"
+    },
+    {
+      "run_id": "slot1-20261229103132-3787",
+      "asset_seed": "42d883b6233a62e5",
+      "project_dir_name": "slot1-20261229103132-3787_why-freezing-air-makes-your-nose-ru",
+      "title": "Why Freezing Air Makes Your Nose Run Instantly",
+      "topic": "Why your nose starts running uncontrollably the exact second you step out into freezing winter air, and how nasal vascular engorgement triggers an immediate fluid flush.",
+      "theme": "ATOMIC_PHYSICS",
+      "style": "editorial-kit",
+      "palette_id": "editorial_slate",
+      "anidoodle_texture": "blueprint",
+      "focal_vector": "AIRFLOW_PRESSURE",
+      "backdrop_id": "UNI-109",
+      "sprite_ids": [
+        "P1-001",
+        "P1-009",
+        "P1-010",
+        "P3-069",
+        "UNI-002",
+        "UNI-005",
+        "UNI-007",
+        "UNI-012",
+        "UNI-018",
+        "UNI-021",
+        "UNI-025",
+        "UNI-028",
+        "UNI-036",
+        "UNI-047",
+        "UNI-084",
+        "UNI-085",
+        "UNI-087",
+        "UNI-109",
+        "UNI-126",
+        "UNI-143"
+      ],
+      "has_subcuts": true,
+      "scene_sequence": [
+        "ED_P1-010_UNI-002",
+        "ED_P1-001_UNI-005",
+        "ED_ZOOM_UNI-018",
+        "ED_P3-069_UNI-007",
+        "ED_ZOOM_UNI-025",
+        "ED_P1-009_UNI-012"
+      ],
+      "background_sequence": [
+        "BLUEPRINT",
+        "CONTOURS",
+        "CLEAN_GRID",
+        "BLUEPRINT"
+      ],
+      "card_texts": [
+        "FREEZING AIR DRIP",
+        "WHY FREEZING AIR MAKES YOUR NOSE RUN INSTANTLY",
+        "SINUS RESCUE MISSION",
+        "DRIP ISNT COLD",
+        "NERVE PANIC",
+        "DRAFTS INNER NERVES",
+        "INSTANT HUMIDIFIER",
+        "INSCIPIENT COLD AIR"
+      ],
+      "music_config": {
+        "mode": "tension",
+        "root_hz": 293.7,
+        "bpm": 74,
+        "music_seed": 6827
+      },
+      "shots_sha256": "851cfe8d139c2828155d8d01e58af4135e76f3eadfb8ad5fba6619f7f43a234f",
+      "file_hashes": {
+        "src/core/kit_editorial.js": "a6d1e56e053192ec3b459ec5d0752df04d9e467cac435f1c12cdb1cd76c36529",
+        "src/core/anidoodle_fx.js": "edc8c12aca1d33602e3d83c0214de6cd0cc050d98d253c3a7b7a9eb050fd168c",
+        "src/shots.js": "851cfe8d139c2828155d8d01e58af4135e76f3eadfb8ad5fba6619f7f43a234f",
+        "src/main.js": "af150d61ccc1649b2dadd326cc7709f7afb0d4fb0307dd6e42c6d970170a6b0c",
+        "tools/mix.py": "e0e3f9b47e5108170025c5aaa1c350a10437cb11e234cf16ca1e89bc8dac8963",
+        "index.html": "b513e90c32ff9368b0ee5a1818db756bf61048aac4203ac1e285a0c8dfbca3e8",
+        "tools/render_cuts.mjs": "1a6c32ada42ebe6908018870596719bf4c910b4d6a36d117ef2aeb70447c1fc7",
+        "assets/sprites/P1-001.png": "3972c0c9f92685fed2775babe23d3328c1d69c45bada35f9b5936541759d713d",
+        "assets/sprites/P1-009.png": "85fc76aaddad5694b27f9a8bf45f6cb45284128f0685336455bff33dd40e5ea3",
+        "assets/sprites/P1-010.png": "2fbb8ee0c96feb4060f5c4424f87f7d9b242d6faf91c944afcdfdccccb8ec067",
+        "assets/sprites/P3-069.png": "2544539cb975ea1c662145a3315f8cbb8d106beabd7cb3624fa5530e2a54850e",
+        "assets/sprites/UNI-002.png": "7955c6b9895d4bfe74dc551a9d38369c717f6f170e34a1042f3a04a8f6f8cf81",
+        "assets/sprites/UNI-005.png": "d60b52c98c2c493ba22357d33af147ea690bd4cd0406827804cfa81be079159c",
+        "assets/sprites/UNI-007.png": "4a2d3e58318f119db820c5617d4ca5681247e852e1b01bfa9f467c39fc9b82cd",
+        "assets/sprites/UNI-012.png": "1aec67e949de8c6e96c2c6494772b70e4d9b3b679f6bbd9700036d8427c3a4c8",
+        "assets/sprites/UNI-018.png": "7f4703f39b04910ef38ce6678a2277624755cb39eac560df5eb053869150e4bf",
+        "assets/sprites/UNI-021.png": "b355ec33a8cb180d751a0a2cfff8d0e0275b44c9f0ca50150311064dd2831a9d",
+        "assets/sprites/UNI-025.png": "fd6a3e700f14c6bd7bc44efd6e5152ca99e19effa2556330517b77a2a79fb27e",
+        "assets/sprites/UNI-028.png": "2061100241a0d71a033f31af9e743decb09289659d2758b1e269bbef69c3d89b",
+        "assets/sprites/UNI-036.png": "6168710d9ab8333e30ef883bca63d85a6e2b1cd5735fcfaaac89188bdc2931aa",
+        "assets/sprites/UNI-047.png": "6b169c657c9b565fe66384c455274fd6cc54681a88eb314322c78d8e46fcbfb5",
+        "assets/sprites/UNI-084.png": "21aac0a26e3e2e1a0e1af7868d75f947ed9beda35e0800f28314914650c61e17",
+        "assets/sprites/UNI-085.png": "4363f88567f47d37cd61cfd1d952203750ff673a08548298860bc0039f34e8eb",
+        "assets/sprites/UNI-087.png": "710c121806e00dbb301b0d641d816c8cd9236b814c312217d0aaead721ab407d",
+        "assets/sprites/UNI-109.png": "2937eb828c53833b96a9e604331dab00a7fa3c052ed805c7f8d11b0dc5299525",
+        "assets/sprites/UNI-126.png": "f54140af983e712787fd9bef88cd547881d22f2dd1b211ef09d95e24f6690cb1",
+        "assets/sprites/UNI-143.png": "f2fcabb87ea417f3db10554085c0c25b98bffb6d0bbf11cedfbf713afece4cd5"
+      },
+      "recorded_at": "2026-12-29T10:39:01.470433+00:00"
     }
   ]
 }

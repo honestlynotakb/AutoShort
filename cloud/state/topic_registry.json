@@ -1797,6 +1797,27 @@
       "status": "published",
       "published_at": "2026-12-29T00:13:18.843703+00:00",
       "youtube_url": "https://www.youtube.com/shorts/IGwbFpOmIwM"
+    },
+    "why swimming out of a river dam trap fails": {
+      "topic": "Why Swimming Out of a River Dam Trap Fails",
+      "title": "Why Swimming Out of a River Dam Trap Fails",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-29",
+      "youtube_url": "https://www.youtube.com/shorts/IGwbFpOmIwM",
+      "slot_id": "unknown",
+      "run_id": "legacy-why swimming"
+    },
+    "why your nose starts running uncontrollably the exact second you step out into freezing winter air and how nasal vascular engorgement triggers an immediate fluid flush": {
+      "topic": "Why your nose starts running uncontrollably the exact second you step out into freezing winter air, and how nasal vascular engorgement triggers an immediate fluid flush.",
+      "title": "Why Freezing Air Makes Your Nose Run Instantly",
+      "concept_key": "nasal_mucosa_rhinitis",
+      "core_phenomenon": "Inscipient cold air stimulates trigeminal nerve endings in the nasal passages, prompting glands to oversecrete watery mucus to humidify the incoming draft.",
+      "slot_id": "1",
+      "run_id": "slot1-20261229103132-3787",
+      "status": "published",
+      "published_at": "2026-12-29T10:39:03.992269+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/UK2_fmRboy4"
     }
   }
 }
