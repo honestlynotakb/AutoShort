@@ -704,6 +704,14 @@
       "line_count": 4,
       "created_at": "2026-12-29T10:39:01.473348+00:00",
       "sha256": "a9e09dab32c368f51a972ea6e901e8ad1ba81ca01c16ce039f071b4a05764f29"
+    },
+    "7105d315de5ae687673aa0cb15574611157bd6fcb860e51af936f365aefbd934": {
+      "topic": "Why fighting a tidal bore wave by trying to swim back to shore causes drowning, and how diving straight under the incoming wall of water lets the bottom current pass safely over you.",
+      "title": "Why Swimming Away From A Tidal Bore Fails",
+      "full_text": "If a tidal bore charges down a river, sprint-swimming toward shore guarantees you get crushed. This surging wall of water packs extreme kinetic energy into a churning, turbulent surface layer. Swimming along the surface exposes your body directly to maximum hydraulic shear force. Instead, taking a deep breath and duck-diving straight to the riverbed completely shields you. Because boundary layer friction slows deep riverbed water, the deadly surge rolls harmlessly overhead.",
+      "line_count": 5,
+      "created_at": "2026-12-29T21:49:53.927024+00:00",
+      "sha256": "7105d315de5ae687673aa0cb15574611157bd6fcb860e51af936f365aefbd934"
     }
   }
 }

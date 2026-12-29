@@ -2772,5 +2772,38 @@
       "0f29060e63471709"
     ],
     "similarity_score": 0.738
+  },
+  {
+    "title": "Why Swimming Away From A Tidal Bore Fails",
+    "topic": "Why fighting a tidal bore wave by trying to swim back to shore causes drowning, and how diving straight under the incoming wall of water lets the bottom current pass safely over you.",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 29.0,
+    "lufs": -14.13,
+    "scene_sequence": [
+      "ED_P3-037_UNI-008",
+      "ED_P3-030_UNI-007",
+      "ED_ZOOM_UNI-019",
+      "ED_UNI-068_UNI-011",
+      "ED_ZOOM_UNI-020",
+      "ED_P3-034_UNI-009",
+      "ED_ZOOM_UNI-021",
+      "ED_P3-025_UNI-012"
+    ],
+    "file_hash": "b4b88c416af63983ff7ff02593ea7faa8cb784c6147dfb9f4daa983b833e2931",
+    "frame_hashes": [
+      "0e1b0f4f2f367380",
+      "0f190f4b3b262680",
+      "0f3d0e0b37364708",
+      "0d29361735364708",
+      "1f1e26637b272602",
+      "1f2906033b2e3700",
+      "1b0c267b7b261502",
+      "1b0d067b7b361502",
+      "0e2b0f2e77262600",
+      "0f290f1e77262600"
+    ],
+    "similarity_score": 0.769
   }
 ]

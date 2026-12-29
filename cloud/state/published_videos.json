@@ -198,6 +198,17 @@
       "style": "editorial-kit",
       "publish_window": "03_utc",
       "short_url": "https://www.youtube.com/shorts/UK2_fmRboy4"
+    },
+    {
+      "youtube_video_id": "5ON1VPk7iVU",
+      "published_at": "2026-12-29T21:49:56.126727+00:00",
+      "run_id": "slot2-20261229214338-3771",
+      "title": "Why Swimming Away From A Tidal Bore Fails",
+      "topic": "Why fighting a tidal bore wave by trying to swim back to shore causes drowning, and how diving straight under the incoming wall of water lets the bottom current pass safely over you.",
+      "slot_id": "2",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "short_url": "https://www.youtube.com/shorts/5ON1VPk7iVU"
     }
   ]
 }

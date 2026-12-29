@@ -1818,6 +1818,27 @@
       "status": "published",
       "published_at": "2026-12-29T10:39:03.992269+00:00",
       "youtube_url": "https://www.youtube.com/shorts/UK2_fmRboy4"
+    },
+    "why freezing air makes your nose run instantly": {
+      "topic": "Why Freezing Air Makes Your Nose Run Instantly",
+      "title": "Why Freezing Air Makes Your Nose Run Instantly",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-29",
+      "youtube_url": "https://www.youtube.com/shorts/UK2_fmRboy4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why freezing"
+    },
+    "why fighting a tidal bore wave by trying to swim back to shore causes drowning and how diving straight under the incoming wall of water lets the bottom current pass safely over you": {
+      "topic": "Why fighting a tidal bore wave by trying to swim back to shore causes drowning, and how diving straight under the incoming wall of water lets the bottom current pass safely over you.",
+      "title": "Why Swimming Away From A Tidal Bore Fails",
+      "concept_key": "tidal_bore_wave",
+      "core_phenomenon": "A tidal bore concentrates forward momentum near the surface, meaning deep water experiences significantly less horizontal shear stress.",
+      "slot_id": "2",
+      "run_id": "slot2-20261229214338-3771",
+      "status": "published",
+      "published_at": "2026-12-29T21:49:56.128973+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/5ON1VPk7iVU"
     }
   }
 }
