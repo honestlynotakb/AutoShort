@@ -1839,6 +1839,27 @@
       "status": "published",
       "published_at": "2026-12-29T21:49:56.128973+00:00",
       "youtube_url": "https://www.youtube.com/shorts/5ON1VPk7iVU"
+    },
+    "why swimming away from a tidal bore fails": {
+      "topic": "Why Swimming Away From A Tidal Bore Fails",
+      "title": "Why Swimming Away From A Tidal Bore Fails",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2026-12-29",
+      "youtube_url": "https://www.youtube.com/shorts/5ON1VPk7iVU",
+      "slot_id": "unknown",
+      "run_id": "legacy-why swimming"
+    },
+    "why a tossed smartphone always twists upside down midair": {
+      "topic": "Why a tossed smartphone always twists upside down mid-air",
+      "title": "Why Tossed Phones Always Flip Mid-Air",
+      "concept_key": "intermediate_axis_flip",
+      "core_phenomenon": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
+      "slot_id": "3",
+      "run_id": "slot3-20261230102352-3595",
+      "status": "published",
+      "published_at": "2026-12-30T10:37:26.696869+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/jFvbxlmXhoA"
     }
   }
 }

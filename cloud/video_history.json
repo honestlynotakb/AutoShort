@@ -2805,5 +2805,40 @@
       "0f290f1e77262600"
     ],
     "similarity_score": 0.769
+  },
+  {
+    "title": "Why Tossed Phones Always Flip Mid-Air",
+    "topic": "Why a tossed smartphone always twists upside down mid-air",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 28.47,
+    "lufs": -14.12,
+    "scene_sequence": [
+      "ED_P2-021_UNI-011",
+      "ED_P2-011_UNI-005",
+      "ED_ZOOM_UNI-023",
+      "ED_UNI-092_UNI-002",
+      "ED_ZOOM_UNI-022",
+      "ED_P2-004_UNI-005",
+      "ED_ZOOM_UNI-022",
+      "ED_UNI-068_UNI-010",
+      "ED_ZOOM_UNI-021",
+      "ED_P1-019_UNI-012"
+    ],
+    "file_hash": "d1eadf55815873a85ecbf736e70bad41c8ed29f424b8513a67a01a84b45c1f49",
+    "frame_hashes": [
+      "0f194f4e372e9d02",
+      "1f0f4f4f7b660302",
+      "a9193e3f196b0302",
+      "271f1e1d730e2702",
+      "31191f1d3b0e2600",
+      "3b1c1e5f7b371102",
+      "1b1b1f1d3b0e8d02",
+      "0f0e66637b360502",
+      "1d09060f391e2702",
+      "1e0b0f2e372e4302"
+    ],
+    "similarity_score": 0.786
   }
 ]

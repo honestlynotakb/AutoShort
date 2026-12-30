@@ -712,6 +712,14 @@
       "line_count": 5,
       "created_at": "2026-12-29T21:49:53.927024+00:00",
       "sha256": "7105d315de5ae687673aa0cb15574611157bd6fcb860e51af936f365aefbd934"
+    },
+    "a840829aa1ce2019b444d1eaf9cbc4a3c73242817f22accb10884b74810bcf5a": {
+      "topic": "Why a tossed smartphone always twists upside down mid-air",
+      "title": "Why Tossed Phones Always Flip Mid-Air",
+      "full_text": "Flip your phone end over end in the air; why does it twist sideways? Even a careful straight toss refuses to land facing the same side upward. Every rectangular object has three spin axes: longest, shortest, and one middle axis. Spinning along the longest or shortest axis stays rock steady through the air. The middle axis is unstable, turning tiny wobbles into a sudden half twist. Try tossing a hardcover book - physics forces it to flip before you catch it.",
+      "line_count": 6,
+      "created_at": "2026-12-30T10:37:23.767465+00:00",
+      "sha256": "a840829aa1ce2019b444d1eaf9cbc4a3c73242817f22accb10884b74810bcf5a"
     }
   }
 }

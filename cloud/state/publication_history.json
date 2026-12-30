@@ -1074,6 +1074,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-29T21:49:56.126727+00:00"
+    },
+    "slot3-20261230102352-3595": {
+      "run_id": "slot3-20261230102352-3595",
+      "topic": "Why a tossed smartphone always twists upside down mid-air",
+      "title": "Why Tossed Phones Always Flip Mid-Air",
+      "concept_key": "intermediate_axis_flip",
+      "core_phenomenon": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
+      "video_hash": "d1eadf55815873a85ecbf736e70bad41c8ed29f424b8513a67a01a84b45c1f49",
+      "youtube_id": "jFvbxlmXhoA",
+      "youtube_video_id": "jFvbxlmXhoA",
+      "short_url": "https://www.youtube.com/shorts/jFvbxlmXhoA",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-30T10:37:26.692863+00:00"
     }
   },
   "by_video_hash": {
@@ -2150,6 +2166,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-29T21:49:56.126727+00:00"
+    },
+    "d1eadf55815873a85ecbf736e70bad41c8ed29f424b8513a67a01a84b45c1f49": {
+      "run_id": "slot3-20261230102352-3595",
+      "topic": "Why a tossed smartphone always twists upside down mid-air",
+      "title": "Why Tossed Phones Always Flip Mid-Air",
+      "concept_key": "intermediate_axis_flip",
+      "core_phenomenon": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
+      "video_hash": "d1eadf55815873a85ecbf736e70bad41c8ed29f424b8513a67a01a84b45c1f49",
+      "youtube_id": "jFvbxlmXhoA",
+      "youtube_video_id": "jFvbxlmXhoA",
+      "short_url": "https://www.youtube.com/shorts/jFvbxlmXhoA",
+      "slot_id": "3",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2026-12-30T10:37:26.692863+00:00"
     }
   }
 }
