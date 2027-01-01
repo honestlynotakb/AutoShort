@@ -63,6 +63,12 @@ from cloud.kit_library import format_gemini_kit_prompt
 from cloud.video_composer import compose_short_with_moviepy
 from cloud.duplicate_detector import VideoQualityAuditor, compute_file_sha256
 from cloud.analytics_sync import format_performance_prompt_guidance
+from cloud.topic_queue import (
+    next_candidate as next_queued_topic,
+    mark_consumed as mark_queue_consumed,
+    mark_skipped as mark_queue_skipped,
+    queue_runway as compute_queue_runway,
+)
 
 PUBLISHED_FILE = ROOT / '_published.md'
 SKILL_DIR = ROOT / 'faceless-shorts'
@@ -1148,7 +1154,8 @@ def pick_topic_for_slot(
     published_topics: set,
     slot_id: str = "1",
     run_id: str = "auto",
-    state_mgr: Optional[StateManager] = None
+    state_mgr: Optional[StateManager] = None,
+    use_topic_queue: bool = False,
 ) -> dict:
     """Gate 1 & Gate 2 Orchestration: Selects and reserves a strictly unique topic and script.
 
@@ -1173,35 +1180,62 @@ def pick_topic_for_slot(
             attempt_temp = min(1.2, 0.85 + 0.05 * (attempt - 1))
             neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
             target_idea: Optional[dict] = None
+            queued_item: Optional[dict] = None
 
-            try:
-                target_idea, batch_rejected = research_unique_topic_ideas(
-                    api_key=api_key,
-                    published_topics=published_topics,
-                    slot_info=slot_info,
+            if use_topic_queue:
+                queued_item, q_idx, q_skipped = next_queued_topic(
+                    slot_id=slot_id,
                     topic_guard=topic_guard,
-                    negative_constraints=neg_constraint,
                     state_mgr=state_mgr,
-                    count=6,
-                    lens_hint=lens_hint,
-                    temperature=attempt_temp,
+                    mode="per_slot",
                 )
-                if batch_rejected:
-                    rejected_candidates.extend(batch_rejected)
+                if q_skipped:
+                    rejected_candidates.extend(q_skipped)
                     neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
-                if target_idea is None:
+                if queued_item is not None:
+                    target_idea = {
+                        "topic": queued_item["topic"],
+                        "concept_key": queued_item.get("concept_key", ""),
+                        "core_phenomenon": queued_item.get("core_phenomenon", ""),
+                        "core_claim": queued_item.get("core_phenomenon", ""),
+                        "id": queued_item.get("id"),
+                        "_queue_index": q_idx,
+                        "_queue_mode": queued_item.get("_queue_mode", "per_slot"),
+                    }
                     print(
-                        f"[Gate 1 Research Rejection] [Attempt {attempt}/{max_attempts}] "
-                        "All researched candidates rejected by TopicGuard."
+                        f"[TopicQueue] Selected sequential topic #{queued_item.get('id')} "
+                        f"(Slot {slot_id}, idx={q_idx}): '{queued_item['topic']}'"
                     )
-                    consecutive_api_errors = 0
-                    continue
-            except Exception as research_err:
-                print(
-                    f"[Gate 1 Research Warning] [Attempt {attempt}/{max_attempts}] "
-                    f"Research step failed ({research_err}); falling back to direct generation."
-                )
-                target_idea = None
+
+            if target_idea is None:
+                try:
+                    target_idea, batch_rejected = research_unique_topic_ideas(
+                        api_key=api_key,
+                        published_topics=published_topics,
+                        slot_info=slot_info,
+                        topic_guard=topic_guard,
+                        negative_constraints=neg_constraint,
+                        state_mgr=state_mgr,
+                        count=6,
+                        lens_hint=lens_hint,
+                        temperature=attempt_temp,
+                    )
+                    if batch_rejected:
+                        rejected_candidates.extend(batch_rejected)
+                        neg_constraint = topic_guard.build_gemini_rejection_constraint(rejected_candidates)
+                    if target_idea is None:
+                        print(
+                            f"[Gate 1 Research Rejection] [Attempt {attempt}/{max_attempts}] "
+                            "All researched candidates rejected by TopicGuard."
+                        )
+                        consecutive_api_errors = 0
+                        continue
+                except Exception as research_err:
+                    print(
+                        f"[Gate 1 Research Warning] [Attempt {attempt}/{max_attempts}] "
+                        f"Research step failed ({research_err}); falling back to direct generation."
+                    )
+                    target_idea = None
 
             try:
                 script_fix_hint = ""
@@ -1238,6 +1272,15 @@ def pick_topic_for_slot(
 
                 if not val_ok or candidate is None:
                     print(f"[Script Validator Rejection] [Attempt {attempt}/{max_attempts}] {val_reason}")
+                    if queued_item is not None:
+                        mark_queue_skipped(
+                            queued_item.get("id"),
+                            val_reason,
+                            state_mgr=state_mgr,
+                            slot_id=slot_id,
+                            queue_index=queued_item.get("_queue_index"),
+                            mode=queued_item.get("_queue_mode", "per_slot"),
+                        )
                     if target_idea is None and candidate is not None:
                         rejected_candidates.append((candidate.get("topic", ""), val_reason))
                     continue
@@ -1252,6 +1295,15 @@ def pick_topic_for_slot(
                 )
                 if not is_unique:
                     print(f"[Gate 1 Rejection] [Attempt {attempt}/{max_attempts}] {reason}")
+                    if queued_item is not None:
+                        mark_queue_skipped(
+                            queued_item.get("id"),
+                            reason,
+                            state_mgr=state_mgr,
+                            slot_id=slot_id,
+                            queue_index=queued_item.get("_queue_index"),
+                            mode=queued_item.get("_queue_mode", "per_slot"),
+                        )
                     rejected_candidates.append((candidate.get("topic", ""), reason))
                     continue
 
@@ -1263,6 +1315,15 @@ def pick_topic_for_slot(
                 )
                 if not script_ok:
                     print(f"[Gate 2 Rejection] [Attempt {attempt}/{max_attempts}] {script_reason}")
+                    if queued_item is not None:
+                        mark_queue_skipped(
+                            queued_item.get("id"),
+                            script_reason,
+                            state_mgr=state_mgr,
+                            slot_id=slot_id,
+                            queue_index=queued_item.get("_queue_index"),
+                            mode=queued_item.get("_queue_mode", "per_slot"),
+                        )
                     rejected_candidates.append((candidate.get("topic", ""), script_reason))
                     continue
 
@@ -1277,6 +1338,14 @@ def pick_topic_for_slot(
                     require_concept_metadata=True,
                 )
                 if reserved:
+                    if queued_item is not None:
+                        mark_queue_consumed(
+                            queued_item.get("id"),
+                            state_mgr=state_mgr,
+                            slot_id=slot_id,
+                            queue_index=queued_item.get("_queue_index"),
+                            mode=queued_item.get("_queue_mode", "per_slot"),
+                        )
                     print(f"[Gate 1 & 2 Approved] Candidate verified & reserved: '{candidate['topic']}'")
                     candidate['_script_meta'] = script_meta
                     return candidate
@@ -1558,8 +1627,24 @@ def main():
     if low_runway:
         print(f"[RUNWAY WARNING] Low offline fallbacks remaining for Slot(s) {low_runway}: {runway}", flush=True)
 
+    q_runway = compute_queue_runway(state_mgr=state_mgr)
+    use_queue = os.environ.get("AUTOSHORT_USE_QUEUE", "1").strip().lower() not in ("0", "false", "no")
+    if q_runway["total_loaded"] > 0:
+        print(
+            f"Sequential Topic Queue Runway: {q_runway['remaining_total']}/{q_runway['total_loaded']} remaining "
+            f"(by slot: {q_runway['remaining_by_slot']}, consumed={q_runway['consumed_count']}, skipped={q_runway['skipped_count']})",
+            flush=True,
+        )
+
     # Gate 1 & 2: Semantic Topic & Script Originality Verification
-    item = pick_topic_for_slot(slot_info, published, state_mgr=state_mgr, slot_id=slot_id, run_id=run_id)
+    item = pick_topic_for_slot(
+        slot_info,
+        published,
+        state_mgr=state_mgr,
+        slot_id=slot_id,
+        run_id=run_id,
+        use_topic_queue=use_queue,
+    )
     script_meta = item.get('_script_meta', {})
     effective_slot_info = item.get('_source_slot_info', slot_info)
     effective_slot_id = item.get('_source_slot_id', slot_id)

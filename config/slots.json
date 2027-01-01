@@ -2417,81 +2417,81 @@
       ],
       "fallbacks": [
         {
-          "topic": "Why a tossed smartphone always twists upside down mid-air",
-          "concept_key": "intermediate_axis_flip",
-          "core_phenomenon": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
+          "topic": "Why wet sand looks darker than dry sand even though water itself is clear",
+          "concept_key": "wet_sand_refraction",
+          "core_phenomenon": "Water fills air gaps between sand grains and bends light inward, trapping photons so far less light bounces back to your eyes.",
           "style": "2d-motion",
-          "title": "Why Tossed Phones Always Flip Mid-Air",
+          "title": "Why Clear Water Makes Dry Sand Turn Dark",
           "sources": [
-            "Classical Mechanics: The Tennis Racket Theorem (Dzhanibekov Effect)",
-            "American Journal of Physics, 'Intermediate Axis Instability Demonstration'"
+            "Optical Society of America, 'Why Wet Sand Is Darker Than Dry Sand'",
+            "Bohren & Huffman, Absorption and Scattering of Light by Small Particles"
           ],
           "lines": [
             {
-              "text": "Flip your phone end over end in the air; why does it twist sideways?",
-              "caps": "Why tossed *phones | twist *sideways?",
+              "text": "Clear water has no pigment, so why does wet beach sand instantly turn dark brown?",
+              "caps": "Why clear *water | turns sand *dark?",
               "visual": {
-                "pill": "MID-AIR TWIST PARADOX",
-                "focus_word": "twist"
+                "pill": "WET SAND PARADOX",
+                "focus_word": "dark"
               }
             },
             {
-              "text": "Even a careful straight toss refuses to land facing the same side upward.",
-              "caps": "Never lands | *same side *up",
+              "text": "Dry sand sits packed with tiny air pockets surrounding every single quartz grain.",
+              "caps": "Air pockets *bounce | light *straight back",
               "visual": {
-                "pill": "UNEXPECTED HALF-FLIP",
-                "focus_word": "refuses"
+                "pill": "AIR GAP SCATTER",
+                "focus_word": "pockets"
               }
             },
             {
-              "text": "Every rectangular object has three spin axes: longest, shortest, and one middle axis.",
-              "caps": "Three *spin axes | inside *every book",
+              "text": "Sunlight hits that sharp air-to-glass jump and scatters right back into your eyes.",
+              "caps": "Bright *scatter | looks *pale beige",
               "visual": {
-                "pill": "THREE INERTIA AXES",
-                "focus_word": "axes",
+                "pill": "HIGH REFLECTION",
+                "focus_word": "scatters",
                 "card_data": {
-                  "value": "3 AXES",
-                  "label": "LONG, SHORT & MIDDLE"
+                  "value": "DRY SAND",
+                  "label": "BRIGHT DIFFUSE BOUNCE"
                 }
               }
             },
             {
-              "text": "Spinning along the longest or shortest axis stays rock steady through the air.",
-              "caps": "Long or *short | spins stay *steady",
+              "text": "Pour in clear water and it replaces air with a refractive match closer to quartz.",
+              "caps": "Water *matches | grain *refraction",
               "visual": {
-                "pill": "STABLE OUTER AXES",
-                "focus_word": "steady"
+                "pill": "INDEX MATCHING",
+                "focus_word": "matches"
               }
             },
             {
-              "text": "The middle axis is unstable, turning tiny wobbles into a sudden half twist.",
-              "caps": "Middle *axis | triggers *half twist",
+              "text": "Instead of bouncing immediately, light slips deeper and gets trapped bouncing between grains.",
+              "caps": "Trapped *photons | bounce *inward",
               "visual": {
-                "pill": "UNSTABLE MIDDLE AXIS",
-                "focus_word": "unstable",
+                "pill": "PHOTON TRAPPING",
+                "focus_word": "trapped",
                 "card_data": {
-                  "value": "180°",
-                  "label": "FORCED MID-AIR TWIST"
+                  "value": "3× DARKER",
+                  "label": "MORE ABSORBED LIGHT"
                 }
               }
             },
             {
-              "text": "Try tossing a hardcover book—physics forces it to flip before you catch it.",
-              "caps": "Physics *forces | a mid-air *flip",
+              "text": "Each extra bounce absorbs a slice of light, so wet sand looks rich and dark.",
+              "caps": "Extra *bounces | steal *brightness",
               "gap": 0.06,
               "visual": {
-                "pill": "TENNIS RACKET THEOREM",
-                "focus_word": "flip",
+                "pill": "DARKNESS IS TRAPPED LIGHT",
+                "focus_word": "absorbs",
                 "card_data": {
-                  "takeaway": "MIDDLE AXIS ALWAYS FLIPS"
+                  "takeaway": "WATER TRAPS BOUNCING LIGHT"
                 }
               }
             }
           ],
-          "core_claim": "Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air.",
+          "core_claim": "Water fills air gaps between sand grains and bends light inward, trapping photons so far less light bounces back to your eyes.",
           "ending_type": "payoff_punchline",
-          "description": "Flip your phone end over end in the air; why does it twist sideways? Spinning around an object's middle inertia axis is unstable, causing a tossed phone or book to execute a sudden half-twist mid-air. #physics #paradox #everydayscience #experiment",
-          "pinned_comment": "Try tossing a paperback or TV remote over your bed—did it flip on the first try?"
+          "description": "Clear water has no pigment, so why does wet beach sand instantly turn dark brown? Water fills air gaps between sand grains and bends light inward, trapping photons so far less light bounces back to your eyes. #physics #optics #paradox #everydayscience",
+          "pinned_comment": "Wait—have you noticed wet asphalt and dark wet denim look darker for the exact same reason?"
         },
         {
           "topic": "Why blowing with wide lips warms your hand while pursed lips blow icy cool",
