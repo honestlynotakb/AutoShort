@@ -3,13 +3,15 @@
   "queue_file": "config/topics_queue.jsonl",
   "global_next_index": 0,
   "slot_cursors": {
-    "1": 0,
+    "1": 1,
     "2": 0,
     "3": 0
   },
-  "consumed_ids": [],
+  "consumed_ids": [
+    1
+  ],
   "skipped_ids": [],
   "skip_reasons": {},
-  "last_consumed_id": null,
-  "last_consumed_at": null
+  "last_consumed_id": 1,
+  "last_consumed_at": "2027-01-01T21:35:05.234461+00:00"
 }

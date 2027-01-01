@@ -1090,6 +1090,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-30T10:37:26.692863+00:00"
+    },
+    "slot1-20270101213449-3342": {
+      "run_id": "slot1-20270101213449-3342",
+      "topic": "How your iris sphincter reacts to cold air",
+      "title": "Why Freezing Air Shrinks Your Pupils Fast",
+      "concept_key": "pupil_cold_air",
+      "core_phenomenon": "During cold air, sudden drop in ambient temperature triggers rapid vasoconstriction, while smooth muscle constriction adjusts retinal photon flux within 200 milliseconds.",
+      "video_hash": "6f074fdc0a5feea6e533870e87b8ab7e78571e9d0649c580f09c245aa76d294c",
+      "youtube_id": "Thmv84_XWg4",
+      "youtube_video_id": "Thmv84_XWg4",
+      "short_url": "https://www.youtube.com/shorts/Thmv84_XWg4",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2027-01-01T21:40:54.379865+00:00"
     }
   },
   "by_video_hash": {
@@ -2182,6 +2198,22 @@
       "publish_window": "03_utc",
       "status": "PUBLISHED",
       "published_at": "2026-12-30T10:37:26.692863+00:00"
+    },
+    "6f074fdc0a5feea6e533870e87b8ab7e78571e9d0649c580f09c245aa76d294c": {
+      "run_id": "slot1-20270101213449-3342",
+      "topic": "How your iris sphincter reacts to cold air",
+      "title": "Why Freezing Air Shrinks Your Pupils Fast",
+      "concept_key": "pupil_cold_air",
+      "core_phenomenon": "During cold air, sudden drop in ambient temperature triggers rapid vasoconstriction, while smooth muscle constriction adjusts retinal photon flux within 200 milliseconds.",
+      "video_hash": "6f074fdc0a5feea6e533870e87b8ab7e78571e9d0649c580f09c245aa76d294c",
+      "youtube_id": "Thmv84_XWg4",
+      "youtube_video_id": "Thmv84_XWg4",
+      "short_url": "https://www.youtube.com/shorts/Thmv84_XWg4",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "15_utc",
+      "status": "PUBLISHED",
+      "published_at": "2027-01-01T21:40:54.379865+00:00"
     }
   }
 }

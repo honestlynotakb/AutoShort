@@ -2840,5 +2840,38 @@
       "1e0b0f2e372e4302"
     ],
     "similarity_score": 0.786
+  },
+  {
+    "title": "Why Freezing Air Shrinks Your Pupils Fast",
+    "topic": "How your iris sphincter reacts to cold air",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_ivory",
+    "duration_sec": 33.03,
+    "lufs": -14.06,
+    "scene_sequence": [
+      "ED_P1-006_UNI-007",
+      "ED_P1-019_UNI-011",
+      "ED_ZOOM_UNI-019",
+      "ED_P1-029_UNI-005",
+      "ED_ZOOM_UNI-021",
+      "ED_P1-012_UNI-010",
+      "ED_ZOOM_UNI-018",
+      "ED_UNI-070_UNI-012"
+    ],
+    "file_hash": "6f074fdc0a5feea6e533870e87b8ab7e78571e9d0649c580f09c245aa76d294c",
+    "frame_hashes": [
+      "2776b89080d84103",
+      "2676b890ccd84103",
+      "0371b09284a81103",
+      "06f6d8ea86a81103",
+      "23f1b89884b80903",
+      "02e6e0f084b80903",
+      "4371b8a4cc980903",
+      "43f6f0c48c980903",
+      "4374c0d0c8f82103",
+      "43f6c09088f82103"
+    ],
+    "similarity_score": 0.794
   }
 ]
