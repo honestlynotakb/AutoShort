@@ -1106,6 +1106,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2027-01-01T21:40:54.379865+00:00"
+    },
+    "slot1-20270102095840-3822": {
+      "run_id": "slot1-20270102095840-3822",
+      "topic": "Why your fingertips prune into wrinkles after a long bath",
+      "title": "Why Your Fingers Wrinkle Underwater",
+      "concept_key": "finger_wrinkles",
+      "core_phenomenon": "Nerve-driven vasoconstriction pulls fingertip skin inward to channel water away like rain treads.",
+      "video_hash": "6d3bce7a82ca186099bad073e28d92e70e66c1765946869c9d772be096d0b98a",
+      "youtube_id": "tqX9Cw2EqiY",
+      "youtube_video_id": "tqX9Cw2EqiY",
+      "short_url": "https://www.youtube.com/shorts/tqX9Cw2EqiY",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2027-01-02T10:06:12.179649+00:00"
     }
   },
   "by_video_hash": {
@@ -2214,6 +2230,22 @@
       "publish_window": "15_utc",
       "status": "PUBLISHED",
       "published_at": "2027-01-01T21:40:54.379865+00:00"
+    },
+    "6d3bce7a82ca186099bad073e28d92e70e66c1765946869c9d772be096d0b98a": {
+      "run_id": "slot1-20270102095840-3822",
+      "topic": "Why your fingertips prune into wrinkles after a long bath",
+      "title": "Why Your Fingers Wrinkle Underwater",
+      "concept_key": "finger_wrinkles",
+      "core_phenomenon": "Nerve-driven vasoconstriction pulls fingertip skin inward to channel water away like rain treads.",
+      "video_hash": "6d3bce7a82ca186099bad073e28d92e70e66c1765946869c9d772be096d0b98a",
+      "youtube_id": "tqX9Cw2EqiY",
+      "youtube_video_id": "tqX9Cw2EqiY",
+      "short_url": "https://www.youtube.com/shorts/tqX9Cw2EqiY",
+      "slot_id": "1",
+      "style": "editorial-kit",
+      "publish_window": "03_utc",
+      "status": "PUBLISHED",
+      "published_at": "2027-01-02T10:06:12.179649+00:00"
     }
   }
 }

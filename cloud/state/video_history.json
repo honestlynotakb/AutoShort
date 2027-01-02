@@ -2873,5 +2873,40 @@
       "43f6c09088f82103"
     ],
     "similarity_score": 0.794
+  },
+  {
+    "title": "Why Your Fingers Wrinkle Underwater",
+    "topic": "Why your fingertips prune into wrinkles after a long bath",
+    "theme": "ATOMIC_PHYSICS",
+    "style": "editorial-kit",
+    "palette": "editorial_navy",
+    "duration_sec": 27.3,
+    "lufs": -14.06,
+    "scene_sequence": [
+      "ED_P1-010_UNI-011",
+      "ED_P1-051_UNI-006",
+      "ED_ZOOM_UNI-023",
+      "ED_P1-012_UNI-002",
+      "ED_ZOOM_UNI-019",
+      "ED_P1-005_UNI-008",
+      "ED_ZOOM_UNI-020",
+      "ED_UNI-085_UNI-002",
+      "ED_ZOOM_UNI-021",
+      "ED_P3-063_UNI-012"
+    ],
+    "file_hash": "6d3bce7a82ca186099bad073e28d92e70e66c1765946869c9d772be096d0b98a",
+    "frame_hashes": [
+      "1f8906430b0e6700",
+      "0f2c16477b0e8d12",
+      "0929262f7b0e8d12",
+      "3f0e464b3b8c0d02",
+      "3905063939672302",
+      "1b1c064b3b0c0d02",
+      "0f1c062f73260102",
+      "0f0c0e5f73260102",
+      "0f292f1d73260502",
+      "0e39070e372e0d02"
+    ],
+    "similarity_score": 0.752
   }
 ]

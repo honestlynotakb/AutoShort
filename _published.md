@@ -109,3 +109,4 @@
 | 2026-12-29 | Why fighting a tidal bore wave by trying to swim back to shore causes drowning, and how diving straight under the incoming wall of water lets the bottom current pass safely over you. | editorial-kit | Why Swimming Away From A Tidal Bore Fails | https://www.youtube.com/shorts/5ON1VPk7iVU |
 | 2026-12-30 | Why a tossed smartphone always twists upside down mid-air | editorial-kit | Why Tossed Phones Always Flip Mid-Air | https://www.youtube.com/shorts/jFvbxlmXhoA |
 | 2027-01-01 | How your iris sphincter reacts to cold air | editorial-kit | Why Freezing Air Shrinks Your Pupils Fast | https://www.youtube.com/shorts/Thmv84_XWg4 |
+| 2027-01-02 | Why your fingertips prune into wrinkles after a long bath | editorial-kit | Why Your Fingers Wrinkle Underwater | https://www.youtube.com/shorts/tqX9Cw2EqiY |

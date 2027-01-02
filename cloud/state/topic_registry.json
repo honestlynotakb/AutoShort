@@ -1881,6 +1881,27 @@
       "status": "published",
       "published_at": "2027-01-01T21:40:54.382389+00:00",
       "youtube_url": "https://www.youtube.com/shorts/Thmv84_XWg4"
+    },
+    "why freezing air shrinks your pupils fast": {
+      "topic": "Why Freezing Air Shrinks Your Pupils Fast",
+      "title": "Why Freezing Air Shrinks Your Pupils Fast",
+      "style": "editorial-kit",
+      "status": "published",
+      "published_at": "2027-01-01",
+      "youtube_url": "https://www.youtube.com/shorts/Thmv84_XWg4",
+      "slot_id": "unknown",
+      "run_id": "legacy-why freezing"
+    },
+    "why your fingertips prune into wrinkles after a long bath": {
+      "topic": "Why your fingertips prune into wrinkles after a long bath",
+      "title": "Why Your Fingers Wrinkle Underwater",
+      "concept_key": "finger_wrinkles",
+      "core_phenomenon": "Nerve-driven vasoconstriction pulls fingertip skin inward to channel water away like rain treads.",
+      "slot_id": "1",
+      "run_id": "slot1-20270102095840-3822",
+      "status": "published",
+      "published_at": "2027-01-02T10:06:12.182756+00:00",
+      "youtube_url": "https://www.youtube.com/shorts/tqX9Cw2EqiY"
     }
   }
 }
